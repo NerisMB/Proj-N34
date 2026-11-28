@@ -1859,7 +1859,16 @@ async function buscarUltimo(artista) {
   return { id: g("id"), created_at: g("created_at"), change: g("change"), file_url: g("file_url"),
            sample_url: g("sample_url"), preview_url: g("preview_url"), tags: g("tags") };
 }
-const msgErro = e => esc(e.message) + (e instanceof TypeError ? " (provável bloqueio de CORS ou sem internet)" : "");
+function erroAmigavel(e) {   // troca mensagens técnicas por algo que dá para entender e resolver
+  const m = String(e && e.message || e || "erro");
+  if (e instanceof TypeError || /Failed to fetch|NetworkError|Load failed/i.test(m)) return "Sem conexão com o Rule34. Veja a internet, o bloqueio do navegador ou o Proxy em ⚙.";
+  if (/HTTP 40[13]|Missing authentication|authentication/i.test(m)) return "O Rule34 recusou o acesso. Confira o User ID e a API key em ⚙.";
+  if (/HTTP 429|rate limit|too many/i.test(m)) return "O Rule34 limitou os pedidos (muitos seguidos). Espere alguns segundos e tente de novo.";
+  if (/HTTP 5\d\d/.test(m)) return "O Rule34 está instável agora (" + m.replace("HTTP ", "erro ") + "). Tente de novo em instantes.";
+  if (/HTTP 404/.test(m)) return "Endereço não encontrado (erro 404). Se usa Proxy, confira o endereço dele em ⚙.";
+  return m;
+}
+const msgErro = e => esc(erroAmigavel(e));
 function fallbackImgs(root) {
   root.querySelectorAll("img[data-fb]").forEach(im => im.addEventListener("error", () => {
     const f = im.dataset.fb; if (f && im.src !== f) im.src = f;
@@ -4374,6 +4383,16 @@ async function emLotes(itens, n, fn) {   // roda fn em todos os itens, n por vez
   await Promise.all(Array.from({ length: Math.min(n, itens.length) }, async () => { while (i < itens.length) { const k = i++; try { out[k] = { ok: true, v: await fn(itens[k]) }; } catch (e) { out[k] = { ok: false, e }; } } }));
   return out;
 }
+async function comRetentativa(fn, vezes = 2) {   // tenta de novo quando o Rule34 limita pedidos ou oscila (429, 5xx, rede)
+  for (let i = 0; ; i++) {
+    try { return await fn(); }
+    catch (e) {
+      const m = String(e && e.message || e);
+      if (i >= vezes || !(e instanceof TypeError || /HTTP (429|5\d\d)|rate limit|too many/i.test(m))) throw e;
+      await new Promise(r => setTimeout(r, 700 * 2 ** i));
+    }
+  }
+}
 async function segCarregar(reset) {
   if (!creds().uid || !creds().key) return abrirCfg("Preencha User ID e API key.");
   const seq = ++segSeq;
@@ -4381,19 +4400,21 @@ async function segCarregar(reset) {
   $("segMais").hidden = true; $("segMsg").textContent = "Sorteando posts…";
   const tags = segProximasTags(reset), porTag = tags.length === 1 ? 30 : Math.max(2, Math.ceil(30 / tags.length));
   try {
-    const res = await emLotes(tags, 4, t => buscarLista(t + " sort:random", 0, porTag)); if (seq !== segSeq) return;
+    const res = await emLotes(tags, 2, t => comRetentativa(() => buscarLista(t + " sort:random", 0, porTag))); if (seq !== segSeq) return;
+    const falhas = res.filter(r => !r.ok).length;
     if (res.every(r => !r.ok)) throw res[0].e;
     const novos = []; for (const p of embaralhar(res.filter(r => r.ok).flatMap(r => r.v.posts))) if (passaFiltros(p) && !segPosts.some(x => x.id === p.id) && !novos.some(x => x.id === p.id)) novos.push(p);
     if (reset) $("segGrid").innerHTML = "";
     const ini = segPosts.length; segPosts.push(...novos);
     $("segGrid").insertAdjacentHTML("beforeend", novos.map((p, k) => `<a class="segc" href="${n34Post(p.id)}" data-nl data-i="${ini + k}" aria-label="Abrir"><img src="${esc(imgAlta(p))}" ${fbAttr(p)} referrerpolicy="no-referrer" loading="lazy" decoding="async" alt="">${tipoDe(p) === "video" ? vidBadge(p.file_url) : ""}</a>`).join(""));
     observarDur($("segGrid"));
-    $("segMsg").textContent = segPosts.length ? `${segPosts.length} posts em ordem aleatória${segSel ? " de " + bonitoTag(segSel) : ""}.` : "Nenhum post encontrado (confira a blacklist e os filtros).";
+    $("segMsg").textContent = (segPosts.length ? `${segPosts.length} posts em ordem aleatória${segSel ? " de " + bonitoTag(segSel) : ""}.` : "Nenhum post encontrado (confira a blacklist e os filtros).") + (falhas ? ` ${falhas} de ${tags.length} tags não responderam desta vez; toque em Embaralhar para tentar de novo.` : "");
     $("segMais").hidden = !segPosts.length;
-  } catch (e) { if (seq === segSeq) { $("segGrid").innerHTML = ""; $("segMsg").innerHTML = "Erro: " + msgErro(e); } }
+  } catch (e) { if (seq === segSeq) { $("segGrid").innerHTML = ""; $("segMsg").innerHTML = msgErro(e) + ' <button type="button" class="ghost" id="segRetry">Tentar de novo</button>'; } }
 }
 $("segGrid").addEventListener("click", e => { const b = e.target.closest(".segc[data-i]"); if (b) abrirLista(segPosts, +b.dataset.i); });
 $("segShuf").onclick = () => segCarregar(true);
+$("segMsg").addEventListener("click", e => { if (e.target.closest("#segRetry")) segCarregar(true); });
 $("segMais").onclick = () => segCarregar(false);
 $("segChips").addEventListener("click", e => {
   const b = e.target.closest("button, a[data-t]"); if (!b) return;
@@ -4412,7 +4433,7 @@ $("segAdd").onclick = async () => {
       const r = await buscarLista(t, 0, 1, true);
       if (!r.posts.length) { toast(`Não achei posts de “${bonitoTag(t)}”. Escolha uma tag da lista.`); continue; }
       seguindo.unshift({ tag: t, ts: Date.now(), ico: "" }); add++; novos.push(t);
-    } catch (e) { toast("Erro ao buscar: " + (e && e.message ? e.message : "tente de novo")); }
+    } catch (e) { toast(erroAmigavel(e)); }
   }
   $("segAdd").disabled = false;
   if (add) { segGravar(); novos.forEach(t => iconeAuto(t)); $("segIn").value = ""; segSel = ""; toast(add === 1 ? "Seguindo " + bonitoTag(seguindo[0].tag) : `Seguindo ${add} tags`); segRender(true); }
