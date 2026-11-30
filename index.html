@@ -1122,6 +1122,16 @@
   .hle button { width:40px; border:1px solid var(--line); border-radius:12px; background:#1f0d3a; color:#e5d4ff; font:inherit; font-size:1rem; cursor:pointer; }
   .hle button:hover { border-color:var(--accent); }
   .hle button[data-lk="del"] { color:#ff8fa3; }
+  .hlx { flex:none; width:38px; padding:0; border:1px solid var(--line); border-radius:14px; background:rgba(255,255,255,.04); color:#c4b5d9; font-size:1rem; line-height:1; cursor:pointer; transition:color .15s, border-color .15s, background .15s, transform .12s; }
+  .hlx:hover { color:#ff8fa3; border-color:rgba(255,143,163,.55); background:rgba(244,63,94,.12); }
+  .hlx:active { transform:scale(.94); }
+  .lkgrupos { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 12px; }
+  .lkgrupos .gchip { min-height:34px; padding:0 12px; }
+  .lkgrupos .lknovo { border-style:dashed; color:#d8b4fe; }
+  .lksel { flex:1; min-width:0; max-width:170px; border:1px solid var(--line); border-radius:12px; background:#1f0d3a; color:#e5d4ff; font:inherit; font-size:.82rem; padding:0 8px; }
+  .hlinks.edit .hlink { flex-wrap:wrap; }
+  .hlinks.edit .hle { order:3; flex:1 1 100%; }
+  .hlinks.edit .hle button { min-height:40px; }
   .hvazio { margin:0; padding:16px; text-align:center; border:1px dashed rgba(192,132,252,.32); border-radius:14px; background:rgba(168,85,247,.05); color:var(--muted); font-size:.9rem; }
   /* ---- Refinos de telas (celular) ---- */
   .galtop p, .segtop p, #topMsg { font-size:.88rem; line-height:1.35; }
@@ -1344,6 +1354,8 @@
   .atop .arank { flex:none; width:36px; text-align:center; font:800 1.5rem/1 var(--fd); color:#e9d5ff; }
   .atop.r1 .arank { color:#fcd34d; font-size:1.9rem; } .atop.r2 .arank { color:#e5e7eb; } .atop.r3 .arank { color:#fdba74; }
   .atop.r1 .acard { border-color:rgba(252,211,77,.45); background:linear-gradient(135deg,rgba(252,211,77,.1),rgba(255,255,255,.03)); }
+  .atop.r2 .acard { border-color:rgba(229,231,235,.45); background:linear-gradient(135deg,rgba(229,231,235,.1),rgba(255,255,255,.03)); }
+  .atop.r3 .acard { border-color:rgba(253,186,116,.45); background:linear-gradient(135deg,rgba(253,186,116,.1),rgba(255,255,255,.03)); }
   .atop .aimg { flex:none; width:60px; height:60px; border-radius:14px; overflow:hidden; background:#0c0516; border:1px solid var(--line); }
   .atop .aimg img { display:block; width:100%; height:100%; object-fit:cover; }
   .atop .ainfo { min-width:0; display:flex; flex-direction:column; gap:3px; }
@@ -1859,16 +1871,7 @@ async function buscarUltimo(artista) {
   return { id: g("id"), created_at: g("created_at"), change: g("change"), file_url: g("file_url"),
            sample_url: g("sample_url"), preview_url: g("preview_url"), tags: g("tags") };
 }
-function erroAmigavel(e) {   // troca mensagens técnicas por algo que dá para entender e resolver
-  const m = String(e && e.message || e || "erro");
-  if (e instanceof TypeError || /Failed to fetch|NetworkError|Load failed/i.test(m)) return "Sem conexão com o Rule34. Veja a internet, o bloqueio do navegador ou o Proxy em ⚙.";
-  if (/HTTP 40[13]|Missing authentication|authentication/i.test(m)) return "O Rule34 recusou o acesso. Confira o User ID e a API key em ⚙.";
-  if (/HTTP 429|rate limit|too many/i.test(m)) return "O Rule34 limitou os pedidos (muitos seguidos). Espere alguns segundos e tente de novo.";
-  if (/HTTP 5\d\d/.test(m)) return "O Rule34 está instável agora (" + m.replace("HTTP ", "erro ") + "). Tente de novo em instantes.";
-  if (/HTTP 404/.test(m)) return "Endereço não encontrado (erro 404). Se usa Proxy, confira o endereço dele em ⚙.";
-  return m;
-}
-const msgErro = e => esc(erroAmigavel(e));
+const msgErro = e => esc(e.message) + (e instanceof TypeError ? " (provável bloqueio de CORS ou sem internet)" : "");
 function fallbackImgs(root) {
   root.querySelectorAll("img[data-fb]").forEach(im => im.addEventListener("error", () => {
     const f = im.dataset.fb; if (f && im.src !== f) im.src = f;
@@ -3652,7 +3655,10 @@ atualizarNovos();
 
 /* ---------- Página inicial: seus artistas, pesquisas recentes e resumo ---------- */
 /* ---------- Meus links (outros sites) ---------- */
-let homeEditLinks = false;
+let homeEditLinks = false, linkGrupoSel = "";   // linkGrupoSel: "" = todos · "-" = sem grupo · ou o id do grupo
+const lerLinkGrupos = () => { try { const a = JSON.parse(LS.get("n34_linkgrupos", "[]")); return Array.isArray(a) ? a.filter(g => g && g.id && g.nome) : []; } catch { return []; } };
+const gravarLinkGrupos = a => LS.set("n34_linkgrupos", JSON.stringify(a));
+const linkNoFiltro = (x, gs) => linkGrupoSel === "" || (linkGrupoSel === "-" ? !x.g || !gs.some(g => g.id === x.g) : x.g === linkGrupoSel);
 const lerLinks = () => { try { const a = JSON.parse(LS.get("n34_links", "[]")); return Array.isArray(a) ? a.filter(l => l && typeof l.url === "string" && l.url.trim()) : []; } catch { return []; } };
 const gravarLinks = a => { LS.set("n34_links", JSON.stringify(a)); renderLinks(); };
 /* o endereço é guardado EXATAMENTE como foi colado; só na hora de abrir se acrescenta https:// quando faltar o início */
@@ -3666,15 +3672,23 @@ async function copiarTexto(t) {
 }
 function renderLinks() {
   const sh = $("grpSheet"); if ($("grpModal").hidden || sh.dataset.v !== "links") return;
-  const l = lerLinks(), ed = homeEditLinks && l.length;
+  const all = lerLinks(), gs = lerLinkGrupos();
+  if (linkGrupoSel && linkGrupoSel !== "-" && !gs.some(g => g.id === linkGrupoSel)) linkGrupoSel = "";
+  const l = all.filter(x => linkNoFiltro(x, gs)), ed = homeEditLinks && l.length, grupoSel = linkGrupoSel && linkGrupoSel !== "-";
+  const nomeG = id => (gs.find(g => g.id === id) || {}).nome || "";
   const cards = l.map(x => {
-    const nome = x.nome || hostDe(x.url), id = esc(x.id);
-    return `<div class="hlink"><a href="${esc(urlAbrir(x.url))}" target="_blank" rel="noopener noreferrer"><span class="hli">${esc(nome.trim().charAt(0).toUpperCase() || "•")}<img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(hostDe(x.url))}&sz=64" alt="" loading="lazy" referrerpolicy="no-referrer" onload="if(this.naturalWidth>1)this.parentNode.classList.add('ok');else this.remove()" onerror="this.remove()"></span><span class="hlt"><b>${esc(nome)}</b><small>${esc(hostDe(x.url))}</small></span></a>`
-      + (ed ? `<span class="hle"><button type="button" data-lk="up" data-lid="${id}" aria-label="Subir ${esc(nome)}">↑</button><button type="button" data-lk="ren" data-lid="${id}" aria-label="Renomear ${esc(nome)}">✎</button><button type="button" data-lk="del" data-lid="${id}" aria-label="Remover ${esc(nome)}">✕</button></span>` : "") + `</div>`;
+    const nome = x.nome || hostDe(x.url), id = esc(x.id), gn = nomeG(x.g);
+    return `<div class="hlink"><a href="${esc(urlAbrir(x.url))}" target="_blank" rel="noopener noreferrer"><span class="hli">${esc(nome.trim().charAt(0).toUpperCase() || "•")}<img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(hostDe(x.url))}&sz=64" alt="" loading="lazy" referrerpolicy="no-referrer" onload="if(this.naturalWidth>1)this.parentNode.classList.add('ok');else this.remove()" onerror="this.remove()"></span><span class="hlt"><b>${esc(nome)}</b><small>${esc(hostDe(x.url))}${gn && !linkGrupoSel ? " · " + esc(gn) : ""}</small></span></a>`
+      + (ed ? `<span class="hle"><select class="lksel" data-lg="${id}" aria-label="Grupo de ${esc(nome)}"><option value="">Sem grupo</option>${gs.map(g => `<option value="${esc(g.id)}"${g.id === x.g ? " selected" : ""}>${esc(g.nome)}</option>`).join("")}</select><button type="button" data-lk="up" data-lid="${id}" aria-label="Subir ${esc(nome)}">↑</button><button type="button" data-lk="ren" data-lid="${id}" aria-label="Editar ${esc(nome)}">✎</button></span>` : "")
+      + `<button type="button" class="hlx" data-lk="del" data-lid="${id}" aria-label="Remover ${esc(nome)}" title="Remover">✕</button></div>`;
   }).join("");
+  const nSem = all.filter(x => !x.g || !gs.some(g => g.id === x.g)).length;
+  const chip = (v, txt, n) => `<button type="button" class="chip gchip${linkGrupoSel === v ? " active" : ""}" data-lk="gsel" data-g="${esc(v)}">${esc(txt)} (${n})</button>`;
+  const chips = `<div class="lkgrupos" role="group" aria-label="Grupos de links">${chip("", "Todos", all.length)}${gs.map(g => chip(g.id, g.nome, all.filter(x => x.g === g.id).length)).join("")}${gs.length && nSem ? chip("-", "Sem grupo", nSem) : ""}<button type="button" class="chip gchip lknovo" data-lk="gnew">＋ Grupo</button></div>`;
   sh.innerHTML = `<div class="top"><b>Meus links</b><button class="ghost" id="lkFechar" type="button">Fechar</button></div>
-    <div class="lkacts"><button class="ghost" type="button" data-lk="add">＋ Adicionar</button><button class="ghost" type="button" data-lk="copy" ${l.length ? "" : "disabled"}>Copiar todos</button>${l.length > 1 ? `<button class="ghost" type="button" data-lk="shuf">Embaralhar</button>` : ""}${l.length ? `<button class="ghost" type="button" data-lk="edit">${ed ? "Concluir" : "Editar"}</button>` : ""}</div>`
-    + (l.length ? `<div class="hlinks${ed ? " edit" : ""}">${cards}</div>` : `<p class="hvazio">Guarde aqui os links dos seus outros sites. Toque em “＋ Adicionar”.</p>`);
+    <div class="lkacts"><button class="ghost" type="button" data-lk="add">＋ Adicionar</button><button class="ghost" type="button" data-lk="copy" ${l.length ? "" : "disabled"}>${grupoSel ? "Copiar grupo" : "Copiar todos"}</button>${l.length > 1 ? `<button class="ghost" type="button" data-lk="shuf">Embaralhar</button>` : ""}${l.length ? `<button class="ghost" type="button" data-lk="edit">${ed ? "Concluir" : "Editar"}</button>` : ""}${grupoSel ? `<button class="ghost" type="button" data-lk="gren">Renomear grupo</button><button class="ghost" type="button" data-lk="gdel">Excluir grupo</button>` : ""}</div>`
+    + chips
+    + (l.length ? `<div class="hlinks${ed ? " edit" : ""}">${cards}</div>` : `<p class="hvazio">${all.length ? "Nenhum link neste grupo. Toque em “＋ Adicionar” ou mova links para cá em Editar." : "Guarde aqui os links dos seus outros sites. Toque em “＋ Adicionar”."}</p>`);
   $("lkFechar").onclick = fecharPicker;
 }
 function abrirLinks() {
@@ -3682,24 +3696,52 @@ function abrirLinks() {
   $("grpModal").hidden = false; travarScroll();
   sh.onclick = e => {
     if (e.target.closest(".hlinks.edit a")) e.preventDefault();   // no modo Editar o cartão não abre o site
-    const lk = e.target.closest("[data-lk]"); if (lk) linkAcao(lk.dataset.lk, lk.dataset.lid);
+    const lk = e.target.closest("[data-lk]"); if (lk) linkAcao(lk.dataset.lk, lk.dataset.lid, lk.dataset.g);
+  };
+  sh.onchange = e => {   // trocar o grupo de um link (modo Editar)
+    const s = e.target.closest("[data-lg]"); if (!s) return;
+    const l = lerLinks(), x = l.find(y => y.id === s.dataset.lg); if (!x) return;
+    x.g = s.value; gravarLinks(l); toast(s.value ? "Movido para “" + (lerLinkGrupos().find(g => g.id === s.value) || {}).nome + "”" : "Sem grupo");
   };
   renderLinks();
 }
-async function linkAcao(ac, id) {
-  const l = lerLinks();
+async function linkAcao(ac, id, g) {
+  const l = lerLinks(), gs = lerLinkGrupos();
+  if (ac === "gsel") { linkGrupoSel = g || ""; return renderLinks(); }
+  if (ac === "gnew") {
+    const n = await pedirTexto("Nome do grupo de links", "", "Criar", 40); if (n == null || !n.trim()) return;
+    const ex = gs.find(x => x.nome.toLowerCase() === n.trim().toLowerCase());
+    if (ex) { linkGrupoSel = ex.id; return renderLinks(); }
+    const ng = { id: novoId(), nome: n.trim() }; gs.push(ng); gravarLinkGrupos(gs); linkGrupoSel = ng.id; return renderLinks();
+  }
+  if (ac === "gren") {
+    const x = gs.find(y => y.id === linkGrupoSel); if (!x) return;
+    const n = await pedirTexto("Nome do grupo", x.nome, "Salvar", 40); if (n == null || !n.trim()) return;
+    x.nome = n.trim(); gravarLinkGrupos(gs); return renderLinks();
+  }
+  if (ac === "gdel") {
+    const x = gs.find(y => y.id === linkGrupoSel); if (!x) return;
+    if (!await confirmar("Excluir grupo?", "“" + x.nome + "” sai da lista. Os links dele continuam salvos, em “Sem grupo”.", "Excluir", true)) return;
+    l.forEach(k => { if (k.g === x.id) k.g = ""; }); LS.set("n34_links", JSON.stringify(l));
+    gravarLinkGrupos(gs.filter(y => y.id !== x.id)); linkGrupoSel = ""; renderLinks(); return toast("Grupo excluído");
+  }
+  const vis = l.filter(x => linkNoFiltro(x, gs));   // o que está na tela agora (todos ou só o grupo escolhido)
   if (ac === "edit") { homeEditLinks = !homeEditLinks; return renderLinks(); }
-  if (ac === "shuf") { if (l.length < 2) return; gravarLinks(embaralhar(l)); return toast("Links embaralhados"); }
-  if (ac === "copy") { if (!l.length) return; return toast(await copiarTexto(l.map(linhaLink).join("\n")) ? `${l.length} link(s) copiado(s)` : "Não consegui copiar os links"); }
+  if (ac === "shuf") {
+    if (vis.length < 2) return;
+    const pos = l.map((x, i) => i).filter(i => linkNoFiltro(l[i], gs)), mix = embaralhar(pos.map(i => l[i]));
+    pos.forEach((i, k) => { l[i] = mix[k]; }); gravarLinks(l); return toast("Links embaralhados");
+  }
+  if (ac === "copy") { if (!vis.length) return; return toast(await copiarTexto(vis.map(linhaLink).join("\n")) ? `${vis.length} link(s) copiado(s)` : "Não consegui copiar os links"); }
   if (ac === "add") {
     const u = await pedirTexto("Cole o endereço do link", "", "Continuar", 0); if (u == null) return;
     if (!urlValida(u)) return toast("Endereço inválido");
     const n = await pedirTexto("Nome do link", hostDe(u), "Salvar", 0); if (n == null) return;
-    l.push({ id: novoId(), nome: n || hostDe(u), url: u }); gravarLinks(l); return toast("Link adicionado");
+    l.push({ id: novoId(), nome: n || hostDe(u), url: u, g: linkGrupoSel && linkGrupoSel !== "-" ? linkGrupoSel : "" }); gravarLinks(l); return toast("Link adicionado");
   }
   const i = l.findIndex(x => x.id === id); if (i < 0) return;
-  if (ac === "del") { if (!await confirmar("Remover link?", "“" + (l[i].nome || hostDe(l[i].url)) + "” sai da lista.", "Remover", true)) return; l.splice(i, 1); if (!l.length) homeEditLinks = false; gravarLinks(l); }
-  else if (ac === "up") { if (i > 0) { [l[i - 1], l[i]] = [l[i], l[i - 1]]; gravarLinks(l); } }
+  if (ac === "del") { l.splice(i, 1); if (!l.some(x => linkNoFiltro(x, gs))) homeEditLinks = false; gravarLinks(l); }   // remove na hora, sem confirmação
+  else if (ac === "up") { let j = i - 1; while (j >= 0 && !linkNoFiltro(l[j], gs)) j--; if (j >= 0) { [l[j], l[i]] = [l[i], l[j]]; gravarLinks(l); } }
   else if (ac === "ren") {
     const n = await pedirTexto("Nome do link", l[i].nome || "", "Continuar", 0); if (n == null) return;
     const u = await pedirTexto("Endereço do link", l[i].url, "Salvar", 0); if (u == null) return;
@@ -3837,7 +3879,7 @@ $("galFavBtn").onclick = () => {
 $("galCopiar").onclick = () => { const it = galItens[galI]; if (it) copiarImg({ v: it.tipo === "video", f: it.full, s: it.sample, id: it.id }); };
 
 /* ---------- Sincronização entre aparelhos (mesmo User ID + API Key) ---------- */
-const SYNC_KEYS = ["r34_favs", "r34_black", "r34_cols", "n34_galeria", "r34_semia", "n34_seguindo", "n34_buscas", "n34_links"];
+const SYNC_KEYS = ["r34_favs", "r34_black", "r34_cols", "n34_galeria", "r34_semia", "n34_seguindo", "n34_buscas", "n34_links", "n34_linkgrupos"];
 /* ---------- Servidor opcional ----------
    No GitHub Pages não há servidor: a sincronização é feita pelo textdb.online e a cópia de imagens por servidor fica desligada. */
 const N34_API = "";
@@ -4116,7 +4158,7 @@ setInterval(() => { if (!document.hidden && !syncBusy && creds().uid && Date.now
 addEventListener("online", () => { if (!syncBusy) sincronizar(); });
 setTimeout(sincronizar, 900);
 /* ---------- Backup, armazenamento, modo economia ---------- */
-const BK_KEYS = ["r34_favs", "r34_cols", "n34_galeria", "r34_black", "r34_semia", "n34_recentes", "n34_buscas", "n34_links", "n34_tipoF", "n34_lay"];
+const BK_KEYS = ["r34_favs", "r34_cols", "n34_galeria", "r34_black", "r34_semia", "n34_recentes", "n34_buscas", "n34_links", "n34_linkgrupos", "n34_tipoF", "n34_lay"];
 function usoLS() { let b = 0; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); b += (k.length + (localStorage.getItem(k) || "").length) * 2; } } catch {} return b; }
 function pintarUso() {
   const b = usoLS(), pct = Math.round(b / (5 * 1048576) * 100), el = $("usoLS");
@@ -4293,9 +4335,31 @@ async function coletarArtistas(dias) {
   return [...mapa.values()].sort((a, b) => b.soma - a.soma || b.n - a.n).slice(0, 10);
 }
 function pintarTopTags(l) {
+  setTimeout(() => pintarCapas(l, topTagsSeq), 0);   // troca a miniatura pelo post mais famoso de cada artista
   $("topMsg").textContent = l.length ? "" : "Nenhum artista encontrado nesse período.";
   $("topTags").innerHTML = l.map((o, i) => { const on = isFav(o.tag), nome = esc(nomeBonito(o.tag.replace(/_/g, " ")));
     return `<li class="atop r${i + 1}"><a class="acard" data-tag="${esc(o.tag)}" href="${n34Busca(o.tag)}" data-nl aria-label="Ver posts de ${nome}"><span class="arank">${i + 1}</span><span class="aimg"><img src="${esc(o.melhor.preview_url || "")}" referrerpolicy="no-referrer" loading="lazy" decoding="async" alt="" onerror="this.style.visibility='hidden'"></span><span class="ainfo"><b>${nome}</b><small>${o.n} ${o.n === 1 ? "post" : "posts"} no topo · ▲ ${o.soma}</small></span></a><button type="button" class="afav" data-tag="${esc(o.tag)}" aria-pressed="${on}" aria-label="${on ? "Tirar dos favoritos" : "Favoritar"} ${nome}" title="${on ? "Tirar dos favoritos" : "Favoritar artista"}">${on ? "★" : "☆"}</button></li>`; }).join("");
+}
+/* capa de cada artista = o post MAIS FAMOSO dele (maior nota de todos os tempos), não só do período; fica guardado por 14 dias */
+const CAPA_TTL = 14 * 864e5;
+const lerCapas = () => { try { const o = JSON.parse(LS.get("n34_artcapa", "{}")); return o && typeof o === "object" && !Array.isArray(o) ? o : {}; } catch { return {}; } };
+async function buscarCapa(tag) {
+  const r = await buscarLista(tag + " sort:score:desc", 0, 6);
+  const p = r.posts.find(passaFiltros); if (!p) return null;
+  return { u: p.preview_url || imgAlta(p), fb: p.sample_url || "", sc: Number(p.score) || 0, t: Date.now() };
+}
+async function pintarCapas(l, seq) {
+  const capas = lerCapas(), falta = [];
+  const aplicar = (tag, c) => {
+    const im = document.querySelector(`#topTags .acard[data-tag="${CSS.escape(tag)}"] .aimg img`); if (!im || !c || !c.u) return;
+    im.onerror = () => { if (c.fb && im.src !== c.fb) im.src = c.fb; else im.style.visibility = "hidden"; };
+    if (im.getAttribute("src") !== c.u) im.src = c.u; im.style.visibility = ""; im.title = "Post mais famoso do artista · ▲ " + c.sc;
+  };
+  for (const o of l) { const c = capas[o.tag]; if (c && Date.now() - c.t < CAPA_TTL) aplicar(o.tag, c); else falta.push(o.tag); }
+  if (!falta.length) return;
+  await emLotes(falta, 3, async tag => { if (seq !== topTagsSeq) return; try { const c = await buscarCapa(tag); if (c) { capas[tag] = c; if (seq === topTagsSeq) aplicar(tag, c); } } catch {} });
+  const novas = Object.entries(capas).sort((a, b) => b[1].t - a[1].t).slice(0, 300);
+  LS.set("n34_artcapa", JSON.stringify(Object.fromEntries(novas)));
 }
 async function carregarTopTags() {
   if (!creds().uid || !creds().key) return abrirCfg("Preencha User ID e API key.");
@@ -4383,16 +4447,6 @@ async function emLotes(itens, n, fn) {   // roda fn em todos os itens, n por vez
   await Promise.all(Array.from({ length: Math.min(n, itens.length) }, async () => { while (i < itens.length) { const k = i++; try { out[k] = { ok: true, v: await fn(itens[k]) }; } catch (e) { out[k] = { ok: false, e }; } } }));
   return out;
 }
-async function comRetentativa(fn, vezes = 2) {   // tenta de novo quando o Rule34 limita pedidos ou oscila (429, 5xx, rede)
-  for (let i = 0; ; i++) {
-    try { return await fn(); }
-    catch (e) {
-      const m = String(e && e.message || e);
-      if (i >= vezes || !(e instanceof TypeError || /HTTP (429|5\d\d)|rate limit|too many/i.test(m))) throw e;
-      await new Promise(r => setTimeout(r, 700 * 2 ** i));
-    }
-  }
-}
 async function segCarregar(reset) {
   if (!creds().uid || !creds().key) return abrirCfg("Preencha User ID e API key.");
   const seq = ++segSeq;
@@ -4400,21 +4454,19 @@ async function segCarregar(reset) {
   $("segMais").hidden = true; $("segMsg").textContent = "Sorteando posts…";
   const tags = segProximasTags(reset), porTag = tags.length === 1 ? 30 : Math.max(2, Math.ceil(30 / tags.length));
   try {
-    const res = await emLotes(tags, 2, t => comRetentativa(() => buscarLista(t + " sort:random", 0, porTag))); if (seq !== segSeq) return;
-    const falhas = res.filter(r => !r.ok).length;
+    const res = await emLotes(tags, 4, t => buscarLista(t + " sort:random", 0, porTag)); if (seq !== segSeq) return;
     if (res.every(r => !r.ok)) throw res[0].e;
     const novos = []; for (const p of embaralhar(res.filter(r => r.ok).flatMap(r => r.v.posts))) if (passaFiltros(p) && !segPosts.some(x => x.id === p.id) && !novos.some(x => x.id === p.id)) novos.push(p);
     if (reset) $("segGrid").innerHTML = "";
     const ini = segPosts.length; segPosts.push(...novos);
     $("segGrid").insertAdjacentHTML("beforeend", novos.map((p, k) => `<a class="segc" href="${n34Post(p.id)}" data-nl data-i="${ini + k}" aria-label="Abrir"><img src="${esc(imgAlta(p))}" ${fbAttr(p)} referrerpolicy="no-referrer" loading="lazy" decoding="async" alt="">${tipoDe(p) === "video" ? vidBadge(p.file_url) : ""}</a>`).join(""));
     observarDur($("segGrid"));
-    $("segMsg").textContent = (segPosts.length ? `${segPosts.length} posts em ordem aleatória${segSel ? " de " + bonitoTag(segSel) : ""}.` : "Nenhum post encontrado (confira a blacklist e os filtros).") + (falhas ? ` ${falhas} de ${tags.length} tags não responderam desta vez; toque em Embaralhar para tentar de novo.` : "");
+    $("segMsg").textContent = segPosts.length ? `${segPosts.length} posts em ordem aleatória${segSel ? " de " + bonitoTag(segSel) : ""}.` : "Nenhum post encontrado (confira a blacklist e os filtros).";
     $("segMais").hidden = !segPosts.length;
-  } catch (e) { if (seq === segSeq) { $("segGrid").innerHTML = ""; $("segMsg").innerHTML = msgErro(e) + ' <button type="button" class="ghost" id="segRetry">Tentar de novo</button>'; } }
+  } catch (e) { if (seq === segSeq) { $("segGrid").innerHTML = ""; $("segMsg").innerHTML = "Erro: " + msgErro(e); } }
 }
 $("segGrid").addEventListener("click", e => { const b = e.target.closest(".segc[data-i]"); if (b) abrirLista(segPosts, +b.dataset.i); });
 $("segShuf").onclick = () => segCarregar(true);
-$("segMsg").addEventListener("click", e => { if (e.target.closest("#segRetry")) segCarregar(true); });
 $("segMais").onclick = () => segCarregar(false);
 $("segChips").addEventListener("click", e => {
   const b = e.target.closest("button, a[data-t]"); if (!b) return;
@@ -4433,7 +4485,7 @@ $("segAdd").onclick = async () => {
       const r = await buscarLista(t, 0, 1, true);
       if (!r.posts.length) { toast(`Não achei posts de “${bonitoTag(t)}”. Escolha uma tag da lista.`); continue; }
       seguindo.unshift({ tag: t, ts: Date.now(), ico: "" }); add++; novos.push(t);
-    } catch (e) { toast(erroAmigavel(e)); }
+    } catch (e) { toast("Erro ao buscar: " + (e && e.message ? e.message : "tente de novo")); }
   }
   $("segAdd").disabled = false;
   if (add) { segGravar(); novos.forEach(t => iconeAuto(t)); $("segIn").value = ""; segSel = ""; toast(add === 1 ? "Seguindo " + bonitoTag(seguindo[0].tag) : `Seguindo ${add} tags`); segRender(true); }
