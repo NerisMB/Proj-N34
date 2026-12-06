@@ -1,14 +1,53 @@
 
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=venom&color=8B5CF6&height=220&section=header&text=N34&fontSize=90&fontColor=ffffff&animation=fadeIn&fontAlignY=45&desc=Your%20personal%20browsing%20experience&descSize=17&descAlignY=65" width="100%">
+<img src="https://capsule-render.vercel.app/api?type=venom&color=8B5CF6&height=160&section=header&text=N34&fontSize=85&fontColor=ffffff&animation=fadeIn&fontAlignY=55" width="100%">
 
-[![Acessar N34](https://img.shields.io/badge/ACESSAR_N34-8B5CF6?style=for-the-badge)](https://nerismb.github.io/Proj-N34/)
+<a href="https://nerismb.github.io/Proj-N34/">
+<img src="https://img.shields.io/badge/ABRIR_N34-8B5CF6?style=for-the-badge" />
+</a>
 
-[![GitHub](https://img.shields.io/badge/GITHUB-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/nerismb/Proj-N34)
+<a href="https://github.com/nerismb/Proj-N34">
+<img src="https://img.shields.io/badge/SOURCE_CODE-24212E?style=for-the-badge&logo=github&logoColor=white" />
+</a>
 
-### Um espaço pessoal para explorar, organizar e personalizar.
+</div>
 
-<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=16&duration=3000&pause=1000&color=A78BFA&center=true&vCenter=true&width=500&lines=Explore.+Organize.+Personalize.;Your+content%2C+your+experience.;Welcome+to+N34">
+<div align="center">
+
+<table>
+<tr>
+<td colspan="6" align="left">
+<strong>💜 N34</strong> &nbsp; <sub>PERSONAL CLIENT</sub>
+</td>
+</tr>
+<tr align="center">
+<td>⌂<br>Início</td>
+<td>⌕<br>Explorar</td>
+<td>🔥<br>TOP 10</td>
+<td>♡<br>Favoritos</td>
+<td>▦<br>Grupos</td>
+<td>▧<br>Galeria</td>
+</tr>
+<tr>
+<td colspan="6" align="center">
+
+### Explore. Organize. Personalize.
+
+**Tudo o que você precisa, em um só lugar.**
+
+</td>
+</tr>
+<tr align="center">
+<td colspan="2">🔎 Explorar</td>
+<td colspan="2">⭐ Favoritos</td>
+<td colspan="2">📁 Coleções</td>
+</tr>
+<tr align="center">
+<td colspan="6">
+<sub>Uma interface pessoal, organizada e personalizável.</sub>
+</td>
+</tr>
+</table>
 
 </div>
