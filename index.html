@@ -1418,6 +1418,134 @@
   .mdc-pxtag.err { color:var(--err); border-color:var(--err); background:rgba(255,143,163,.1); box-shadow:none; }
   .mdc-pxtag.wait { color:var(--muted); box-shadow:none; }
   .mdc-pxtag[hidden] { display:none; }
+
+  /* ===== Minhas imagens: formatos (Galeria | Discord), autor, abrir no navegador ===== */
+  .mincontrols { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-left:auto; }
+  .minmodo { flex:none; }
+  .minmodo button { display:inline-flex; align-items:center; gap:6px; }
+  .minmodo svg { width:15px; height:15px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  .gopen { position:absolute; top:6px; right:44px; z-index:3; display:grid; place-items:center; width:32px; height:32px; padding:0; border:1px solid rgba(255,255,255,.25); border-radius:50%; background:rgba(20,8,36,.65); color:#fff; font-size:.95rem; line-height:1; opacity:0; cursor:pointer; transition:opacity .18s, background .18s; -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); }
+  .gopen:hover, .gopen:focus-visible { background:rgba(124,58,237,.85); opacity:1; }
+  .gcell:hover .gopen, .gcell:focus-within .gopen, .dcm-img:hover .gopen, .dcm-img:focus-within .gopen, .dcm-img:hover .gx, .dcm-img:focus-within .gx { opacity:1; }
+  @media (hover:none) { .gopen, .dcm-img .gx { opacity:.9; } }
+  #minVStar { position:absolute; z-index:6; }
+  .mdc-so { display:flex; flex-direction:column; gap:10px; }
+  .mdc-so label { display:flex; flex-direction:column; gap:4px; font-size:.78rem; color:var(--muted); }
+  .mdc-so input { width:100%; min-height:42px; padding:0 12px; font-size:.9rem; }
+  .mdc-dica { margin:0; font-size:.78rem; color:var(--muted); line-height:1.45; }
+  .mdc-so[hidden] { display:none; }
+  /* --- formato Discord --- */
+  #minChat { position:relative; background:linear-gradient(180deg,rgba(24,11,42,.94),rgba(12,5,22,.96)); border:1px solid var(--line); border-radius:14px; overflow:hidden; color:#e4d8fb; font-family:var(--fb,system-ui,sans-serif); box-shadow:0 18px 50px rgba(0,0,0,.35); }
+  #minChat[hidden] { display:none; }
+  .dc-topo { display:flex; align-items:center; gap:8px; height:48px; padding:0 16px; background:rgba(30,14,52,.78); border-bottom:1px solid var(--line); box-shadow:0 1px 0 rgba(0,0,0,.25); color:var(--fg); font-weight:600; font-size:1rem; }
+  .dc-hash { color:var(--accent); font-size:1.5rem; font-weight:400; line-height:1; }
+  .dc-topo b { flex:0 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .dc-sep { flex:none; width:1px; height:24px; background:var(--line); margin:0 4px; }
+  .dc-sub { color:var(--muted); font-size:.8rem; font-weight:400; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .dc-lista { height:min(74vh,860px); overflow-y:auto; padding:8px 0 20px; overscroll-behavior:contain; scrollbar-color:rgba(168,85,247,.55) transparent; }
+  .dc-intro { padding:16px 16px 8px; }
+  .dc-intro i { display:grid; place-items:center; width:68px; height:68px; border-radius:50%; background:linear-gradient(135deg,rgba(124,58,237,.55),rgba(168,85,247,.35)); color:#fff; font-size:2.2rem; font-style:normal; margin-bottom:8px; }
+  .dc-intro h3 { margin:0 0 4px; font-size:1.7rem; color:var(--fg); font-weight:700; }
+  .dc-intro p { margin:0; color:var(--muted); font-size:.95rem; }
+  .dc-mais, .dc-vazio { text-align:center; color:var(--muted); font-size:.8rem; padding:14px 16px; }
+  .dc-data { display:flex; align-items:center; gap:8px; margin:16px 16px 6px; color:var(--muted); font-size:.75rem; font-weight:600; }
+  .dc-data::before, .dc-data::after { content:""; flex:1; height:1px; background:var(--line); }
+  .dcm { position:relative; padding:2px 16px 2px 72px; min-height:22px; margin-top:17px; }
+  .dcm.dcm-c { margin-top:0; }
+  .dc-data + .dcm { margin-top:0; }
+  .dcm:hover { background:rgba(168,85,247,.07); }
+  .dcm-av { position:absolute; left:16px; top:4px; width:40px; height:40px; border-radius:50%; background:linear-gradient(135deg,var(--accent2),var(--accent)); color:#fff; display:grid; place-items:center; font-weight:700; overflow:hidden; }
+  .dcm-av img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .dcm-cab { display:flex; align-items:center; flex-wrap:wrap; gap:6px 8px; line-height:1.375rem; }
+  .dcm-nome { color:#f1e7ff; font-weight:500; font-size:1rem; }
+  .dcm-app { display:inline-flex; align-items:center; height:15px; padding:0 5px; border-radius:4px; background:var(--accent2); color:#fff; font-size:.62rem; font-weight:600; letter-spacing:.02em; }
+  .dcm-hora { color:var(--muted); font-size:.75rem; }
+  .dcm-hc { position:absolute; left:0; top:4px; width:56px; text-align:right; color:var(--muted); font-size:.68rem; opacity:0; }
+  .dcm:hover .dcm-hc { opacity:1; }
+  .dcm-txt { font-size:1rem; line-height:1.375rem; color:#e4d8fb; white-space:pre-wrap; overflow-wrap:anywhere; }
+  .dcm-txt a { color:#c084fc; text-decoration:none; }
+  .dcm-txt a:hover { text-decoration:underline; }
+  .dcm-imgs { display:flex; flex-wrap:wrap; gap:4px; margin-top:4px; }
+  .dcm-img { position:relative; display:inline-block; max-width:min(100%,400px); border-radius:8px; overflow:hidden; line-height:0; background:rgba(40,20,70,.55); cursor:zoom-in; }
+  .dcm-img > img { display:block; max-width:100%; max-height:350px; width:auto; height:auto; min-width:90px; min-height:60px; border-radius:8px; }
+  .dcm-img .gfav, .dcm-img .gx, .dcm-img .gopen { line-height:1; }
+  .dc-fim { position:absolute; left:50%; bottom:14px; transform:translateX(-50%); z-index:5; padding:8px 16px; border:0; border-radius:999px; background:linear-gradient(135deg,var(--accent2),var(--accent)); color:#fff; font-weight:600; font-size:.82rem; white-space:nowrap; box-shadow:0 4px 16px rgba(0,0,0,.45); cursor:pointer; }
+  .dc-fim[hidden] { display:none; }
+
+  /* ===== Visualizador no estilo do Discord: SÓ quando aberto pelo formato Discord (classe .dc no #minView) ===== */
+  .lb-autor, .lb-topo { display:none; }
+  #minView.dc { padding:0; background:rgba(6,2,12,.93); }
+  #minView.dc .vbar, #minView.dc #minVX, #minView.dc #minVStar { display:none !important; }
+  #minView.dc #minVBody { position:absolute; inset:0; display:flex; overflow:auto; box-sizing:border-box; padding:calc(70px + env(safe-area-inset-top,0px)) 24px calc(24px + env(safe-area-inset-bottom,0px)); }
+  #minView.dc #minVBody img { position:static; inset:auto; margin:auto; flex:none; max-width:100%; max-height:100%; width:auto; height:auto; border-radius:4px; box-shadow:0 18px 60px rgba(0,0,0,.65); cursor:zoom-in; }
+  #minView.dc.zoom #minVBody img { max-width:none; max-height:none; cursor:zoom-out; }
+  #minView.dc .lb-autor { display:flex; align-items:center; gap:12px; position:absolute; z-index:6; top:calc(14px + env(safe-area-inset-top,0px)); left:16px; max-width:calc(100% - 270px); min-width:0; }
+  .lb-av { position:relative; flex:none; display:grid; place-items:center; width:40px; height:40px; border-radius:50%; overflow:hidden; background:linear-gradient(135deg,var(--accent2),var(--accent)); color:#fff; font-weight:700; }
+  .lb-av img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .lb-info { display:flex; flex-direction:column; min-width:0; line-height:1.25; }
+  .lb-info b { color:#e9d5ff; font-weight:600; font-size:.98rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .lb-info small { color:var(--muted); font-size:.78rem; white-space:nowrap; }
+  #minView.dc .lb-topo { display:flex; align-items:center; gap:10px; position:absolute; z-index:7; top:calc(14px + env(safe-area-inset-top,0px)); right:16px; }
+  .lb-pilula { display:flex; align-items:center; gap:2px; padding:4px; border-radius:12px; background:rgba(22,10,40,.9); border:1px solid rgba(192,132,252,.3); box-shadow:0 8px 26px rgba(0,0,0,.45); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); }
+  .lb-pilula button, .lb-x { display:grid; place-items:center; width:38px; height:36px; padding:0; border:0; border-radius:9px; background:transparent; color:#e9d5ff; cursor:pointer; transition:background .15s, color .15s; }
+  .lb-pilula button:hover, .lb-pilula button:focus-visible, .lb-x:hover, .lb-x:focus-visible { background:rgba(168,85,247,.28); color:#fff; }
+  .lb-pilula svg, .lb-x svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  #lbMais svg { fill:currentColor; stroke:none; }
+  .lb-pilula #lbFav.on { color:#fbbf24; }
+  .lb-pilula #lbFav.on svg { fill:#fbbf24; }
+  .lb-x { width:42px; height:40px; border-radius:11px; background:rgba(22,10,40,.9); border:1px solid rgba(192,132,252,.3); box-shadow:0 8px 26px rgba(0,0,0,.45); }
+  .lb-menu { position:absolute; top:50px; right:52px; min-width:190px; padding:6px; border-radius:12px; background:rgba(22,10,40,.97); border:1px solid rgba(192,132,252,.3); box-shadow:0 14px 36px rgba(0,0,0,.55); }
+  .lb-menu[hidden] { display:none; }
+  .lb-menu button { display:block; width:100%; padding:10px 12px; border:0; border-radius:8px; background:transparent; color:#e9d5ff; font:inherit; font-size:.92rem; text-align:left; cursor:pointer; }
+  .lb-menu button:hover, .lb-menu button:focus-visible { background:rgba(168,85,247,.25); }
+  .lb-menu .perigo { color:#fda4af; }
+  .lb-menu .perigo:hover { background:rgba(244,63,94,.2); }
+  /* ===== Reyna: falar no servidor, comandos, logs, resposta (só no formato Discord e no cartão) ===== */
+  .dc-comp { display:flex; align-items:center; gap:8px; padding:10px 12px; border-top:1px solid var(--line); background:rgba(30,14,52,.78); }
+  .dc-canalbtn { display:inline-flex; align-items:center; gap:4px; flex:none; max-width:44%; height:42px; padding:0 12px; border:1px solid var(--line); border-radius:10px; background:rgba(168,85,247,.14); color:#e9d5ff; font:600 .85rem var(--fb,system-ui); cursor:pointer; }
+  .dc-canalbtn .dc-hash { font-size:1.1rem; }
+  .dc-canalbtn #dcCanalNome { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .dc-canalbtn i { font-style:normal; color:var(--muted); }
+  #dcTexto { flex:1; min-width:0; height:42px; padding:0 14px; border:1px solid var(--line); border-radius:10px; background:rgba(12,5,22,.75); color:var(--fg); font:inherit; font-size:.95rem; }
+  #dcTexto:focus { outline:2px solid var(--accent); outline-offset:1px; }
+  .dc-env { flex:none; width:46px; height:42px; border:0; border-radius:10px; background:linear-gradient(135deg,var(--accent2),var(--accent)); color:#fff; font-size:1.05rem; cursor:pointer; }
+  .dc-comp.off .dc-canalbtn, .dc-comp.off .dc-env { opacity:.45; cursor:default; }
+  .dc-comp.off #dcTexto { opacity:.7; }
+  .dc-saida { padding:8px 14px; font-size:.84rem; line-height:1.45; white-space:pre-line; color:#e9d5ff; background:rgba(124,58,237,.18); border-top:1px solid var(--line); }
+  .dc-saida.err { color:var(--err); background:rgba(255,143,163,.1); }
+  .dc-saida[hidden], .dc-resp[hidden], .dc-cmds[hidden], .dc-canais[hidden] { display:none; }
+  .dc-resp { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:7px 14px; font-size:.82rem; color:var(--muted); background:rgba(30,14,52,.9); border-top:1px solid var(--line); }
+  .dc-resp b { color:#e9d5ff; }
+  .dc-resp button { border:0; background:transparent; color:var(--muted); font-size:1rem; cursor:pointer; padding:2px 6px; }
+  .dc-cmds { position:absolute; left:12px; right:12px; bottom:70px; z-index:9; margin:0; padding:6px; list-style:none; max-height:260px; overflow:auto; border:1px solid rgba(192,132,252,.35); border-radius:12px; background:rgba(22,10,40,.98); box-shadow:0 14px 36px rgba(0,0,0,.55); }
+  .dc-cmds button { display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 10px; width:100%; padding:9px 12px; border:0; border-radius:8px; background:transparent; color:#e9d5ff; font:inherit; font-size:.9rem; text-align:left; cursor:pointer; }
+  .dc-cmds button.on, .dc-cmds button:hover { background:rgba(168,85,247,.25); }
+  .dc-cmds i { font-style:normal; color:var(--muted); font-size:.8rem; }
+  .dc-cmds span { flex:1 1 100%; color:var(--muted); font-size:.78rem; }
+  .dc-canais { position:absolute; left:12px; bottom:70px; z-index:9; width:min(380px,calc(100% - 24px)); max-height:340px; display:flex; flex-direction:column; border:1px solid rgba(192,132,252,.35); border-radius:12px; background:rgba(22,10,40,.98); box-shadow:0 14px 36px rgba(0,0,0,.55); overflow:hidden; }
+  .dc-canais input { margin:8px; height:38px; padding:0 12px; border:1px solid var(--line); border-radius:9px; background:rgba(12,5,22,.8); color:var(--fg); font:inherit; font-size:.9rem; }
+  #dcCanaisLista { overflow:auto; padding:0 6px 8px; }
+  .dc-cat { padding:10px 10px 4px; color:var(--muted); font-size:.7rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; }
+  .dc-canal { display:flex; align-items:center; gap:6px; width:100%; padding:8px 10px; border:0; border-radius:8px; background:transparent; color:#e9d5ff; font:inherit; font-size:.92rem; text-align:left; cursor:pointer; }
+  .dc-canal span { color:var(--accent); font-size:1.05rem; }
+  .dc-canal:hover, .dc-canal.on { background:rgba(168,85,247,.25); }
+  .dc-fim { bottom:96px; }
+  .dcm-acoes { position:absolute; top:-12px; right:16px; z-index:3; display:flex; opacity:0; transition:opacity .15s; }
+  .dcm:hover .dcm-acoes, .dcm:focus-within .dcm-acoes { opacity:1; }
+  .dcm-resp { padding:4px 10px; border:1px solid var(--line); border-radius:8px; background:rgba(22,10,40,.95); color:#e9d5ff; font:600 .75rem var(--fb,system-ui); cursor:pointer; }
+  .dcm-resp:hover { background:rgba(168,85,247,.3); }
+  @media (hover:none) { .dcm-acoes { opacity:.9; } }
+  .mdc-reyna { display:flex; flex-direction:column; gap:10px; padding:12px; border:1px solid var(--line); border-radius:12px; background:rgba(168,85,247,.07); }
+  .mdc-reyna[hidden] { display:none; }
+  .mdc-rey-cab { display:flex; align-items:center; gap:12px; }
+  .mdc-rey-cab b { display:block; color:#f1e7ff; font-weight:600; }
+  .mdc-rey-cab small { color:var(--muted); font-size:.78rem; }
+  .mdc-rey-av { position:relative; display:grid; place-items:center; width:40px; height:40px; border-radius:50%; overflow:hidden; background:linear-gradient(135deg,var(--accent2),var(--accent)); color:#fff; font-weight:700; flex:none; }
+  .mdc-rey-av img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .mdc-reyna .mdc-botoes .ghost:disabled { opacity:.45; }
+  @media (max-width:560px) { .dc-canalbtn { max-width:38%; } .dc-cmds, .dc-canais { bottom:66px; } }
+  @media (max-width:560px) { #minView.dc #minVBody { padding:calc(66px + env(safe-area-inset-top,0px)) 8px 12px; } #minView.dc .lb-autor { left:10px; max-width:calc(100% - 215px); } #minView.dc .lb-topo { right:8px; gap:6px; } .lb-pilula button { width:34px; } .lb-x { width:38px; } .lb-menu { right:46px; } }
+  @media (max-width:560px) { .dcm { padding-left:62px; padding-right:10px; } .dcm-av { left:10px; width:38px; height:38px; } .dcm-hc { display:none; } .dc-lista { height:72vh; } .dc-topo { padding:0 12px; } }
   /* ===== Cartão do Discord ===== */
   .mindc { margin:0 0 16px; border:1px solid var(--line); border-radius:16px; background:linear-gradient(180deg,rgba(168,85,247,.10),rgba(124,58,237,.03)); overflow:hidden; }
   .mindc > summary { list-style:none; cursor:pointer; padding:13px 16px; display:flex; flex-direction:column; gap:10px; }
@@ -1770,6 +1898,16 @@
           <label>ID do canal (pode ser mais de um, separados por espaço)<input id="minDcCanal" type="text" inputmode="numeric" autocomplete="off" placeholder="ex.: 123456789012345678"></label>
         </div>
         <div id="minDcConn" class="mdc-conn" hidden><span>Canal</span><code id="minDcConnIds"></code></div>
+        <div id="minDcAutorBox" class="mdc-so" hidden>
+          <label>Só importar imagens de (opcional)<input id="minDcSo" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ex.: Reyna (separe vários por vírgula)"></label>
+          <div class="mdc-botoes"><button id="minDcSoReyna" class="ghost" type="button">Só a Reyna</button><button id="minDcSoTodos" class="ghost" type="button">Todos os autores</button></div>
+          <p class="mdc-dica">Vale para as próximas imagens: as que já estão guardadas continuam.</p>
+        </div>
+        <div id="minDcReyna" class="mdc-reyna" hidden>
+          <div class="mdc-rey-cab"><span class="mdc-rey-av" id="reyAv"></span><div><b id="reyNome">Reyna</b><small id="reyInfo"></small></div></div>
+          <div class="mdc-botoes"><button id="reyLogCriar" class="ghost" type="button">Criar canal de logs</button><button id="reyLogToggle" class="ghost" type="button" disabled>Ligar logs</button></div>
+          <p class="mdc-dica" id="reyDica"></p>
+        </div>
         <div class="mdc-botoes">
           <button id="minDcLiga" class="ghost" type="button">Conectar</button>
           <button id="minDcDesl" class="ghost danger" type="button" hidden>Desconectar</button>
@@ -1793,12 +1931,18 @@
     </div>
     <div class="galtools" id="minTools" hidden>
       <div id="minFiltro" class="galchips" role="group" aria-label="Filtrar por tipo"></div>
+      <div class="mincontrols">
+      <div id="minModo" class="galchips minmodo" role="group" aria-label="Formato de exibição">
+        <button type="button" data-m="galeria" class="on" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>Galeria</button>
+        <button type="button" data-m="discord" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.3A8 8 0 1 1 21 12z"/></svg>Discord</button>
+      </div>
       <select id="minOrdem" aria-label="Ordenar" data-rot="Ordenar:">
         <option value="antigo" data-ic="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2">Mais antigas primeiro</option>
         <option value="novo" data-ic="M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0">Mais recentes primeiro</option>
         <option value="tamanho" data-ic="M4 6h16M4 12h10M4 18h6">Maiores primeiro</option>
         <option value="aleatorio" data-ic="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5">Ordem aleatória</option>
       </select>
+      </div>
     </div>
     <div id="minSelBar" hidden>
       <span id="minSelN" role="status"></span>
@@ -1807,6 +1951,20 @@
       <button id="minSelFim" class="ghost" type="button">Concluir</button>
     </div>
     <div id="minGrid"></div>
+    <div id="minChat" hidden>
+      <div class="dc-topo"><span class="dc-hash">#</span><b id="dcCanal">canal</b><span class="dc-sep"></span><span id="dcSub" class="dc-sub"></span></div>
+      <div class="dc-lista" id="dcLista" tabindex="0" aria-label="Mensagens do canal"></div>
+      <button class="dc-fim" id="dcFim" type="button" hidden>Ir para as mais recentes ↓</button>
+      <div class="dc-saida" id="dcSaida" hidden role="status"></div>
+      <div class="dc-resp" id="dcResp" hidden><span id="dcRespTxt"></span><button type="button" id="dcRespX" aria-label="Cancelar resposta">✕</button></div>
+      <ul class="dc-cmds" id="dcCmds" hidden role="listbox" aria-label="Comandos"></ul>
+      <div class="dc-canais" id="dcCanais" hidden role="listbox" aria-label="Escolher canal"><input id="dcCanaisBusca" type="text" placeholder="Procurar canal" autocomplete="off"><div id="dcCanaisLista"></div></div>
+      <div class="dc-comp off" id="dcComp">
+        <button type="button" class="dc-canalbtn" id="dcCanalBtn" aria-haspopup="listbox" aria-expanded="false" title="Escolher o canal onde a mensagem será enviada"><span class="dc-hash">#</span><span id="dcCanalNome">canal</span><i aria-hidden="true">▾</i></button>
+        <input id="dcTexto" type="text" maxlength="2000" autocomplete="off" autocapitalize="off" placeholder="Conecte o Discord para falar no servidor" aria-label="Mensagem" disabled>
+        <button type="button" class="dc-env" id="dcEnviar" aria-label="Enviar" disabled>➤</button>
+      </div>
+    </div>
     <div class="galmais"><button id="minMais" class="ghost" type="button" hidden>Mostrar mais</button></div>
   </section>
 
@@ -1920,8 +2078,24 @@
   <button class="ghost" id="minVX" type="button" aria-label="Fechar" style="position:absolute;top:calc(10px + env(safe-area-inset-top,0px));right:10px;min-height:44px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <button class="vnav" id="minVPrev" type="button" aria-label="Anterior" style="left:6px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
   <div id="minVBody"><img id="minVImg" alt=""></div>
+  <div class="lb-autor" id="lbAutor"><span class="lb-av" id="lbAv"></span><span class="lb-info"><b id="lbNome"></b><small id="lbHora"></small></span></div>
+  <div class="lb-topo" id="lbTopo">
+    <div class="lb-pilula" role="toolbar" aria-label="Ações da imagem">
+      <button type="button" id="lbZoom" aria-label="Ampliar" title="Ampliar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></button>
+      <button type="button" id="lbFav" aria-label="Favoritar" title="Favoritar" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17.5 6.6 20.4l1-6.1-4.4-4.3 6.1-.9z"/></svg></button>
+      <button type="button" id="lbAbrir" aria-label="Abrir no navegador" title="Abrir no navegador"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></button>
+      <button type="button" id="lbMais" aria-label="Mais opções" title="Mais opções" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></button>
+    </div>
+    <button type="button" id="lbX" class="lb-x" aria-label="Fechar" title="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="lb-menu" id="lbMenu" role="menu" hidden>
+      <button type="button" role="menuitem" id="lbBaixar">Baixar</button>
+      <button type="button" role="menuitem" id="lbCopiar">Copiar imagem</button>
+      <button type="button" role="menuitem" id="lbRemover" class="perigo">Remover</button>
+    </div>
+  </div>
+  <button class="gfav" id="minVStar" data-fid="" type="button" aria-label="Favoritar" style="top:calc(10px + env(safe-area-inset-top,0px));left:10px;width:44px;height:44px;font-size:1.3rem">☆</button>
   <button class="vnav" id="minVNext" type="button" aria-label="Próxima" style="right:6px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-  <div class="vbar"><span id="minVInfo"></span><button class="ghost" id="minVFav" type="button">☆ Favoritar</button><button class="ghost" id="minVCopiar" type="button">Copiar</button><button class="btn" id="minVDown" type="button">Baixar</button><button class="ghost" id="minVDel" type="button">Remover</button></div>
+  <div class="vbar"><span id="minVInfo"></span><button class="ghost" id="minVAbrir" type="button">Abrir ↗</button><button class="ghost" id="minVFav" type="button">☆ Favoritar</button><button class="ghost" id="minVCopiar" type="button">Copiar</button><button class="btn" id="minVDown" type="button">Baixar</button><button class="ghost" id="minVDel" type="button">Remover</button></div>
 </div>
 <div id="toast" hidden></div>
 <div id="galView" hidden>
@@ -5077,6 +5251,10 @@ let minLegadoFeito = false;
 let minItens = [], minLista = [], minSel = null, minQtd = MIN_PAG, minUrls = [], minOcupado = false, minVId = null, minVUrl = null, minCarregado = false, minDBp = null, minDids = new Set();
 let minFiltro = LS.get("n34_minFiltro", "todos"), minOrdem = LS.get("n34_minOrdem", "antigo"), minFavMudou = false;
 const minAleat = new Map(), MIN_TIPOS = [["todos", "Todos"], ["fav", "★ Favoritos"], ["imagem", "Imagens"], ["gif", "GIFs"]];
+const minAutor = ""; try { localStorage.removeItem("n34_minAutor"); } catch {}
+let minAutorSig = "", minModo = LS.get("n34_minModo", "galeria") === "discord" ? "discord" : "galeria", minPorDid = new Map(), minDcMeta = false;
+let minChatQtd = 40, minChatSig = "", minChatUltChave = "", minChatForca = false, minChatGrudar = true, minChatTemMais = false, minChatCarregando = false;
+const minChatUrls = new Map();
 const minTipo = it => /gif/i.test((it.blob && it.blob.type) || it.name || "") ? "gif" : "imagem";
 const minCfg = { lim: 5, w: 1200, fmt: "image/webp", rev: false };   /* limite (MB), largura máx. (px), formato; rev: false = mais antigas primeiro (ordem de data) */
 try { localStorage.removeItem("n34_min_cfg"); } catch {}
@@ -5109,7 +5287,7 @@ async function minApagar(ids) {
   minItens = minItens.filter(it => !set.has(it.id));
   minRefazDids();
 }
-function minRefazDids() { minDids = new Set(minItens.map(i => i.did).filter(Boolean).concat(minDupDids)); }
+function minRefazDids() { minDids = new Set(minItens.map(i => i.did).filter(Boolean).concat(minDupDids)); minPorDid = new Map(minItens.filter(i => i.did).map(i => [i.did, i])); }
 async function minCarregar() {
   if (minCarregado) return;
   minItens = (await minTx("readonly", s => s.getAll())) || [];
@@ -5212,7 +5390,7 @@ async function minComprimir(file) {
 function minCelula(it, i) {
   const u = URL.createObjectURL(it.th || it.blob), m = !!(minSel && minSel.has(it.id));
   minUrls.push(u);
-  return `<div class="gcell${m ? " sel" : ""}" data-id="${esc(it.id)}"><button class="gth" data-i="${i}" type="button" aria-label="${minSel ? (m ? "Desmarcar" : "Marcar") : "Abrir"} imagem ${minPos.get(it.id) || i + 1}"${minSel ? ` aria-pressed="${m}"` : ""}><img class="ok" src="${u}" alt="" decoding="async" loading="lazy">${minTipo(it) === "gif" ? '<span class="gbadge">GIF</span>' : ""}<span class="gmeta"><span></span><span>${esc(minDataCurta(it.t))}</span></span></button>${minSel ? `<span class="gchk" aria-hidden="true">${m ? "✓" : ""}</span>` : `<button class="gfav${it.fav ? " on" : ""}" data-i="${i}" type="button" aria-pressed="${!!it.fav}" aria-label="${it.fav ? "Tirar dos favoritos" : "Favoritar"}">${it.fav ? "★" : "☆"}</button><button class="gx" data-i="${i}" type="button" aria-label="Remover imagem">✕</button>`}</div>`;
+  return `<div class="gcell${m ? " sel" : ""}" data-id="${esc(it.id)}"><button class="gth" data-i="${i}" type="button" aria-label="${minSel ? (m ? "Desmarcar" : "Marcar") : "Abrir"} imagem ${minPos.get(it.id) || i + 1}"${minSel ? ` aria-pressed="${m}"` : ""}><img class="ok" src="${u}" alt="" decoding="async" loading="lazy">${minTipo(it) === "gif" ? '<span class="gbadge">GIF</span>' : ""}<span class="gmeta"><span></span><span>${esc(minDataCurta(it.t))}</span></span></button>${minSel ? `<span class="gchk" aria-hidden="true">${m ? "✓" : ""}</span>` : `<button class="gfav${it.fav ? " on" : ""}" data-fid="${esc(it.id)}" data-i="${i}" type="button" aria-pressed="${!!it.fav}" aria-label="${it.fav ? "Tirar dos favoritos" : "Favoritar"}">${it.fav ? "★" : "☆"}</button><button class="gopen" data-i="${i}" type="button" aria-label="Abrir no navegador" title="Abrir no navegador">↗</button><button class="gx" data-i="${i}" type="button" aria-label="Remover imagem">✕</button>`}</div>`;
 }
 function minMaisCards() {                                  // mostra mais miniaturas sem refazer a grade inteira
   const de = Math.min(minQtd, minLista.length); minQtd += MIN_PAG;
@@ -5228,25 +5406,29 @@ function minVerificaMais() {                               // rolagem infinita
 function minRender() {
   minUrls.forEach(u => URL.revokeObjectURL(u)); minUrls = [];
   minItens.sort(minCmpData);
-  const g = $("minGrid"), n = minItens.length;
-  const cont = { todos: n, fav: 0, imagem: 0, gif: 0 }; for (const it of minItens) { cont[minTipo(it)]++; if (it.fav) cont.fav++; }
+  const g = $("minGrid"), n = minItens.length, base = minAutor ? minItens.filter(i => i.au === minAutor) : minItens;
+  const cont = { todos: base.length, fav: 0, imagem: 0, gif: 0 }; for (const it of base) { cont[minTipo(it)]++; if (it.fav) cont.fav++; }
   if (minFiltro !== "todos" && minFiltro !== "fav" && !cont[minFiltro]) minFiltro = "todos";
   $("minFiltro").innerHTML = MIN_TIPOS.filter(([k]) => k === "todos" || k === "fav" || cont[k]).map(([k, nome]) => `<button type="button" data-f="${k}" class="${k === minFiltro ? "on" : ""}" aria-pressed="${k === minFiltro}">${nome}<b>${cont[k] || 0}</b></button>`).join("");
-  let vista = minFiltro === "fav" ? minItens.filter(i => i.fav) : minFiltro === "todos" ? minItens.slice() : minItens.filter(i => minTipo(i) === minFiltro);
+  let vista = minFiltro === "fav" ? base.filter(i => i.fav) : minFiltro === "todos" ? base.slice() : base.filter(i => minTipo(i) === minFiltro);
   if (minOrdem === "novo") vista.reverse();
   else if (minOrdem === "tamanho") vista.sort((a, b) => b.size - a.size || minCmpData(a, b));
   else if (minOrdem === "aleatorio") { const r = i => { if (!minAleat.has(i.id)) minAleat.set(i.id, Math.random()); return minAleat.get(i.id); }; vista.sort((a, b) => r(a) - r(b)); }
   minLista = vista;
   minPos = new Map(minItens.map((it, i) => [it.id, i + 1]));
+  const chat = minModo === "discord"; if (chat) minSel = null;
+  $("view-minhas").classList.toggle("m-discord", chat); $("minChat").hidden = !chat; g.hidden = chat;
+  $("minModo").querySelectorAll("button").forEach(b => { const on = b.dataset.m === minModo; b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); });
   g.className = minSel ? "selmode" : "";
-  g.innerHTML = !minLista.length ? (n ? '<div class="galvazio muted" style="grid-column:1/-1"><b>Nada por aqui</b><p>Nenhuma imagem neste filtro.</p></div>' : "") : minLista.slice(0, minQtd).map((it, i) => minCelula(it, i)).join("");
+  g.innerHTML = chat ? "" : !minLista.length ? (n ? '<div class="galvazio muted" style="grid-column:1/-1"><b>Nada por aqui</b><p>Nenhuma imagem neste filtro.</p></div>' : "") : minLista.slice(0, minQtd).map((it, i) => minCelula(it, i)).join("");
   const total = minItens.reduce((s, it) => s + it.size, 0);
   $("minMsg").textContent = n ? n + (n === 1 ? " imagem" : " imagens") + " · " + minTam(total) : "";
   if (n && navigator.storage && navigator.storage.estimate) navigator.storage.estimate().then(e => { if (e && e.quota) $("minDcSEspL").textContent = "espaço usado · de " + minTam(e.quota); }).catch(() => {});
-  $("minSelBtn").hidden = !n; $("minSelBtn").textContent = minSel ? "Concluir" : "Selecionar"; $("minTools").hidden = !n;
-  $("minMais").hidden = minQtd >= minLista.length;
+  $("minSelBtn").hidden = !n || chat; $("minSelBtn").textContent = minSel ? "Concluir" : "Selecionar"; $("minTools").hidden = !n;
+  $("minMais").hidden = chat || minQtd >= minLista.length;
   $("minSelBar").hidden = !minSel; minSelAtualiza();
   requestAnimationFrame(minVerificaMais);
+  if (chat) minChatRender();
 }
 function minSelAtualiza() {
   if (!minSel) return;
@@ -5263,14 +5445,44 @@ menuSuspenso($("minOrdem"));
 $("minOrdem").onchange = e => { minOrdem = e.target.value; minAleat.clear(); LS.set("n34_minOrdem", minOrdem); minQtd = MIN_PAG; minRender(); };
 $("minOrdem").addEventListener("reselect", () => { if (minOrdem === "aleatorio") { minAleat.clear(); minQtd = MIN_PAG; minRender(); toast("Embaralhado de novo"); } });
 $("minFiltro").addEventListener("click", e => { const b = e.target.closest("button[data-f]"); if (!b) return; minFiltro = b.dataset.f; LS.set("n34_minFiltro", minFiltro); minQtd = MIN_PAG; minRender(); });
-const minFavPintar = it => { $("minVFav").textContent = it.fav ? "★ Favorito" : "☆ Favoritar"; $("minVFav").classList.toggle("on", !!it.fav); };
-$("minVFav").onclick = async () => {
-  const it = minItens.find(x => x.id === minVId); if (!it) return;
-  it.fav = !it.fav;
-  try { await minTx("readwrite", s => s.put(it)); } catch { it.fav = !it.fav; toast("Não consegui salvar"); return; }
-  minFavPintar(it); minFavMudou = true; toast(it.fav ? "Adicionado aos favoritos" : "Removido dos favoritos");
-  const b = $("minFiltro").querySelector('[data-f="fav"] b'); if (b) b.textContent = minItens.filter(x => x.fav).length;
-};
+const minFavPintar = it => { $("minVFav").textContent = it.fav ? "★ Favorito" : "☆ Favoritar"; $("minVFav").classList.toggle("on", !!it.fav); const st = $("minVStar"); st.dataset.fid = it.id; st.textContent = it.fav ? "★" : "☆"; st.classList.toggle("on", !!it.fav); st.setAttribute("aria-pressed", String(!!it.fav)); st.setAttribute("aria-label", it.fav ? "Tirar dos favoritos" : "Favoritar"); const lf = $("lbFav"); lf.classList.toggle("on", !!it.fav); lf.setAttribute("aria-pressed", String(!!it.fav)); lf.title = lf.ariaLabel = it.fav ? "Tirar dos favoritos" : "Favoritar"; };
+async function minFavAlternar(it) {                       // favoritar/desfavoritar (grade, formato Discord e visualizador)
+  const antes = !!it.fav; if (antes) delete it.fav; else it.fav = true;
+  try { await minTx("readwrite", st => st.put(it)); } catch { if (antes) it.fav = true; else delete it.fav; toast("Não consegui salvar"); return false; }
+  const c = $("minFiltro").querySelector('[data-f="fav"] b'); if (c) c.textContent = minItens.filter(x => x.fav && (!minAutor || x.au === minAutor)).length;
+  document.querySelectorAll('[data-fid="' + String(it.id).replace(/"/g, "") + '"]').forEach(b => { b.classList.toggle("on", !!it.fav); b.textContent = it.fav ? "★" : "☆"; b.setAttribute("aria-pressed", String(!!it.fav)); b.setAttribute("aria-label", it.fav ? "Tirar dos favoritos" : "Favoritar"); });
+  if (minVId === it.id) { minFavPintar(it); minFavMudou = true; }
+  else if (minFiltro === "fav") { minChatSig = ""; minRender(); }
+  toast(it.fav ? "Favoritado" : "Removido dos favoritos");
+  return true;
+}
+function minLbPintar(it) {                                  // estilo Discord: só quando a imagem foi aberta pelo formato Discord
+  const dc = minModo === "discord", v = $("minView");
+  v.classList.toggle("dc", dc); v.classList.remove("zoom"); $("lbMenu").hidden = true; $("lbMais").setAttribute("aria-expanded", "false");
+  if (!dc) return;
+  const nome = it.au || "Imagem importada";
+  $("lbNome").textContent = nome; $("lbHora").textContent = minChatHora(it.t);
+  $("lbAv").innerHTML = `<span>${esc((nome.trim()[0] || "?").toUpperCase())}</span>` + (it.av ? `<img src="${esc(it.av)}" alt="" onerror="this.remove()">` : "");
+}
+const minLbAlt = () => $("minView").classList.contains("dc");
+$("lbX").onclick = () => minFechar();
+$("lbZoom").onclick = () => $("minView").classList.toggle("zoom");
+$("minVImg").addEventListener("click", () => { if (minLbAlt()) $("minView").classList.toggle("zoom"); });
+$("lbMais").onclick = e => { e.stopPropagation(); const m = $("lbMenu"); m.hidden = !m.hidden; $("lbMais").setAttribute("aria-expanded", String(!m.hidden)); if (!m.hidden) $("lbBaixar").focus(); };
+document.addEventListener("pointerdown", e => { const m = $("lbMenu"); if (!m.hidden && !m.contains(e.target) && e.target.closest("#lbMais") === null) { m.hidden = true; $("lbMais").setAttribute("aria-expanded", "false"); } });
+addEventListener("keydown", e => { if (e.key === "Escape" && !$("minView").hidden && !$("lbMenu").hidden) { $("lbMenu").hidden = true; $("lbMais").setAttribute("aria-expanded", "false"); e.stopImmediatePropagation(); } }, true);
+$("lbBaixar").onclick = () => { $("lbMenu").hidden = true; $("minVDown").click(); };
+$("lbCopiar").onclick = () => { $("lbMenu").hidden = true; $("minVCopiar").click(); };
+$("lbRemover").onclick = () => { $("lbMenu").hidden = true; $("minVDel").click(); };
+const minVFavClique = async () => { const it = minItens.find(x => x.id === minVId); if (it) await minFavAlternar(it); };
+$("minVFav").onclick = minVFavClique; $("minVStar").onclick = minVFavClique; $("lbFav").onclick = minVFavClique;
+function minAbrirNavegador(it) {                           // abre a imagem em uma aba nova do navegador
+  const u = URL.createObjectURL(it.blob), w = window.open(u, "_blank");
+  if (!w) toast("O navegador bloqueou a nova aba. Libere os pop-ups deste site.");
+  setTimeout(() => URL.revokeObjectURL(u), 180000);
+}
+$("minVAbrir").onclick = () => { const it = minItens.find(x => x.id === minVId); if (it) minAbrirNavegador(it); };
+$("lbAbrir").onclick = () => $("minVAbrir").click();
 $("minMais").onclick = minMaisCards;
 addEventListener("scroll", minVerificaMais, { passive: true });
 $("minSelBtn").onclick = () => { minSel = minSel ? null : new Set(); minRender(); };
@@ -5294,15 +5506,8 @@ $("minGrid").addEventListener("click", async e => {
     const bt = cel.querySelector(".gth"); if (bt) { bt.setAttribute("aria-pressed", String(on)); bt.setAttribute("aria-label", on ? "Desmarcar" : "Marcar"); }
     minSelAtualiza(); return;
   }
-  const fv = e.target.closest(".gfav");
-  if (fv) {
-    const antes = !!it.fav; if (antes) delete it.fav; else it.fav = true;
-    try { await minTx("readwrite", s => s.put(it)); } catch { if (antes) it.fav = true; else delete it.fav; toast("Não consegui salvar"); return; }
-    if (minFiltro === "fav") { minRender(); toast("Removido dos favoritos"); return; }
-    fv.classList.toggle("on", !!it.fav); fv.textContent = it.fav ? "★" : "☆"; fv.setAttribute("aria-pressed", String(!!it.fav)); fv.setAttribute("aria-label", it.fav ? "Tirar dos favoritos" : "Favoritar");
-    const b = $("minFiltro").querySelector('[data-f="fav"] b'); if (b) b.textContent = minItens.filter(x => x.fav).length;
-    toast(it.fav ? "Favoritado" : "Removido dos favoritos"); return;
-  }
+  if (e.target.closest(".gfav")) { await minFavAlternar(it); return; }
+  if (e.target.closest(".gopen")) { minAbrirNavegador(it); return; }
   if (e.target.closest(".gx")) {
     if (!await confirmar("Remover imagem", "Esta imagem será apagada deste aparelho.", "Remover", true)) return;
     try { await minApagar([it.id]); } catch { toast("Não consegui remover"); return; }
@@ -5318,10 +5523,11 @@ function minAbrir(i) {
   if (minVUrl) URL.revokeObjectURL(minVUrl);
   minVUrl = URL.createObjectURL(it.blob);
   $("minVImg").src = minVUrl;
-  $("minVInfo").textContent = (i + 1) + "/" + minLista.length + " · " + minDataHora(it.t);
-  minFavPintar(it); $("minView").hidden = false; $("minVBody").scrollTop = 0; document.body.style.overflow = "hidden";
+  $("minVInfo").textContent = (i + 1) + "/" + minLista.length + " · " + minDataHora(it.t) + (it.au ? " · " + it.au : "");
+  minLbPintar(it); minFavPintar(it); $("minView").hidden = false; $("minVBody").scrollTop = 0; document.body.style.overflow = "hidden";
 }
 function minFechar() {
+  $("minView").classList.remove("dc", "zoom"); $("lbMenu").hidden = true;
   $("minView").hidden = true; $("minVImg").removeAttribute("src");
   if (minVUrl) { URL.revokeObjectURL(minVUrl); minVUrl = null; }
   document.body.style.overflow = ""; minVId = null;
@@ -5366,6 +5572,357 @@ addEventListener("keydown", e => {
   else if (e.key === "ArrowLeft") minNav(-1);
   else if (e.key === "ArrowRight") minNav(1);
 });
+
+/* ---------- Formato "igual ao Discord" (só vale quando o formato Discord está ligado) ---------- */
+$("minModo").addEventListener("click", e => {
+  const b = e.target.closest("button[data-m]"); if (!b || b.dataset.m === minModo) return;
+  minModo = b.dataset.m; LS.set("n34_minModo", minModo); minSel = null; minChatUltChave = ""; minRender();
+});
+const minChatDia = t => new Date(t).toLocaleDateString("pt-BR", { day: "numeric", month: "long", year: "numeric" });
+function minChatHora(t) {
+  const d = new Date(t), hm = d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }), dia0 = x => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime();
+  const dif = Math.round((dia0(new Date()) - dia0(d)) / 86400e3);
+  return dif === 0 ? "Hoje às " + hm : dif === 1 ? "Ontem às " + hm : d.toLocaleDateString("pt-BR") + " " + hm;
+}
+function minChatTexto(t) {                                  // texto seguro, com links clicáveis e as menções do Discord simplificadas
+  let h = esc(t);
+  h = h.replace(/&lt;a?:(\w+):\d+&gt;/g, ":$1:").replace(/&lt;@!?\d+&gt;/g, "@usuário").replace(/&lt;#\d+&gt;/g, "#canal").replace(/&lt;@&amp;\d+&gt;/g, "@cargo");
+  return h.replace(/(https?:\/\/[^\s<]+)/g, u => `<a href="${u}" target="_blank" rel="noopener noreferrer">${u}</a>`);
+}
+function minChatMsgs(lista, ordem) {                       // junta as imagens da mesma mensagem e ordena como o filtro pede
+  const mapa = new Map();
+  for (const it of lista) {
+    const k = it.mid || ("i" + it.id); let m = mapa.get(k);
+    if (!m) { m = { k, t: it.t, au: it.au || "", aid: it.aid || "", av: it.av || "", bot: !!it.bot, txt: it.txt || "", ch: it.ch || "", itens: [] }; mapa.set(k, m); }
+    m.itens.push(it); if (it.t < m.t) m.t = it.t;
+  }
+  const ms = [...mapa.values()]; ms.forEach(m => m.itens.sort((a, b) => (a.ai || 0) - (b.ai || 0)));
+  const asc = (a, b) => a.t - b.t || (a.k.length - b.k.length) || (a.k < b.k ? -1 : a.k > b.k ? 1 : 0);
+  if (ordem === "novo") ms.sort((a, b) => asc(b, a));
+  else if (ordem === "tamanho") { const mx = m => m.itens.reduce((x, i) => Math.max(x, i.size || 0), 0); ms.sort((a, b) => mx(b) - mx(a) || asc(a, b)); }
+  else if (ordem === "aleatorio") { const r = m => { const k = "m:" + m.k; if (!minAleat.has(k)) minAleat.set(k, Math.random()); return minAleat.get(k); }; ms.sort((a, b) => r(a) - r(b)); }
+  else ms.sort(asc);
+  return ms;
+}
+function minChatUrl(it) { let u = minChatUrls.get(it.id); if (!u) { u = URL.createObjectURL(it.blob); minChatUrls.set(it.id, u); } return u; }
+function minChatMsgHtml(m, compacto) {
+  const nome = m.au || "Imagem importada", hm = new Date(m.t).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+  const imgs = m.itens.map(it => `<div class="dcm-img" data-id="${esc(it.id)}"><img src="${minChatUrl(it)}" alt="" decoding="async">${minTipo(it) === "gif" ? '<span class="gbadge">GIF</span>' : ""}<button class="gfav${it.fav ? " on" : ""}" data-fid="${esc(it.id)}" type="button" aria-pressed="${!!it.fav}" aria-label="${it.fav ? "Tirar dos favoritos" : "Favoritar"}">${it.fav ? "★" : "☆"}</button><button class="gopen" type="button" aria-label="Abrir no navegador" title="Abrir no navegador">↗</button><button class="gx" type="button" aria-label="Remover imagem">✕</button></div>`).join("");
+  const txt = m.txt ? `<div class="dcm-txt">${minChatTexto(m.txt)}</div>` : "";
+  const resp = /^\d+$/.test(m.k) ? '<div class="dcm-acoes"><button class="dcm-resp" type="button" title="Responder" aria-label="Responder">↩ Responder</button></div>' : "";
+  if (compacto) return `<div class="dcm dcm-c" data-k="${esc(m.k)}">${resp}<time class="dcm-hc" title="${esc(minChatHora(m.t))}">${hm}</time>${txt}<div class="dcm-imgs">${imgs}</div></div>`;
+  const av = m.av ? `<img src="${esc(m.av)}" alt="" onerror="this.remove()">` : "";
+  return `<div class="dcm" data-k="${esc(m.k)}">${resp}<div class="dcm-av"><span>${esc((nome.trim()[0] || "?").toUpperCase())}</span>${av}</div><div class="dcm-cab"><span class="dcm-nome">${esc(nome)}</span>${m.bot ? '<span class="dcm-app">APP</span>' : ""}<time class="dcm-hora">${esc(minChatHora(m.t))}</time></div>${txt}<div class="dcm-imgs">${imgs}</div></div>`;
+}
+function minChatRender(modo) {
+  const L = $("dcLista"), cres = minOrdem === "antigo", chave = minFiltro + "|" + minOrdem + "|" + minModo;
+  if (chave !== minChatUltChave) { minChatUltChave = chave; minChatQtd = 40; minChatSig = ""; modo = "fim"; }
+  if (minChatForca) { modo = "fim"; minChatForca = false; }
+  const ms = minChatMsgs(minLista, minOrdem), total = ms.length;
+  minLista = ms.flatMap(m => m.itens);                       // a ordem do visualizador (anterior/próxima) acompanha a conversa
+  const vis = cres ? ms.slice(Math.max(0, total - minChatQtd)) : ms.slice(0, minChatQtd);
+  minChatTemMais = vis.length < total;
+  const ch0 = minDc.ids && minDc.ids[0], nomeCanal = (minDc.nomes && minDc.nomes[ch0]) || "canal";
+  $("dcCanal").textContent = nomeCanal;
+  $("dcSub").textContent = minLista.length + (minLista.length === 1 ? " imagem" : " imagens") + " · " + total + (total === 1 ? " mensagem" : " mensagens");
+  $("dcFim").textContent = cres ? "Ir para as mais recentes ↓" : "Voltar ao topo ↑";
+  const sig = minOrdem + "#" + total + "#" + vis.map(m => m.k + ":" + m.itens.length).join("|");
+  if (sig === minChatSig && !modo) return;
+  minChatSig = sig;
+  const altAntes = L.scrollHeight, topoAntes = L.scrollTop, perto = altAntes - topoAntes - L.clientHeight < 200;
+  let html = "", prev = null; const datas = minOrdem === "antigo" || minOrdem === "novo";
+  if (!vis.length) html = '<div class="dc-vazio">Nenhuma imagem neste filtro.</div>';
+  else {
+    if (cres) html += minChatTemMais ? '<div class="dc-mais">Role para cima para ver mensagens mais antigas</div>' : `<div class="dc-intro"><i>#</i><h3>Bem-vindo ao #${esc(nomeCanal)}!</h3><p>Este é o começo do canal #${esc(nomeCanal)}.</p></div>`;
+    for (const m of vis) {
+      const dia = minChatDia(m.t), novoDia = datas && (!prev || minChatDia(prev.t) !== dia);
+      if (novoDia) html += `<div class="dc-data"><span>${esc(dia)}</span></div>`;
+      const compacto = datas && !!prev && !novoDia && (prev.aid || prev.au) === (m.aid || m.au) && Math.abs(m.t - prev.t) < 7 * 60e3;
+      html += minChatMsgHtml(m, compacto); prev = m;
+    }
+    if (!cres) html += minChatTemMais ? '<div class="dc-mais">Role para baixo para ver mais</div>' : '<div class="dc-mais">Fim das mensagens</div>';
+  }
+  const vivos = new Set(); vis.forEach(m => m.itens.forEach(i => vivos.add(i.id)));
+  L.innerHTML = html;
+  for (const [id, u] of minChatUrls) if (!vivos.has(id)) { URL.revokeObjectURL(u); minChatUrls.delete(id); }
+  if (modo === "fim") { L.scrollTop = cres ? L.scrollHeight : 0; minChatGrudar = cres; }
+  else if (modo === "ancorar") { L.scrollTop = topoAntes + (L.scrollHeight - altAntes); minChatGrudar = false; }
+  else if (!modo && cres && perto) { L.scrollTop = L.scrollHeight; minChatGrudar = true; }
+  $("dcFim").hidden = cres ? L.scrollHeight - L.scrollTop - L.clientHeight < 500 : L.scrollTop < 500;
+}
+$("dcLista").addEventListener("scroll", () => {
+  const L = $("dcLista"), dist = L.scrollHeight - L.scrollTop - L.clientHeight, cres = minOrdem === "antigo";
+  if (cres) {
+    minChatGrudar = dist < 80; $("dcFim").hidden = dist < 500;
+    if (L.scrollTop < 160 && minChatTemMais && !minChatCarregando) { minChatCarregando = true; minChatQtd += 40; minChatRender("ancorar"); setTimeout(() => { minChatCarregando = false; }, 250); }
+  } else {
+    minChatGrudar = false; $("dcFim").hidden = L.scrollTop < 500;
+    if (dist < 240 && minChatTemMais && !minChatCarregando) { minChatCarregando = true; minChatQtd += 40; minChatRender("append"); setTimeout(() => { minChatCarregando = false; }, 250); }
+  }
+}, { passive: true });
+$("dcLista").addEventListener("load", ev => { if (ev.target.tagName === "IMG" && minChatGrudar) { const L = $("dcLista"); L.scrollTop = L.scrollHeight; } }, true);   // imagens carregando não empurram a conversa para cima
+$("dcFim").onclick = () => { const L = $("dcLista"), cres = minOrdem === "antigo"; L.scrollTop = cres ? L.scrollHeight : 0; minChatGrudar = cres; };
+$("dcLista").addEventListener("click", async e => {
+  const rb = e.target.closest(".dcm-resp"); if (rb) { minRespDe(rb.closest(".dcm")); return; }
+  const box = e.target.closest(".dcm-img"); if (!box) return;
+  const it = minItens.find(x => x.id === box.dataset.id); if (!it) return;
+  if (e.target.closest(".gfav")) { await minFavAlternar(it); return; }
+  if (e.target.closest(".gopen")) { minAbrirNavegador(it); return; }
+  if (e.target.closest(".gx")) {
+    if (!await confirmar("Remover imagem", "Esta imagem será apagada deste aparelho.", "Remover", true)) return;
+    try { await minApagar([it.id]); } catch { toast("Não consegui remover"); return; }
+    minChatSig = ""; minRender(); toast("Removido"); return;
+  }
+  const i = minLista.findIndex(x => x.id === it.id); if (i >= 0) minAbrir(i);
+});
+/* "Só importar de" (por exemplo, só as imagens da Reyna) */
+$("minDcSo").addEventListener("change", () => { minDc.so = $("minDcSo").value.trim(); minDcSalva(); toast(minDc.so ? "Vai importar só de: " + minDc.so : "Vai importar de todos os autores"); });
+$("minDcSoReyna").onclick = () => { $("minDcSo").value = "Reyna"; minDc.so = "Reyna"; minDcSalva(); toast("Vai importar só as imagens da Reyna"); };
+$("minDcSoTodos").onclick = () => { $("minDcSo").value = ""; minDc.so = ""; minDcSalva(); toast("Vai importar de todos os autores"); };
+
+/* ---------- Reyna: falar no servidor, comandos e registro de mensagens apagadas (precisa do proxy; o registro só roda com o N34 aberto) ---------- */
+let minServ = null, minBot = null, minPxV = null, minPxChecando = false, minPxUlt = 0;
+const minComp = { canal: "", resp: null, enviando: false };
+const minMsgCache = new Map();
+let minLogFila = [], minLogOcupado = false, minLogPausaAte = 0, minSaidaT = null;
+const minLogCfg = () => (minDc.log = minDc.log || { on: false, canal: "", nome: "" });
+const minCanalNome = id => { const c = minServ && minServ.canais.find(x => x.id === id); return (c && c.nome) || (minDc.nomes && minDc.nomes[id]) || id || ""; };
+const minCanaisTexto = () => minServ ? minServ.canais.filter(c => c.tipo === 0 || c.tipo === 5) : (minDc.ids || []).map(id => ({ id, nome: (minDc.nomes && minDc.nomes[id]) || id, tipo: 0, pai: null, pos: 0 }));
+function minServCapta(d) {                                  // servidor do canal acompanhado: canais e categorias
+  const ids = minDc.ids || [], tem = (d.channels || []).some(c => ids.includes(c.id));
+  if (minServ && minServ.id !== d.id && !tem) return;
+  minServ = { id: d.id, nome: d.name || "", canais: (d.channels || []).map(c => ({ id: c.id, nome: c.name || "", tipo: c.type, pai: c.parent_id || null, pos: c.position || 0 })) };
+  if (minDc.guild !== d.id) { minDc.guild = d.id; minDcSalva(); }
+  if (!minComp.canal || !minServ.canais.some(c => c.id === minComp.canal)) minComp.canal = minDc.compCanal && minServ.canais.some(c => c.id === minDc.compCanal) ? minDc.compCanal : (ids[0] || "");
+  minCompAtualiza(); minReyAtualiza();
+}
+async function minPxVersao() {                              // que versão é o proxy do usuário? (2 = fala e apaga; 3 = também cria canais)
+  if (!minDc.px || minPxChecando) return; minPxChecando = true;
+  try { const r = await fetch(minDc.px + "/versao"); if (r.ok) { const j = await r.json(); minPxV = +j.v || 1; } else minPxV = 1; } catch { minPxV = null; }
+  minPxChecando = false; minCompAtualiza(); minReyAtualiza();
+}
+function minDcErroApi(status, j) {
+  const c = j && j.code, tab = { 50001: "O bot não enxerga esse canal.", 50013: "O bot não tem permissão para isso (confira Enviar mensagens, Gerenciar mensagens ou Gerenciar canais).", 10003: "Esse canal não existe.", 10008: "Essa mensagem não existe mais.", 50035: "O Discord não aceitou o pedido" + (j && j.message ? ": " + j.message : ".") };
+  return tab[c] || (status === 401 ? "Token do bot inválido." : "O Discord respondeu com erro " + status + (j && j.message ? ": " + j.message : "."));
+}
+async function minDcEnvia(metodo, caminho, corpo) {         // pedidos que mudam coisas (mandar, apagar, criar): sempre pelo proxy do usuário
+  if (!minDc.px) throw Object.assign(new Error("Para a Reyna falar ou apagar mensagens é preciso o proxy. Configure em Discord > Proxy para as imagens antigas."), { semProxy: true });
+  for (let t = 0; t < 5; t++) {
+    let r;
+    try { r = await fetch(minDc.px + "/api/v10" + caminho, { method: metodo, headers: Object.assign({ Authorization: "Bot " + minDc.tok }, corpo !== undefined ? { "Content-Type": "application/json" } : {}), body: corpo !== undefined ? JSON.stringify(corpo) : undefined }); }
+    catch { throw Object.assign(new Error("O proxy não respondeu. Confira o endereço e se o worker está publicado."), { rede: true }); }
+    if (r.status === 429) { let w = 2; try { w = (await r.json()).retry_after || 2; } catch {} await minDcEspera(Math.min(20, w) * 1000 + 200); continue; }
+    if (r.status === 204) return null;
+    const tx = await r.text(); let j = null; try { j = JSON.parse(tx); } catch {}
+    if ((r.status === 404 || r.status === 405) && !j) throw Object.assign(new Error("Seu proxy é de uma versão antiga e não aceita isso. Atualize o worker com o arquivo extras/discord-proxy.js (versão 3)."), { proxyAntigo: true });
+    if (!r.ok) throw new Error(minDcErroApi(r.status, j));
+    return j;
+  }
+  throw new Error("O Discord limitou os pedidos. Tente de novo em instantes.");
+}
+function minCompSaida(txt, tipo) {
+  const s = $("dcSaida"); s.textContent = txt || ""; s.className = "dc-saida" + (tipo ? " " + tipo : ""); s.hidden = !txt; clearTimeout(minSaidaT);
+  if (txt && tipo !== "err") minSaidaT = setTimeout(() => { s.hidden = true; }, 14000);
+}
+function minCompAtualiza() {
+  const lig = !!(minDc.on && minDc.tok), ok = lig && !!minDc.px && (minPxV === null || minPxV >= 2);
+  const nome = minCanalNome(minComp.canal || (minDc.ids || [])[0] || "");
+  $("dcComp").classList.toggle("off", !ok); $("dcCanalNome").textContent = nome || "canal";
+  $("dcTexto").disabled = !ok; $("dcEnviar").disabled = !ok; $("dcCanalBtn").disabled = !ok;
+  $("dcTexto").placeholder = !lig ? "Conecte o Discord para falar no servidor" : !minDc.px ? "Configure o proxy (versão 2 ou superior) para a Reyna falar no servidor" : minPxV !== null && minPxV < 2 ? "Seu proxy é antigo: atualize o worker (extras/discord-proxy.js)" : "Conversar em #" + nome + (minBot ? " como " + minBot.nome : "") + " · digite / para comandos";
+}
+function minCompResp(r) {
+  minComp.resp = r; $("dcResp").hidden = !r;
+  if (r) $("dcRespTxt").innerHTML = "Respondendo a <b>" + esc(r.nome || "mensagem") + "</b> em #" + esc(minCanalNome(r.ch));
+}
+function minRespDe(el) {                                    // botão "Responder" de uma mensagem do formato Discord
+  if (!el) return; const k = el.dataset.k, it = minItens.find(x => x.mid === k); if (!it) return;
+  if ($("dcComp").classList.contains("off")) { minCompSaida($("dcTexto").placeholder, "err"); return; }
+  minComp.canal = it.ch || minComp.canal; minCompResp({ mid: k, ch: it.ch || minComp.canal, nome: it.au || "" }); minCompAtualiza(); $("dcTexto").focus();
+}
+/* seletor de canal (o servidor inteiro) */
+function minCompCanaisHtml(filtro) {
+  const f = (filtro || "").toLowerCase().trim(), cats = new Map(((minServ && minServ.canais) || []).filter(c => c.tipo === 4).map(c => [c.id, c]));
+  const lista = minCanaisTexto().filter(c => !f || c.nome.toLowerCase().includes(f)).sort((a, b) => a.pos - b.pos), grupos = new Map();
+  for (const c of lista) { const k = c.pai && cats.has(c.pai) ? c.pai : ""; if (!grupos.has(k)) grupos.set(k, []); grupos.get(k).push(c); }
+  const ordem = [...grupos.keys()].sort((a, b) => a === "" ? -1 : b === "" ? 1 : cats.get(a).pos - cats.get(b).pos);
+  return ordem.map(k => (k ? `<div class="dc-cat">${esc(cats.get(k).nome)}</div>` : "") + grupos.get(k).map(c => `<button type="button" class="dc-canal${c.id === minComp.canal ? " on" : ""}" data-id="${esc(c.id)}" role="option"><span>#</span>${esc(c.nome)}</button>`).join("")).join("") || '<div class="dc-vazio">Nenhum canal encontrado.</div>';
+}
+function minCompCanaisAbre(abrir) {
+  const p = $("dcCanais"); p.hidden = !abrir; $("dcCanalBtn").setAttribute("aria-expanded", String(abrir));
+  if (abrir) { $("dcCanaisBusca").value = ""; $("dcCanaisLista").innerHTML = minCompCanaisHtml(""); $("dcCanaisBusca").focus(); }
+}
+$("dcCanalBtn").onclick = e => { e.stopPropagation(); minCompCanaisAbre($("dcCanais").hidden); };
+$("dcCanaisBusca").addEventListener("input", () => { $("dcCanaisLista").innerHTML = minCompCanaisHtml($("dcCanaisBusca").value); });
+$("dcCanaisLista").addEventListener("click", e => {
+  const b = e.target.closest(".dc-canal"); if (!b) return;
+  minComp.canal = b.dataset.id; minDc.compCanal = b.dataset.id; minDcSalva();
+  if (minComp.resp && minComp.resp.ch !== minComp.canal) minCompResp(null);
+  minCompCanaisAbre(false); minCompAtualiza(); $("dcTexto").focus();
+});
+document.addEventListener("pointerdown", e => { const p = $("dcCanais"); if (!p.hidden && !p.contains(e.target) && !e.target.closest("#dcCanalBtn")) minCompCanaisAbre(false); });
+$("dcRespX").onclick = () => minCompResp(null);
+/* mandar mensagem e comandos */
+const MIN_CMDS = [
+  ["/ajuda", "", "Mostra os comandos da Reyna"],
+  ["/logs criar", "[nome]", "Cria um canal privado de logs e liga o registro de mensagens apagadas e editadas"],
+  ["/logs ligar", "", "Liga o registro de mensagens apagadas e editadas"],
+  ["/logs desligar", "", "Desliga o registro"],
+  ["/logs canal", "", "Usa o canal escolhido ao lado como canal de logs"],
+  ["/logs status", "", "Mostra como estão os logs"],
+  ["/limpar", "N", "Apaga as últimas N mensagens do canal escolhido (de 1 a 100)"],
+  ["/canal criar", "nome", "Cria um canal de texto no servidor"]
+];
+const minNomeCanal = t => (t || "").toLowerCase().normalize("NFC").replace(/[^\p{L}\p{N}_-]+/gu, "-").replace(/-{2,}/g, "-").replace(/^-+|-+$/g, "").slice(0, 90);
+async function minCriarCanal(nome, privado) {
+  const g = (minServ && minServ.id) || minDc.guild; if (!g) throw new Error("Não sei de qual servidor se trata. Espere o Discord conectar e tente de novo.");
+  const corpo = { name: nome, type: 0 };
+  if (privado) {
+    if (!minBot) throw new Error("Ainda não sei quem é o bot. Espere o Discord conectar.");
+    corpo.topic = "Registro de mensagens apagadas e editadas (N34).";
+    corpo.permission_overwrites = [{ id: g, type: 0, allow: "0", deny: "1024" }, { id: minBot.id, type: 1, allow: "19456", deny: "0" }];   // @everyone não vê; o bot vê, escreve e manda embeds
+  }
+  const c = await minDcEnvia("POST", "/guilds/" + g + "/channels", corpo);
+  if (minServ && c && c.id) minServ.canais.push({ id: c.id, nome: c.name, tipo: 0, pai: null, pos: 999 });
+  return c;
+}
+async function minCmd(txt) {
+  const p = txt.trim().split(/\s+/), c0 = p[0].toLowerCase(), c1 = (p[1] || "").toLowerCase();
+  if (c0 === "/ajuda" || c0 === "/help") { minCompSaida("Comandos da Reyna:\n" + MIN_CMDS.map(c => c[0] + (c[1] ? " " + c[1] : "") + " — " + c[2]).join("\n"), "ok"); return; }
+  if (c0 === "/logs") {
+    const cfg = minLogCfg();
+    if (c1 === "criar") {
+      const nome = minNomeCanal(p.slice(2).join("-")) || "logs-mensagens", c = await minCriarCanal(nome, true);
+      cfg.canal = c.id; cfg.nome = c.name; cfg.on = true; minDcSalva(); minReyAtualiza();
+      minLogEnviar(c.id, { content: "✅ **Registro ativado.** Vou anotar aqui as mensagens apagadas e editadas enquanto o N34 estiver aberto.", allowed_mentions: { parse: [] } });
+      minCompSaida("✓ Canal #" + c.name + " criado (só administradores e " + (minBot ? minBot.nome : "o bot") + " enxergam) e logs ligados. Eles só registram enquanto o N34 estiver aberto.", "ok"); return;
+    }
+    if (c1 === "ligar") { if (!cfg.canal) throw new Error("Ainda não há canal de logs. Use /logs criar, ou escolha um canal e use /logs canal."); cfg.on = true; minDcSalva(); minReyAtualiza(); minCompSaida("✓ Logs ligados em #" + minCanalNome(cfg.canal) + ". Só registram enquanto o N34 estiver aberto.", "ok"); return; }
+    if (c1 === "desligar") { cfg.on = false; minDcSalva(); minReyAtualiza(); minCompSaida("Logs desligados.", "ok"); return; }
+    if (c1 === "canal") { if (!minComp.canal) throw new Error("Escolha um canal ao lado."); cfg.canal = minComp.canal; cfg.nome = minCanalNome(minComp.canal); cfg.on = true; minDcSalva(); minReyAtualiza(); minCompSaida("✓ Logs ligados em #" + cfg.nome + ".", "ok"); return; }
+    if (c1 === "status" || !c1) { minCompSaida(cfg.canal ? "Logs " + (cfg.on ? "ligados" : "desligados") + " em #" + minCanalNome(cfg.canal) + ". Só registram enquanto o N34 estiver aberto." : "Ainda não há canal de logs. Use /logs criar.", "ok"); return; }
+    throw new Error("Use: /logs criar, ligar, desligar, canal ou status.");
+  }
+  if (c0 === "/limpar") {
+    const n = parseInt(p[1], 10); if (!(n >= 1 && n <= 100)) throw new Error("Use /limpar e um número de 1 a 100. Exemplo: /limpar 20");
+    const canal = minComp.canal || (minDc.ids || [])[0]; if (!canal) throw new Error("Escolha um canal ao lado.");
+    if (!await confirmar("Apagar mensagens", "Apagar as últimas " + n + " mensagens de #" + minCanalNome(canal) + "? Isso não pode ser desfeito.", "Apagar", true)) { minCompSaida("Cancelado.", ""); return; }
+    minLogPausaAte = Date.now() + 20000;
+    const ms = await minDcEnvia("GET", "/channels/" + canal + "/messages?limit=" + n), limite = Date.now() - 14 * 86400e3 + 60000;
+    const ids = (ms || []).filter(m => minSnowTs(m.id) > limite).map(m => m.id);
+    if (!ids.length) throw new Error((ms && ms.length) ? "Todas têm mais de 14 dias e o Discord não deixa apagar em lote." : "Não há mensagens nesse canal.");
+    if (ids.length === 1) await minDcEnvia("DELETE", "/channels/" + canal + "/messages/" + ids[0]); else await minDcEnvia("POST", "/channels/" + canal + "/messages/bulk-delete", { messages: ids });
+    minLogPausaAte = Date.now() + 10000;
+    minCompSaida("✓ " + ids.length + (ids.length === 1 ? " mensagem apagada" : " mensagens apagadas") + " em #" + minCanalNome(canal) + (ids.length < ms.length ? " (as mais antigas que 14 dias ficaram)." : "."), "ok"); return;
+  }
+  if (c0 === "/canal" && c1 === "criar") {
+    const nome = minNomeCanal(p.slice(2).join("-")); if (!nome) throw new Error("Diga o nome do canal. Exemplo: /canal criar avisos");
+    const c = await minCriarCanal(nome, false); minCompSaida("✓ Canal #" + c.name + " criado.", "ok"); return;
+  }
+  throw new Error("Não conheço esse comando. Digite /ajuda para ver a lista.");
+}
+async function minCompEnviar() {
+  if (minComp.enviando) return;
+  const t = $("dcTexto"), txt = t.value.trim(); if (!txt) return;
+  $("dcCmds").hidden = true; minComp.enviando = true; $("dcEnviar").disabled = true;
+  try {
+    if (txt[0] === "/") await minCmd(txt);
+    else {
+      const canal = minComp.canal || (minDc.ids || [])[0]; if (!canal) throw new Error("Escolha um canal ao lado.");
+      const corpo = { content: txt, allowed_mentions: { parse: ["users"] } };
+      if (minComp.resp) corpo.message_reference = { message_id: minComp.resp.mid, channel_id: minComp.resp.ch, fail_if_not_exists: false };
+      await minDcEnvia("POST", "/channels/" + canal + "/messages", corpo);
+      minCompSaida("✓ Enviada em #" + minCanalNome(canal) + (minComp.resp ? " (resposta a " + (minComp.resp.nome || "mensagem") + ")" : ""), "ok"); minCompResp(null);
+    }
+    t.value = "";
+  } catch (e) { minCompSaida((e && e.message) || "Não consegui enviar.", "err"); }
+  minComp.enviando = false; minCompAtualiza(); t.focus();
+}
+function minCmdsMenu() {
+  const v = $("dcTexto").value, cm = $("dcCmds");
+  if (v[0] !== "/") { cm.hidden = true; return; }
+  const q = v.toLowerCase().replace(/\s+/g, " ").trimStart(), lista = MIN_CMDS.filter(c => c[0].startsWith(q) || q.startsWith(c[0] + " "));
+  if (!lista.length) { cm.hidden = true; return; }
+  cm.innerHTML = lista.map((c, i) => `<li><button type="button" class="${i === 0 ? "on" : ""}" data-c="${esc(c[0])}"><b>${esc(c[0])}</b>${c[1] ? `<i>${esc(c[1])}</i>` : ""}<span>${esc(c[2])}</span></button></li>`).join(""); cm.hidden = false;
+}
+$("dcTexto").addEventListener("input", minCmdsMenu);
+$("dcTexto").addEventListener("keydown", e => {
+  const cm = $("dcCmds"), v = $("dcTexto").value.toLowerCase();
+  if (!cm.hidden) {
+    const its = [...cm.querySelectorAll("button")]; let i = its.findIndex(b => b.classList.contains("on"));
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); i = (i + (e.key === "ArrowDown" ? 1 : -1) + its.length) % its.length; its.forEach((b, k) => b.classList.toggle("on", k === i)); return; }
+    const completo = MIN_CMDS.some(c => v === c[0] || v.startsWith(c[0] + " "));
+    if (e.key === "Tab" || (e.key === "Enter" && !completo)) { e.preventDefault(); $("dcTexto").value = its[Math.max(0, i)].dataset.c + " "; minCmdsMenu(); return; }
+    if (e.key === "Escape") { cm.hidden = true; return; }
+  }
+  if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); minCompEnviar(); }
+});
+$("dcCmds").addEventListener("click", e => { const b = e.target.closest("button[data-c]"); if (!b) return; $("dcTexto").value = b.dataset.c + " "; minCmdsMenu(); $("dcTexto").focus(); });
+$("dcEnviar").onclick = minCompEnviar;
+/* registro de mensagens apagadas e editadas (usa o que o N34 viu chegar enquanto esteve aberto) */
+function minCache(d) {
+  if (!d.id || !d.channel_id) return; const a = d.author || {};
+  minMsgCache.set(d.id, { a: (d.member && d.member.nick) || a.global_name || a.username || "alguém", aid: a.id || "", ch: d.channel_id, t: d.content || "", f: (d.attachments || []).map(x => x.filename || "arquivo") });
+  if (minMsgCache.size > 5000) { const it = minMsgCache.keys(); for (let i = 0; i < 500; i++) minMsgCache.delete(it.next().value); }
+}
+function minLogEvento(t, d) {
+  const cfg = minDc.log, g = minServ && minServ.id; if (g && d.guild_id && d.guild_id !== g) return;
+  const logCanal = cfg && cfg.canal, ativo = !!(cfg && cfg.on && logCanal && d.channel_id !== logCanal && Date.now() >= minLogPausaAte);
+  if (t === "MESSAGE_CREATE") { if (d.channel_id !== logCanal) minCache(d); return; }
+  if (t === "MESSAGE_UPDATE") {
+    if (d.content === undefined) return;                   // só mudou a prévia do link/anexo
+    const ant = minMsgCache.get(d.id);
+    if (ativo && ant && ant.t !== d.content) minLogPost("edit", { ch: d.channel_id, ant, novo: d.content });
+    if (ant) ant.t = d.content; else minCache(d);
+    return;
+  }
+  if (t === "MESSAGE_DELETE") { const ant = minMsgCache.get(d.id); minMsgCache.delete(d.id); if (ativo && !(ant && minBot && ant.aid === minBot.id)) minLogPost("del", { ch: d.channel_id, ant }); return; }
+  if (t === "MESSAGE_DELETE_BULK") { const ids = d.ids || [], lista = ids.map(id => minMsgCache.get(id)).filter(Boolean); ids.forEach(id => minMsgCache.delete(id)); if (ativo) minLogPost("bulk", { ch: d.channel_id, n: ids.length, lista }); }
+}
+function minLogPost(tipo, i) {
+  const cfg = minLogCfg(), cor = { del: 0xf43f5e, edit: 0xfbbf24, bulk: 0xa855f7 }[tipo], cut = (x, n) => (x || "").length > n ? x.slice(0, n - 1) + "…" : (x || "");
+  const campos = []; let titulo, desc;
+  if (tipo === "bulk") {
+    titulo = "🧹 " + i.n + " mensagens apagadas em lote";
+    desc = i.lista.length ? i.lista.slice(0, 10).map(m => "**" + m.a + ":** " + cut(m.t || "(sem texto)", 120)).join("\n") + (i.n > 10 ? "\n… e mais " + (i.n - 10) : "") : "_Conteúdo indisponível._";
+    campos.push({ name: "Canal", value: "<#" + i.ch + ">", inline: true });
+  } else {
+    const a = i.ant;
+    titulo = tipo === "del" ? "🗑️ Mensagem apagada" : "✏️ Mensagem editada";
+    desc = tipo === "del" ? (a ? cut(a.t || "_(sem texto)_", 1800) : "_Conteúdo indisponível: a mensagem foi enviada antes de o N34 abrir._") : "**Antes:** " + cut(a.t, 900) + "\n**Depois:** " + cut(i.novo, 900);
+    campos.push({ name: "Autor", value: a && a.aid ? "<@" + a.aid + "> (" + a.a + ")" : "desconhecido", inline: true }, { name: "Canal", value: "<#" + i.ch + ">", inline: true });
+    if (a && a.f.length) campos.push({ name: "Anexos", value: cut(a.f.join(", "), 900) });
+  }
+  minLogEnviar(cfg.canal, { embeds: [{ title: titulo, description: desc, color: cor, fields: campos, footer: { text: "N34 · " + (minBot ? minBot.nome : "Reyna") }, timestamp: new Date().toISOString() }], allowed_mentions: { parse: [] } });
+}
+function minLogEnviar(canal, corpo) { if (minLogFila.length < 40) minLogFila.push({ canal, corpo }); minLogProcessa(); }
+async function minLogProcessa() {
+  if (minLogOcupado) return; minLogOcupado = true;
+  while (minLogFila.length) {
+    const it = minLogFila.shift();
+    try { await minDcEnvia("POST", "/channels/" + it.canal + "/messages", it.corpo); }
+    catch (e) { if (e && /permiss|enxerga|não existe|proxy/i.test(e.message)) { const cfg = minLogCfg(); cfg.on = false; minDcSalva(); minReyAtualiza(); minCompSaida("Logs desligados: " + e.message, "err"); minLogFila = []; break; } }
+    await minDcEspera(1100);
+  }
+  minLogOcupado = false;
+}
+/* painel da Reyna no cartão do Discord */
+function minReyAtualiza() {
+  const lig = !!(minDc.on && minDc.tok), box = $("minDcReyna"); box.hidden = !lig; if (!lig) return;
+  const cfg = minLogCfg(), nome = (minBot && minBot.nome) || "Bot";
+  $("reyNome").textContent = nome;
+  $("reyAv").innerHTML = `<span>${esc((nome[0] || "R").toUpperCase())}</span>` + (minBot && minBot.av ? `<img src="${esc(minBot.av)}" alt="" onerror="this.remove()">` : "");
+  $("reyInfo").textContent = (minServ ? minServ.nome + " · " : "") + (minDc.px ? (minPxV === null ? "proxy: verificando…" : "proxy v" + minPxV) : "sem proxy");
+  $("reyLogCriar").disabled = !minDc.px || (minPxV !== null && minPxV < 3); $("reyLogToggle").disabled = !cfg.canal; $("reyLogToggle").textContent = cfg.on ? "Desligar logs" : "Ligar logs";
+  $("reyDica").textContent = !minDc.px ? "Para a Reyna falar e apagar mensagens, configure o proxy (campo Proxy para as imagens antigas)."
+    : minPxV !== null && minPxV < 2 ? "Seu proxy é antigo. Atualize o worker com o arquivo extras/discord-proxy.js."
+    : minPxV === 2 ? "Falar e apagar funcionam. Para criar canais, atualize o worker para a versão 3 (extras/discord-proxy.js)."
+    : cfg.canal ? "Logs " + (cfg.on ? "ligados" : "desligados") + " em #" + minCanalNome(cfg.canal) + ". Só registram enquanto o N34 estiver aberto."
+    : "Sem canal de logs ainda: toque em Criar canal de logs, ou use /logs canal no formato Discord. Os logs só registram enquanto o N34 estiver aberto.";
+}
+async function minRey(txt) { try { await minCmd(txt); const s = $("dcSaida"); if (s.textContent) toast(s.textContent.split("\n")[0]); } catch (e) { toast((e && e.message) || "Não deu certo."); } }
+$("reyLogCriar").onclick = () => minRey("/logs criar");
+$("reyLogToggle").onclick = () => minRey(minLogCfg().on ? "/logs desligar" : "/logs ligar");
 
 /* ---------- Discord: WebSocket ao vivo (principal) e consulta pela API (reserva) ---------- */
 const MIN_DC_MS = 4000, MIN_GW = "wss://gateway.discord.gg/?v=10&encoding=json", MIN_INTENTS = 33281;   /* servidores + mensagens + conteúdo das mensagens */
@@ -5431,11 +5988,30 @@ async function minDcBaixar(a) {
   throw new Error("Não consegui baixar " + (a.filename || "a imagem") + " (o navegador bloqueou o download do Discord).");
 }
 
+/* quem enviou e o que a mensagem diz (para o formato "igual ao Discord" e para o filtro por autor) */
+function minMeta(m) {
+  const u = m.author || {}, nome = (m.member && m.member.nick) || u.global_name || u.username || "";
+  const av = u.avatar ? "https://cdn.discordapp.com/avatars/" + u.id + "/" + u.avatar + ".png?size=64" : (u.id ? "https://cdn.discordapp.com/embed/avatars/" + Number((BigInt(u.id) >> 22n) % 6n) + ".png" : "");
+  let txt = (m.content || "").trim();
+  if (!txt && m.embeds && m.embeds[0]) txt = [m.embeds[0].title, m.embeds[0].description].filter(Boolean).join(" — ");
+  return { au: nome, aid: u.id || "", av, bot: !!u.bot, txt: txt.slice(0, 600), mid: m.id };
+}
+function minDcAutorOk(m) {                                   // "Só importar de": confere o nome do autor
+  const so = (minDc.so || "").split(/[,;]+/).map(x => x.trim().toLowerCase()).filter(Boolean);
+  if (!so.length) return true;
+  const u = m.author || {}, nome = [u.username, u.global_name, m.member && m.member.nick].filter(Boolean).join(" ").toLowerCase();
+  return so.some(x => nome.includes(x));
+}
 /* msgs em ordem cronológica crescente. dir "novo": entram no fim; "antigo": entram antes das que já existem. */
 async function minDcImportar(msgs, ch) {
   await minCarregar();
-  const alvo = [];
-  for (const m of msgs) minDcAnexos(m).forEach((a, ai) => { if (minDcEhImg(a) && !minDids.has(a.id) && !minDcFalhou.has(a.id)) alvo.push({ m, a, ai }); });
+  const alvo = [], remendar = [];
+  for (const m of msgs) minDcAnexos(m).forEach((a, ai) => {
+    if (!minDcAutorOk(m)) return;
+    if (minDids.has(a.id)) { const ex = minPorDid.get(a.id); if (ex && !ex.au && m.author) { Object.assign(ex, minMeta(m)); remendar.push(ex); } return; }   // já guardada: só completa quem enviou
+    if (minDcEhImg(a) && !minDcFalhou.has(a.id)) alvo.push({ m, a, ai });
+  });
+  if (remendar.length) { try { await minTx("readwrite", st => remendar.forEach(it => st.put(it))); } catch {} if (minVisivel()) minRender(); }
   if (!alvo.length) return 0;
   minDcP.alvo += alvo.length;
   let ord = minItens.reduce((x, i) => Math.max(x, i.ord), 0), novos = 0, prox = 0, fatal = null;
@@ -5453,7 +6029,7 @@ async function minDcImportar(msgs, ch) {
           const hf = r.blob === file ? h : await minHash(r.blob);
           if (hf && hf !== h && minHashes.has(hf)) { minDcRepetida(a.id); if (h) minHashes.set(h, minHashes.get(hf)); }
           else {
-            const it = { id: minId(), name: r.name, blob: r.blob, th: r.th || null, orig: file.size, size: r.blob.size, ord: ++ord, ai, t: Date.parse(m.timestamp) || Date.now(), did: a.id, ch, h, hf };
+            const it = { id: minId(), name: r.name, blob: r.blob, th: r.th || null, orig: file.size, size: r.blob.size, ord: ++ord, ai, t: Date.parse(m.timestamp) || Date.now(), did: a.id, ch, h, hf, ...minMeta(m) };
             await minTx("readwrite", s => s.put(it));
             minItens.push(it); minDids.add(a.id); novos++;
             if (h) minHashes.set(h, it.id); if (hf) minHashes.set(hf, it.id);
@@ -5516,6 +6092,8 @@ async function minDcCanal(ch, progresso) {
 async function minDcSincroniza() {
   if (minDcSincAndando) return { novos: 0 };
   minDcSincAndando = true;
+  try { await minCarregar(); } catch {}
+  if (minDc.metaV !== 1) { if (minItens.some(i => !i.au)) { for (const ch of minDc.ids) minDc.cur[ch] = "0"; minDcMeta = true; } else { minDc.metaV = 1; minDcSalva(); } }
   let total = 0, lidas = 0, erro = null;
   Object.assign(minDcP, { ativo: true, t0: Date.now(), imgs: 0, lidas: 0, canais: {}, alvo: 0, feitas: 0, dup: 0 }); setTimeout(minDcStatus, 1700);
   const prog = (n, m) => { total += n; lidas += m; minDcP.imgs = total; minDcP.lidas = lidas; minDcStatus(); };
@@ -5527,6 +6105,7 @@ async function minDcSincroniza() {
     erro = e || new Error("Erro ao consultar o Discord.");
     minDcInfo = minDcModo === "rest" ? "" : (e && e.rede ? (minDc.px ? "O proxy não respondeu. Confira o endereço e se o worker está publicado. As novas continuam entrando ao vivo." : "O navegador não consegue ler o histórico direto no Discord, por isso as imagens antigas não vieram. As novas continuam entrando ao vivo. Para trazer as antigas, use o proxy gratuito logo abaixo.") : ((e && e.message) || ""));
   }
+  if (!erro && minDcMeta) { minDc.metaV = 1; minDcSalva(); minDcMeta = false; if (minVisivel()) minRender(); }
   minDcSincAndando = false; minDcP.ativo = false; minDcUlt = Date.now(); minDcStatus();
   if (!erro && minDcInfo) setTimeout(() => { if (!minDcSincAndando && !minDcErro) { minDcInfo = ""; minDcStatus(); } }, 20000);
   return { novos: total, erro };
@@ -5578,16 +6157,18 @@ function minGwAvalia() {
   clearTimeout(minGw.tmo); const e = minGw.espera; minGw.espera = null; e.ok();
 }
 function minGwEvento(t, d) {
+  if (t === "MESSAGE_CREATE" || t === "MESSAGE_UPDATE" || t === "MESSAGE_DELETE" || t === "MESSAGE_DELETE_BULK") { try { minLogEvento(t, d); } catch {} }
   if (t === "READY") {
     minGw.sid = d.session_id; minGw.url = (d.resume_gateway_url || "wss://gateway.discord.gg") + "/?v=10&encoding=json";
     minGw.esperados = (d.guilds || []).length; minGw.tent = 0;
+    if (d.user) { minBot = { id: d.user.id, nome: d.user.global_name || d.user.username || "Bot", av: d.user.avatar ? "https://cdn.discordapp.com/avatars/" + d.user.id + "/" + d.user.avatar + ".png?size=64" : "" }; minCompAtualiza(); minReyAtualiza(); }
     if (minGw.espera) {
       if (!minGw.esperados) minGwFalha({ fatal: true, msg: "O bot ainda não está em nenhum servidor. Abra o link do passo 4 (OAuth2 > URL Generator) e adicione-o ao seu servidor." });
       else minGw.avalT = setTimeout(minGwAvalia, 5000);
     } else { minDcRecon = false; minDcErro = ""; minDcStatus(); minDcSincroniza(); }          // religou depois de uma queda
   } else if (t === "RESUMED") { minDcRecon = false; minDcErro = ""; minDcStatus(); }
   else if (t === "GUILD_CREATE") {
-    (d.channels || []).concat(d.threads || []).forEach(c => minGw.vistos.add(c.id)); minGw.guildas++;
+    (d.channels || []).concat(d.threads || []).forEach(c => { minGw.vistos.add(c.id); if (c.name && minDc.ids.includes(c.id)) { minDc.nomes = minDc.nomes || {}; if (minDc.nomes[c.id] !== c.name) { minDc.nomes[c.id] = c.name; minDcSalva(); } } }); minGw.guildas++; minServCapta(d);
     if (minGw.espera && minGw.guildas >= minGw.esperados) minGwAvalia();
   } else if ((t === "MESSAGE_CREATE" || t === "MESSAGE_UPDATE") && minDc.ids.includes(d.channel_id) && minDcAnexos(d).length) {
     minDcEnfileirar(() => minDcNovaMsg(d)).catch(e => { minDcErro = (e && e.message) || "Erro ao guardar a imagem."; minDcStatus(); });
@@ -5669,6 +6250,7 @@ function minDcPct() {                                       // progresso (0 a 1)
 }
 const minDcDur = ms => ms < 90e3 ? Math.max(5, Math.round(ms / 5000) * 5) + " s" : ms < 5400e3 ? Math.round(ms / 60e3) + " min" : (ms / 3600e3).toFixed(1).replace(".", ",") + " h";
 function minDcStatus() {
+  try { minCompAtualiza(); minReyAtualiza(); if (minDc.px && minPxV === null && Date.now() - minPxUlt > 30000) { minPxUlt = Date.now(); minPxVersao(); } } catch {}
   const lig = !!(minDc.on && minDc.tok);
   const importando = lig && minDcP.ativo && Date.now() - minDcP.t0 > 1500;
   const conectando = minDcTentando || (lig && (minDcRecon || !minDcModo));
@@ -5689,6 +6271,7 @@ function minDcStatus() {
       + (minDcP.lidas ? ch(`<b>${minDcP.lidas.toLocaleString("pt-BR")}</b> mensagens lidas`) : ch("lendo a primeira página…"))
       + (minDcP.alvo > minDcP.feitas ? ch(`baixando <b>${minDcP.feitas}/${minDcP.alvo}</b>`) : "")
       + (minDcP.dup ? ch(`<b>${minDcP.dup.toLocaleString("pt-BR")}</b> ${minDcP.dup === 1 ? "repetida ignorada" : "repetidas ignoradas"}`) : "")
+      + (minDcMeta ? ch("atualizando autores") : "")
       + (eta ? `<span class="pchip eta">faltam <b>${minDcDur(eta)}</b></span>` : "");
   }
   const faixa = $("minDcFaixaErro"); faixa.hidden = !minDcErro; faixa.textContent = minDcErro || "";
@@ -5704,7 +6287,7 @@ function minDcStatus() {
   const tag = $("minDcPxTag"); tag.hidden = !minDc.px && !minDcPxT; tag.title = minDc.px || "";
   tag.className = "mdc-pxtag" + (minDcPxT ? (minDcPxT.estado === "err" ? " err" : minDcPxT.estado === "wait" ? " wait" : "") : "");
   tag.innerHTML = (minDcPxT && minDcPxT.estado === "err" ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>') + (minDcPxT ? minDcPxT.txt : "Configurado");
-  $("minDcForm").hidden = lig; $("minDcConn").hidden = !lig; $("minDcConnIds").textContent = minDc.ids.join(", ");
+  $("minDcForm").hidden = lig; $("minDcConn").hidden = !lig; $("minDcAutorBox").hidden = !lig; if (document.activeElement !== $("minDcSo")) $("minDcSo").value = minDc.so || ""; $("minDcConnIds").textContent = minDc.ids.join(", ");
   $("minDcLiga").hidden = lig; $("minDcDesl").hidden = !(lig || minDc.tok);
   const st = $("minDcSt"); st.className = "mdc-msg" + (minDcErro ? " err" : "");
   const base = !lig ? (conectando ? "Conectando ao Discord…" : "") : minDcRecon ? "Conexão caiu, reconectando…" : !minDcModo ? "Conectando ao Discord…"
@@ -5727,7 +6310,7 @@ $("minDcLiga").onclick = async () => {
 $("minDcPxSalva").onclick = () => {
   const v = $("minDcPx").value.trim().replace(/\/+$/, "");
   if (v && !/^https:\/\/[^\s/]+/i.test(v)) { toast("O proxy precisa começar com https://"); return; }
-  minDc.px = v; minDc.cur = {}; for (const ch of minDc.ids) minDc.cur[ch] = "0"; minDcOk.clear(); minDcSalva();   // relê o canal desde o começo (sem repetir imagens já guardadas)
+  minDc.px = v; minPxV = null; minPxUlt = 0; minDc.cur = {}; for (const ch of minDc.ids) minDc.cur[ch] = "0"; minDcOk.clear(); minDcSalva();   // relê o canal desde o começo (sem repetir imagens já guardadas)
   minDcInfo = ""; minDcErro = ""; minDcStatus();
   toast(v ? "Proxy salvo. Importando o histórico…" : "Proxy removido");
   if (!minDc.on || !minDc.tok) { toast("Conecte o bot primeiro."); return; }
