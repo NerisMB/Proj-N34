@@ -156,6 +156,23 @@ DISCORD: o campo do endereço do proxy (workers.dev) agora fica sempre disponív
 MINHAS IMAGENS: ganhou a mesma barra da Galeria, sem o "Limpar tudo": Selecionar, filtros (Todos, Favoritos, Imagens, GIFs) com contagem, e Ordenar (mais antigas, mais recentes, maiores ou aleatória). No visualizador há o botão Favoritar, e as favoritas ganham uma estrela na miniatura.
 
 
+MINHAS IMAGENS - DISCORD IGUAL AO DISCORD + ENVIAR IMAGENS PELO BOT (esta versão, sw.js v67)
+- Só no formato Discord da aba Minhas imagens: o visual agora copia o Discord escuro (fundo preto): barra de canais à esquerda com o nome do servidor, categorias que abrem/fecham e canais de texto (os de voz aparecem apagados); cabeçalho com # e o nome do canal; mensagens com avatar, nome, etiqueta APP, hora e separador de dia; campo de mensagem arredondado com botão +, emojis e enviar; e o cartão do bot (nome e "Online") no canto de baixo. No celular a barra de canais abre pelo botão ☰ do cabeçalho.
+- Tocar num canal da barra escolhe o canal para ver e para mandar mensagens. O pontinho verde marca os canais cujas imagens o N34 importa; nos outros canais o chat mostra um aviso, mas dá para falar neles.
+- ENVIAR IMAGENS: botão + (escolher arquivos), colar com Ctrl+V no campo ou arrastar imagens para o chat. Aparece a prévia com ✕ para tirar; dá para mandar até 10 por mensagem, com ou sem texto, e como resposta a uma mensagem. Aceita imagens e vídeos. Limite do Discord: 10 MB por arquivo (mais em servidores com boost); o proxy aceita até 25 MB por pedido.
+- PRECISA ATUALIZAR O PROXY (uma vez): extras/discord-proxy.js agora é a VERSÃO 4 (a 3 só aceitava texto). Cloudflare > Workers & Pages > seu worker > Edit code > apague tudo > cole o novo arquivo > Deploy. Depois recarregue o N34; o cartão da Reyna deve mostrar "proxy v4".
+- Permissão do bot no servidor: além de Enviar mensagens, ligue Anexar arquivos (Attach Files). Sem ela o Discord recusa o envio.
+- Limite: não há GIFs, figurinhas nem presentes do Discord; o botão de emojis insere emojis comuns no texto.
+
+
+MESCLA daconta1 + daconta2 (esta versão, sw.js v66)
+- Base: daconta2 (Explorar/Seguindo com fila de pedidos, modo leitura de webtoon, comentários, Dados mais leves, Abrir no navegador, etc.).
+- A aba Minhas imagens (CSS, tela, visualizador e código, incluindo o painel da Reyna) veio inteira do daconta1.
+- extras/discord-proxy.js agora é a VERSÃO 3 (a da aba nova). Cole de novo no Worker da Cloudflare: Edit code > apagar tudo > colar > Deploy.
+- Deixou de existir, por vir do daconta2: a retomada automática da importação sem internet e o cartão antigo da Reyna (mandar/apagar mensagens).
+- Atualize juntos: index.html, sw.js e extras/discord-proxy.js.
+
+
 MINHAS IMAGENS - AJUSTES (esta versão)
 - Igual à Galeria: o cartão do Discord ficou em cima; logo abaixo vêm o botão Selecionar/Concluir e a barra (Todos, ★ Favoritos, Imagens, GIFs + Ordenar), colada na grade. Sem "Limpar tudo".
 - Cada miniatura ganhou a estrela (favoritar) e o ✕ (remover), como na Galeria. Em seleção, "Selecionar tudo" vira "Limpar seleção". A linha de status foi escondida; o espaço usado agora aparece no cartão.
@@ -164,3 +181,63 @@ MINHAS IMAGENS - AJUSTES (esta versão)
 - Textos curtos do cartão (etiquetas, números, botões) com a primeira letra de cada palavra em maiúscula, como em "424 Imagens, 400 Mensagens Lidas, Baixando 451/525, Faltam 4 Min". Para deixar TUDO em maiúsculas, troque "capitalize" por "uppercase" na regra marcada no CSS.
 - Proxy: a etiqueta virou um selo roxo com o "✓ Configurado" (passe o mouse para ver o endereço) e ganhou o botão "Testar", que mostra "Funcionando", "Bloqueado" ou "Sem Resposta".
 - sw.js agora é v58.
+
+
+MINHAS IMAGENS - FORMATOS, AUTOR E ABRIR NO NAVEGADOR (esta versão)
+- Formato: na barra há o seletor "Galeria | Discord". Galeria é a grade de sempre. Discord mostra as imagens como no canal: avatar, nome do autor (com a etiqueta APP quando é bot, como a Reyna), horário, o texto da mensagem e as imagens, agrupadas por mensagem e por dia, sempre em ordem cronológica, começando pelas mais recentes (role para cima para ver as antigas; "Ir para as mais recentes" volta ao fim). A escolha fica lembrada.
+- Estrela no canto de cada imagem (grade, formato Discord e visualizador) para favoritar, igual à Galeria. Cada imagem também tem o botão ↗ (abrir no navegador, em aba nova) e o ✕ (remover). No visualizador há o botão "Abrir ↗".
+- Reyna / autores: o N34 passa a guardar quem enviou cada imagem e o texto da mensagem. Na barra aparece o filtro "Autor" (a Reyna vem primeiro) quando há mais de um autor. No cartão do Discord, "Só importar imagens de" (ex.: Reyna) faz o N34 importar apenas as imagens de quem tiver esse nome; "Só a Reyna" preenche isso com um toque. Vale para as próximas imagens.
+- As imagens que já estavam guardadas não têm o autor: na primeira sincronização depois desta atualização o N34 relê o canal uma vez (sem baixar nada de novo) para completar os autores; o andamento mostra "Atualizando Autores". Precisa do mesmo acesso ao histórico (proxy) das imagens antigas.
+- Limite: o N34 não consegue mandar comandos para outro bot (ex.: pedir uma imagem à Reyna), porque o Discord não deixa bots acionarem comandos de outros bots.
+- sw.js agora é v59.
+
+
+FORMATO DISCORD NAS CORES DO SITE + VISUALIZADOR ESTILO DISCORD (esta versão)
+- O formato Discord da aba Minhas imagens agora usa as cores do site (roxo) em vez do cinza do Discord. Isso vale SÓ para esse formato.
+- Ao abrir uma imagem pelo formato Discord, o visualizador fica no estilo do Discord: fundo escurecido, a imagem no centro, o autor (avatar, nome e horário) no canto esquerdo e, no direito, a barra de ícones (ampliar, favoritar, abrir no navegador, mais opções com Baixar / Copiar imagem / Remover) e o botão de fechar. Clicar na imagem também amplia. Setas e deslizar continuam trocando de imagem; Esc ou clicar fora fecha.
+- No formato Galeria, e no resto do site, o visualizador continua como antes (a classe "dc" só é ligada quando a imagem é aberta pelo formato Discord).
+- O filtro "Autor" foi retirado da barra. O autor continua sendo guardado e aparece no formato Discord; o campo "Só importar imagens de" do cartão continua existindo.
+- sw.js agora é v60.
+
+
+FORMATO DISCORD: FILTROS DE ORDEM + REYNA FALANDO NO SERVIDOR (esta versão)
+- Ordenar agora funciona também no formato Discord: Mais antigas primeiro (conversa normal, abre no fim e carrega as antigas ao rolar para cima), Mais recentes primeiro (abre no topo e carrega mais ao rolar para baixo), Maiores primeiro e Ordem aleatória (por mensagem). Os filtros Todos / Favoritos / Imagens / GIFs também valem. O visualizador segue a mesma ordem.
+- Campo de mensagem no fim do formato Discord ("Conversar em #canal como Reyna"): escolha QUALQUER canal do servidor no botão # à esquerda (agrupados por categoria, com busca) e escreva. Passe o mouse numa mensagem e toque em "Responder" para responder a ela (comentar). Menções a pessoas funcionam; @everyone e @here são bloqueados.
+- Comandos (digite / no campo): /ajuda, /logs criar [nome], /logs ligar, /logs desligar, /logs canal, /logs status, /limpar N (apaga as últimas N mensagens do canal escolhido, de 1 a 100, com confirmação; o Discord só apaga em lote mensagens com menos de 14 dias) e /canal criar nome.
+- Logs: /logs criar cria um canal privado (só administradores e o bot enxergam) e liga o registro de mensagens APAGADAS e EDITADAS, com autor, canal, texto e anexos. Limites: só registra enquanto o N34 está aberto e conectado; só sabe o texto das mensagens que viu chegar com o N34 aberto (as enviadas antes aparecem como "conteúdo indisponível"); as apagadas pela própria Reyna não são registradas.
+- Painel da Reyna no cartão do Discord: nome/foto do bot, versão do proxy, botões "Criar canal de logs" e "Ligar/Desligar logs".
+- Permissões do bot no servidor: Enviar mensagens e Incorporar links (falar e logs), Gerenciar mensagens (/limpar), Gerenciar canais (criar canais). Sem a permissão, o N34 mostra a mensagem do Discord.
+- PROXY: falar, responder, apagar e logs funcionam com o proxy versão 2. Criar canal exige a versão 3: cole o novo extras/discord-proxy.js no worker (Edit code > apagar tudo > colar > Deploy). O N34 mostra a versão do seu proxy no painel da Reyna.
+- sw.js agora é v61.
+
+IMPORTAÇÃO EM SEGUNDO PLANO E SEM INTERNET (Minhas imagens > Discord): se a internet cair no meio da importação, o N34 pausa, mostra "Sem internet. Retomo sozinho quando voltar." e continua de onde parou assim que a conexão volta (sem repetir imagens e sem pular nenhuma). Falhas passageiras de download ganham uma segunda tentativa. Enquanto importa, o N34 pede ao navegador para manter a tela ligada e não congelar a aba. Se você sair do app, a importação segue enquanto o sistema deixar; ao voltar, ela retoma sozinha. Com o app totalmente fechado o navegador não permite que ele baixe nada; as imagens que chegarem nesse período entram da próxima vez que você abrir.
+
+
+MINHAS IMAGENS (visual): cartão do Discord mais simples, sem gradientes, brilhos, listras nem etiquetas arredondadas; progresso em barra fina com uma linha de texto; números em linha em vez de quadros; textos mais curtos e diretos; "Selecionar" no canto, como na Galeria; o espaço usado do navegador só aparece quando passa de 70%.
+
+
+MINHAS IMAGENS (organização): o cartão do Discord foi para o topo e, quando conectado, fica fechado em uma linha só (abra para ver os detalhes). Dentro dele há três blocos: estado, Conexão (token/canal, conectar, desconectar e a ajuda do bot) e Imagens antigas (proxy; só aparece com o bot conectado). Abaixo ficam só as imagens: resumo, Selecionar, filtros, ordenação e grade.
+
+
+NOVIDADES (correções desta versão)
+- Pedidos ao Rule 34 agora vão em fila (3 por vez, com intervalo) e são refeitos sozinhos quando o site recusa por excesso de pedidos. Isso reduz muito os "erros de CORS".
+- A tela de erro de CORS explica o que fazer e tem um único botão "Tentar de novo".
+- Explorar: o navegador não desenha o que está fora da tela, imagens distantes são liberadas e o limite na tela é de 500 posts.
+- Seguindo: falha ao carregar mais NÃO apaga mais a grade nem volta ao início; tags da blacklist são ignoradas (e não podem ser seguidas).
+- Copiar imagem: tenta o original, <img> com CORS e vários proxies de imagem ao mesmo tempo (wsrv.nl, weserv, allorigins, corsproxy).
+- Histórico (pesquisas e vistos) saiu da tela inicial e está em ⚙ configurações.
+- Link de origem do post (bem discreto) e comentários do Rule 34 (minimizar / esconder) no visualizador. Para reativar: ⚙ > Aparência.
+- Dados mais leves: a galeria não guarda mais a lista de tags nem imagens duplicadas, fotos embutidas ficam menores, a cópia do "Desfazer sincronização" não é guardada se for grande. Botão "Liberar espaço" em ⚙ > Dados.
+- Posts longos (webtoon/manhwa): abrem em modo leitura, na largura da tela, rolando para baixo (roda do mouse, ↑ ↓ PageUp PageDown Home End). Mostram a versão reduzida na hora e trocam sozinhos pela ORIGINAL. Tags e comentários ficam escondidos para sobrar mais tela; o botão "Tags" (canto superior esquerdo) traz de volta.
+- Obs.: o Breakup e o backup no navegador foram retirados. Ao abrir esta versão, o site apaga sozinho qualquer sobra deles (inclusive o bloqueio, se algum estiver ativo).
+- Botão "Abrir a imagem no navegador" (ícone ↗ ao lado do ✕) em todos os visualizadores: Explorar, Galeria, Grupos e Minhas imagens. Abre a imagem original em uma nova aba (em Minhas imagens, abre a cópia guardada neste aparelho).
+
+REYNA (Minhas imagens > cartão "Reyna") — mandar mensagens e apagar pelo N34
+- Mandar mensagem ou comando no canal: escreva e toque em Enviar (Ctrl+Enter também). "Salvar como comando" cria botões de 1 toque (ex.: !comando). A mensagem sai como o bot conectado no cartão Discord (a Reyna). Comandos de barra (/) não funcionam por aqui; só texto e comandos com prefixo, e só se a Reyna ler mensagens de bots.
+- Apagar mensagens da Reyna: "Carregar mensagens" lista as últimas 50 do canal; marque e toque em Apagar selecionadas. Opção para apagar também as cópias aqui.
+- "Apagar no Discord": botão no visualizador e na seleção de Minhas imagens. Apaga a MENSAGEM da imagem no canal (com todas as imagens dela) e a cópia daqui.
+- PRECISA ATUALIZAR O PROXY (uma vez): o proxy antigo só lia. Cloudflare > Workers & Pages > seu worker > Edit code > apague tudo, cole o conteúdo de extras/discord-proxy.js (versão 2) e clique em Deploy. O cartão da Reyna mostra "pronta" quando estiver certo e "proxy desatualizado" se não.
+- Permissões do bot no Discord: Send Messages (mandar). Para apagar mensagens de OUTRAS pessoas: Manage Messages. As do próprio bot ele apaga sem isso.
+- Segurança do proxy v2: só aceita ler, mandar mensagem e apagar mensagem em canais; qualquer outra rota é recusada. Para só o seu site poder usá-lo, crie a variável ORIGEM no Worker (ex.: https://seunome.github.io).
+
+FORMATO DISCORD (Minhas imagens): a conversa abre sempre no FIM da lista e se rola para CIMA para ver o resto, nas duas ordens. O menu de ordem só decide qual ponta fica embaixo: "Mais recentes primeiro" (padrão) deixa as mensagens novas embaixo, como o Discord; "Mais antigas primeiro" deixa as mais antigas embaixo e as novas ficam acima. Rolando para cima o restante carrega sozinho, e há o botão "Mostrar mensagens mais antigas/recentes (N)" no topo. A lista fica presa no fim enquanto as imagens carregam (até você mexer nela). O formato Discord tem a própria ordem; a da Galeria não interfere, e "Maiores primeiro" e "Ordem aleatória" ficam só na Galeria. As cores do chat seguem o roxo do site.
