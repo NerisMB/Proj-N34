@@ -132,6 +132,18 @@ DISCORD (cartão no topo da aba)
 - Só imagens anexadas contam. Imagens apagadas no Discord continuam aqui. Atualize também o sw.js (v51) e o 404.html junto com o index.html.
 
 
+MINHAS IMAGENS - AJUSTES NO FORMATO DISCORD (sw.js v70)
+- Imagens do chat sem os botões de estrela, ↗ e ✕ (favoritar, abrir e remover continuam no visualizador e no formato Galeria).
+- Celular: ao tocar numa imagem abre o visualizador igual ao do Discord: fundo preto, X e ⋮ no topo, imagem no meio e embaixo o autor com a hora e o botão Reagir. O ⋮ mostra Salvar, Encaminhar, Compartilhar e Abrir no navegador.
+  Encaminhar: escolhe um canal e manda a imagem para ele (precisa do proxy). Compartilhar: usa o menu de compartilhar do aparelho. Reagir: escolhe um emoji e reage à mensagem de origem (precisa do proxy versão 5 e da permissão Adicionar reações no servidor).
+- O botão para ir às mensagens mais recentes virou uma setinha discreta no canto, como no Discord.
+- Ordenar no formato Discord agora também tem Ordem aleatória (tocar de novo na opção embaralha outra vez).
+- Campo de mensagem no estilo do Discord (+ simples, sem emojis). O botão de enviar só aparece quando há texto ou imagem.
+- Removido o botão ↗ solto no topo do visualizador de posts (celular e computador; o botão Site continua embaixo).
+- Removidos os botões "Só a Reyna" e "Todos os autores" do cartão do Discord e o campo "Só importar imagens de" (agora o N34 importa de todos os autores).
+- PROXY: extras/discord-proxy.js agora é a VERSÃO 5 (nova rota para reagir). Cole de novo no Worker: Edit code > apagar tudo > colar > Deploy.
+
+
 MINHAS IMAGENS: além dos anexos, o N34 agora também importa do canal do Discord as imagens de mensagens ENCAMINHADAS e as imagens que chegam por link colado (embed de imagem ou preview de site). Cada imagem é guardada uma única vez, mesmo que a mensagem seja editada. GIFs de sites (Tenor, Giphy) e capas de vídeo não são importados.
 
 

@@ -1756,6 +1756,68 @@
   .dc-maisbtn { display:block; margin:12px auto 8px; padding:8px 16px; border:1px solid var(--line); border-radius:8px; background:rgba(168,85,247,.12); color:var(--fg); font:inherit; font-size:.88rem; cursor:pointer; }
   .dc-maisbtn:hover { background:rgba(168,85,247,.28); }
   .dc-fimtxt { padding:12px 16px 4px; text-align:center; color:var(--muted); font-size:.8rem; }
+
+  /* ===== Ajustes: campo de mensagem, botão de ir ao fim, imagens do chat e visualizador (celular) ===== */
+  #minChat .dc-comp { margin:0 16px 16px; padding:0 6px 0 4px; min-height:50px; border:1px solid #1f2023; border-radius:8px; background:#0c0c0e; }
+  #minChat .dc-anexos { background:#0c0c0e; border-color:#1f2023; }
+  #minChat .dc-mais { width:42px; height:42px; margin:0; border-radius:6px; background:transparent; color:#b5bac1; }
+  #minChat .dc-mais:hover { background:transparent; color:#fff; }
+  #minChat .dc-mais svg { width:24px; height:24px; stroke-width:2; }
+  #minChat #dcTexto { height:48px; padding:0 6px; }
+  #minChat #dcTexto::placeholder { color:#80848e; }
+  #minChat .dc-env { width:40px; height:40px; background:transparent; color:#5865f2; }
+  #minChat .dc-env:not(:disabled) { background:transparent; color:#5865f2; }
+  #minChat .dc-env:not(:disabled):hover { background:rgba(88,101,242,.16); }
+  #minChat .dc-env[hidden] { display:none; }
+  #minChat .dc-fim { left:auto; right:16px; bottom:12px; transform:none; width:40px; height:40px; padding:0; display:grid; place-items:center; border:1px solid #2b2d31; border-radius:10px; background:#111113; color:#b5bac1; box-shadow:0 4px 14px rgba(0,0,0,.5); }
+  #minChat .dc-fim[hidden] { display:none; }
+  #minChat .dc-fim:hover { background:#1a1b1e; color:#fff; }
+  #minChat .dc-fim svg { width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; }
+  .lb-rod, .lb-enc { display:none; }
+  .lb-menu button { display:flex; align-items:center; gap:12px; }
+  .lb-menu button svg { flex:none; width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  .lb-enc:not([hidden]) { position:absolute; inset:0; z-index:30; display:flex; align-items:center; justify-content:center; background:rgba(0,0,0,.6); }
+  .lb-enc-box { width:min(92vw,380px); max-height:70vh; display:flex; flex-direction:column; border:1px solid #2b2d31; border-radius:16px; background:#1a1b1e; overflow:hidden; }
+  .lb-enc-t { padding:16px 16px 8px; color:#f2f3f5; font-weight:700; }
+  .lb-enc-box input { margin:0 12px 8px; height:40px; padding:0 12px; border:1px solid #2b2d31; border-radius:8px; background:#111214; color:#f2f3f5; font:inherit; }
+  .lb-enc-l { overflow-y:auto; padding:0 6px 10px; }
+  .lb-enc-l button { display:flex; align-items:center; gap:10px; width:100%; min-height:44px; padding:0 12px; border:0; border-radius:8px; background:transparent; color:#dbdee1; font:inherit; text-align:left; cursor:pointer; }
+  .lb-enc-l button:hover { background:rgba(255,255,255,.07); }
+  .lb-enc-l button span { color:#80848e; font-size:1.2rem; }
+  .lb-enc-vazio { padding:16px; color:#949ba4; text-align:center; }
+  .lb-emo { position:absolute; left:14px; bottom:calc(100% + 8px); display:flex; gap:2px; padding:8px; border:1px solid #2b2d31; border-radius:14px; background:#1a1b1e; box-shadow:0 10px 30px rgba(0,0,0,.6); }
+  .lb-emo[hidden] { display:none; }
+  .lb-emo button { width:40px; height:40px; border:0; border-radius:8px; background:transparent; font-size:1.4rem; cursor:pointer; }
+  .lb-emo button:hover { background:rgba(255,255,255,.1); }
+  @media (max-width:700px) {
+    #minView.dc { background:#000; -webkit-backdrop-filter:none; backdrop-filter:none; }
+    #minView.dc #minVBody { padding:calc(64px + env(safe-area-inset-top,0px)) 0 calc(128px + env(safe-area-inset-bottom,0px)); }
+    #minView.dc #minVBody img { border-radius:0; box-shadow:none; }
+    #minView.dc .lb-autor { display:none; }
+    #minView.dc .lb-topo { left:0; right:0; top:0; justify-content:space-between; padding:calc(8px + env(safe-area-inset-top,0px)) 6px 8px; gap:0; background:#000; }
+    #minView.dc .lb-pilula { padding:0; border:0; background:transparent; box-shadow:none; -webkit-backdrop-filter:none; backdrop-filter:none; }
+    #minView.dc .lb-pilula #lbZoom, #minView.dc .lb-pilula #lbFav, #minView.dc .lb-pilula #lbAbrir { display:none; }
+    #minView.dc .lb-pilula button, #minView.dc .lb-x { width:48px; height:48px; border:0; border-radius:50%; background:transparent; box-shadow:none; color:#f2f3f5; }
+    #minView.dc .lb-pilula svg, #minView.dc .lb-x svg { width:26px; height:26px; }
+    #minView.dc .lb-x { order:-1; }
+    #minView.dc .lb-menu { top:calc(100% - 2px); right:12px; min-width:0; width:min(78vw,330px); padding:0; border:1px solid #2b2d31; border-radius:16px; background:#1a1b1e; overflow:hidden; }
+    #minView.dc .lb-menu button { gap:16px; padding:17px 18px; border-radius:0; border-bottom:1px solid #2b2d31; color:#f2f3f5; font-size:1.05rem; }
+    #minView.dc .lb-menu button:last-child { border-bottom:0; }
+    #minView.dc .lb-menu .so-pc { display:none; }
+    #minView.dc .lb-menu button:hover, #minView.dc .lb-menu button:focus, #minView.dc .lb-menu button:focus-visible, #minView.dc .lb-menu button:active { background:rgba(255,255,255,.06); outline:none; box-shadow:none; }
+    #minView.dc .lb-menu #lbAbrirM { border-bottom:0; }
+    #minView.dc .lb-pilula #lbMais svg { transform:rotate(90deg); }
+    #minView.dc #minVPrev, #minView.dc #minVNext { display:none; }
+    #minView.dc .lb-menu button svg { width:24px; height:24px; }
+    #minView.dc .lb-rod { display:flex; position:absolute; left:0; right:0; bottom:0; z-index:6; gap:14px; align-items:flex-start; padding:16px 16px calc(20px + env(safe-area-inset-bottom,0px)); background:#1a1b1e; }
+    #minView.dc .lb-rod .lb-av { width:46px; height:46px; }
+    .lb-rod-tx { display:flex; flex-direction:column; align-items:flex-start; gap:10px; min-width:0; }
+    .lb-rod-l { display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; }
+    .lb-rod-l b { color:#f2f3f5; font-size:1.1rem; font-weight:600; }
+    .lb-rod-l small { color:#949ba4; font-size:.92rem; }
+    .lb-reagir { display:inline-flex; align-items:center; gap:8px; padding:10px 16px; border:1px solid #3a3c42; border-radius:10px; background:#232428; color:#dbdee1; font:inherit; font-weight:600; cursor:pointer; }
+    .lb-reagir svg { width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; }
+  }
 </style>
 <script>
 /* Tema: troca a cor do site todo mexendo na matiz (hue) de tudo que é roxo/rosa/violeta; o resto (branco, cinza, vermelho de erro…) não muda */
@@ -2043,11 +2105,6 @@
           <label>ID do canal (pode ser mais de um, separados por espaço)<input id="minDcCanal" type="text" inputmode="numeric" autocomplete="off" placeholder="ex.: 123456789012345678"></label>
         </div>
         <div id="minDcConn" class="mdc-conn" hidden><span>Canal</span><code id="minDcConnIds"></code></div>
-        <div id="minDcAutorBox" class="mdc-so" hidden>
-          <label>Só importar imagens de (opcional)<input id="minDcSo" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ex.: Reyna (separe vários por vírgula)"></label>
-          <div class="mdc-botoes"><button id="minDcSoReyna" class="ghost" type="button">Só a Reyna</button><button id="minDcSoTodos" class="ghost" type="button">Todos os autores</button></div>
-          <p class="mdc-dica">Vale para as próximas imagens: as que já estão guardadas continuam.</p>
-        </div>
         <div id="minDcReyna" class="mdc-reyna" hidden>
           <div class="mdc-rey-cab"><span class="mdc-rey-av" id="reyAv"></span><div><b id="reyNome">Reyna</b><small id="reyInfo"></small></div></div>
           <div class="mdc-botoes"><button id="reyLogCriar" class="ghost" type="button">Criar canal de logs</button><button id="reyLogToggle" class="ghost" type="button" disabled>Ligar logs</button></div>
@@ -2107,21 +2164,19 @@
         <div class="dc-topo"><button type="button" class="dc-menu" id="dcSideBtn" aria-label="Mostrar canais" title="Canais"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><span class="dc-hash">#</span><b id="dcCanal">canal</b><span class="dc-sep"></span><span id="dcSub" class="dc-sub"></span></div>
         <div class="dc-corpo">
           <div class="dc-lista" id="dcLista" tabindex="0" aria-label="Mensagens do canal"></div>
-          <button class="dc-fim" id="dcFim" type="button" hidden>Ir para as mais recentes ↓</button>
+          <button class="dc-fim" id="dcFim" type="button" hidden aria-label="Ir para as mensagens mais recentes" title="Ir para as mensagens mais recentes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></button>
           <div class="dc-solte" id="dcSolte" hidden><div><b>Enviar para #<span id="dcSolteCanal">canal</span></b><small>Solte as imagens aqui</small></div></div>
         </div>
         <div class="dc-saida" id="dcSaida" hidden role="status"></div>
         <div class="dc-resp" id="dcResp" hidden><span id="dcRespTxt"></span><button type="button" id="dcRespX" aria-label="Cancelar resposta">✕</button></div>
         <ul class="dc-cmds" id="dcCmds" hidden role="listbox" aria-label="Comandos"></ul>
         <div class="dc-canais" id="dcCanais" hidden role="listbox" aria-label="Escolher canal"><input id="dcCanaisBusca" type="text" placeholder="Procurar canal" autocomplete="off"><div id="dcCanaisLista"></div></div>
-        <div class="dc-emoji" id="dcEmoji" hidden role="dialog" aria-label="Emojis"></div>
         <div class="dc-anexos" id="dcAnexos" hidden aria-label="Arquivos para enviar"></div>
         <div class="dc-comp off" id="dcComp">
         <button type="button" class="dc-canalbtn" id="dcCanalBtn" aria-haspopup="listbox" aria-expanded="false" title="Escolher o canal onde a mensagem será enviada"><span class="dc-hash">#</span><span id="dcCanalNome">canal</span><i aria-hidden="true">▾</i></button>
           <button type="button" class="dc-mais" id="dcMais" aria-label="Enviar imagens ou arquivos" title="Enviar imagens ou arquivos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
           <input id="dcTexto" type="text" maxlength="2000" autocomplete="off" autocapitalize="off" placeholder="Conecte o Discord para falar no servidor" aria-label="Mensagem" disabled>
-          <button type="button" class="dc-ic" id="dcEmojiBtn" aria-label="Emojis" title="Emojis" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.2c.9 1.3 2.1 2 3.5 2s2.6-.7 3.5-2"/><circle cx="9" cy="10" r=".9" fill="currentColor" stroke="none"/><circle cx="15" cy="10" r=".9" fill="currentColor" stroke="none"/></svg></button>
-          <button type="button" class="dc-env" id="dcEnviar" aria-label="Enviar" title="Enviar" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-2.5-6.5L4 12z"/></svg></button>
+          <button type="button" class="dc-env" id="dcEnviar" aria-label="Enviar" title="Enviar" disabled hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-2.5-6.5L4 12z"/></svg></button>
           <input type="file" id="dcArq" multiple accept="image/*,video/*" hidden>
         </div>
       </div>
@@ -2259,11 +2314,16 @@
     </div>
     <button type="button" id="lbX" class="lb-x" aria-label="Fechar" title="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <div class="lb-menu" id="lbMenu" role="menu" hidden>
-      <button type="button" role="menuitem" id="lbBaixar">Baixar</button>
-      <button type="button" role="menuitem" id="lbCopiar">Copiar imagem</button>
-      <button type="button" role="menuitem" id="lbRemover" class="perigo">Remover</button>
+      <button type="button" role="menuitem" id="lbBaixar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Salvar</button>
+      <button type="button" role="menuitem" id="lbEnc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l5 5-5 5"/><path d="M20 10H9a5 5 0 0 0-5 5v3"/></svg>Encaminhar</button>
+      <button type="button" role="menuitem" id="lbComp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4"/><path d="M5 12v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7"/></svg>Compartilhar</button>
+      <button type="button" role="menuitem" id="lbAbrirM"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>Abrir no navegador</button>
+      <button type="button" role="menuitem" id="lbCopiar" class="so-pc">Copiar imagem</button>
+      <button type="button" role="menuitem" id="lbRemover" class="perigo so-pc">Remover</button>
     </div>
   </div>
+  <div class="lb-rod" id="lbRod"><span class="lb-av" id="lbAv2"></span><div class="lb-rod-tx"><div class="lb-rod-l"><b id="lbNome2"></b><small id="lbHora2"></small></div><button type="button" class="lb-reagir" id="lbReagir"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.2c.9 1.3 2.1 2 3.5 2s2.6-.7 3.5-2"/><circle cx="9" cy="10" r=".9" fill="currentColor" stroke="none"/><circle cx="15" cy="10" r=".9" fill="currentColor" stroke="none"/></svg>Reagir</button></div><div class="lb-emo" id="lbEmo" hidden></div></div>
+  <div class="lb-enc" id="lbEncSheet" hidden><div class="lb-enc-box" role="dialog" aria-label="Encaminhar para"><div class="lb-enc-t">Encaminhar para…</div><input id="lbEncBusca" type="text" placeholder="Procurar canal" autocomplete="off"><div class="lb-enc-l" id="lbEncLista"></div></div></div>
   <button class="gfav" id="minVStar" data-fid="" type="button" aria-label="Favoritar" style="top:calc(10px + env(safe-area-inset-top,0px));left:10px;width:44px;height:44px;font-size:1.3rem">☆</button>
   <button class="vnav" id="minVNext" type="button" aria-label="Próxima" style="right:6px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   <div class="vbar"><span id="minVInfo"></span><button class="ghost" id="minVAbrir" type="button">Abrir ↗</button><button class="ghost" id="minVFav" type="button">☆ Favoritar</button><button class="ghost" id="minVCopiar" type="button">Copiar</button><button class="btn" id="minVDown" type="button">Baixar</button><button class="ghost" id="minVDel" type="button">Remover</button></div>
@@ -2300,7 +2360,6 @@
 <div id="blkModal" hidden><div id="blkSheet"><div class="top"><b>Blacklist</b><button class="ghost" id="blkFechar" type="button">Fechar</button></div><div id="blkSlot"></div></div></div>
 <div id="viewer" hidden>
   <button class="ghost" id="vFechar" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-  <button class="ghost vabrir" id="vAbrir" type="button" aria-label="Abrir a imagem no navegador" title="Abrir a imagem no navegador"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></button>
   <button class="vnav" id="vPrev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
   <div id="vMid"></div>
   <button class="vnav" id="vNext"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -5561,7 +5620,6 @@ function abrirNoNavegador(u) {
   const a = document.createElement("a"); a.href = u; a.target = "_blank"; a.rel = "noopener noreferrer";
   document.body.appendChild(a); a.click(); a.remove();   // link clicado pelo toque do usuário: o navegador não bloqueia como pop-up
 }
-$("vAbrir").onclick = () => { const p = gridPosts[vI]; abrirNoNavegador(p && (p.file_url || p.sample_url || p.preview_url)); };
 $("galAbrir").onclick = () => { const it = galItens[galI]; abrirNoNavegador(it && (it.full || it.sample || it.prev)); };
 $("ivAbrir").onclick = () => { const it = itemAtual(); abrirNoNavegador(it && (it.f || it.s || it.p)); };
 
@@ -5598,7 +5656,7 @@ let minDupDids = []; try { minDupDids = JSON.parse(localStorage.getItem("n34_min
 const minHashes = new Map();   /* impressão digital (SHA-256) -> id da imagem guardada */
 let minLegadoFeito = false;
 let minItens = [], minLista = [], minSel = null, minQtd = MIN_PAG, minUrls = [], minOcupado = false, minVId = null, minVUrl = null, minCarregado = false, minDBp = null, minDids = new Set();
-let minFiltro = LS.get("n34_minFiltro", "todos"), minOrdem = LS.get("n34_minOrdem", "antigo"), minOrdemChat = LS.get("n34_minOrdemChat2", "novo") === "antigo" ? "antigo" : "novo", minFavMudou = false;
+let minFiltro = LS.get("n34_minFiltro", "todos"), minOrdem = LS.get("n34_minOrdem", "antigo"), minOrdemChat = (v => v === "antigo" || v === "aleatorio" ? v : "novo")(LS.get("n34_minOrdemChat2", "novo")), minFavMudou = false;
 const minAleat = new Map(), MIN_TIPOS = [["todos", "Todos"], ["fav", "★ Favoritos"], ["imagem", "Imagens"], ["gif", "GIFs"]];
 const minAutor = ""; try { localStorage.removeItem("n34_minAutor"); } catch {}
 let minAutorSig = "", minModo = LS.get("n34_minModo", "galeria") === "discord" ? "discord" : "galeria", minPorDid = new Map(), minDcMeta = false;
@@ -5796,13 +5854,13 @@ function minOrdemSync() {                                   // o formato Discord
   const chat = minModo === "discord", v = chat ? minOrdemChat : minOrdem;
   $("minOrdem").value = ["antigo", "novo", "tamanho", "aleatorio"].includes(v) ? v : "antigo";
   const dd = $("minOrdem").nextElementSibling;
-  if (dd) dd.querySelectorAll("li").forEach(li => { li.hidden = chat && (li.dataset.v === "tamanho" || li.dataset.v === "aleatorio"); });
+  if (dd) dd.querySelectorAll("li").forEach(li => { li.hidden = chat && li.dataset.v === "tamanho"; });
   minOrdemPintar();
 }
 $("minOrdem").onchange = e => {
-  if (minModo === "discord") { minOrdemChat = e.target.value === "novo" ? "novo" : "antigo"; LS.set("n34_minOrdemChat2", minOrdemChat); minChatForca = true; minRender(); return; }
+  if (minModo === "discord") { minOrdemChat = e.target.value === "antigo" || e.target.value === "aleatorio" ? e.target.value : "novo"; minAleat.clear(); LS.set("n34_minOrdemChat2", minOrdemChat); minChatForca = true; minRender(); return; }
   minOrdem = e.target.value; minAleat.clear(); LS.set("n34_minOrdem", minOrdem); minQtd = MIN_PAG; minRender(); };
-$("minOrdem").addEventListener("reselect", () => { if (minModo !== "discord" && minOrdem === "aleatorio") { minAleat.clear(); minQtd = MIN_PAG; minRender(); toast("Embaralhado de novo"); } });
+$("minOrdem").addEventListener("reselect", () => { if (minModo === "discord" && minOrdemChat === "aleatorio") { minAleat.clear(); minChatForca = true; minRender(); toast("Embaralhado de novo"); return; } if (minModo !== "discord" && minOrdem === "aleatorio") { minAleat.clear(); minQtd = MIN_PAG; minRender(); toast("Embaralhado de novo"); } });
 $("minFiltro").addEventListener("click", e => { const b = e.target.closest("button[data-f]"); if (!b) return; minFiltro = b.dataset.f; LS.set("n34_minFiltro", minFiltro); minQtd = MIN_PAG; minRender(); });
 const minFavPintar = it => { $("minVFav").textContent = it.fav ? "★ Favorito" : "☆ Favoritar"; $("minVFav").classList.toggle("on", !!it.fav); const st = $("minVStar"); st.dataset.fid = it.id; st.textContent = it.fav ? "★" : "☆"; st.classList.toggle("on", !!it.fav); st.setAttribute("aria-pressed", String(!!it.fav)); st.setAttribute("aria-label", it.fav ? "Tirar dos favoritos" : "Favoritar"); const lf = $("lbFav"); lf.classList.toggle("on", !!it.fav); lf.setAttribute("aria-pressed", String(!!it.fav)); lf.title = lf.ariaLabel = it.fav ? "Tirar dos favoritos" : "Favoritar"; };
 async function minFavAlternar(it) {                       // favoritar/desfavoritar (grade, formato Discord e visualizador)
@@ -5822,6 +5880,7 @@ function minLbPintar(it) {                                  // estilo Discord: s
   const nome = it.au || "Imagem importada";
   $("lbNome").textContent = nome; $("lbHora").textContent = minChatHora(it.t);
   $("lbAv").innerHTML = `<span>${esc((nome.trim()[0] || "?").toUpperCase())}</span>` + (it.av ? `<img src="${esc(it.av)}" alt="" onerror="this.remove()">` : "");
+  $("lbNome2").textContent = nome; $("lbHora2").textContent = minChatHora(it.t); $("lbAv2").innerHTML = $("lbAv").innerHTML; $("lbEmo").hidden = true;
 }
 const minLbAlt = () => $("minView").classList.contains("dc");
 $("lbX").onclick = () => minFechar();
@@ -5833,6 +5892,53 @@ addEventListener("keydown", e => { if (e.key === "Escape" && !$("minView").hidde
 $("lbBaixar").onclick = () => { $("lbMenu").hidden = true; $("minVDown").click(); };
 $("lbCopiar").onclick = () => { $("lbMenu").hidden = true; $("minVCopiar").click(); };
 $("lbRemover").onclick = () => { $("lbMenu").hidden = true; $("minVDel").click(); };
+
+/* ---- menu do visualizador (Salvar, Encaminhar, Compartilhar, Abrir no navegador) e Reagir ---- */
+const minVItem = () => minItens.find(x => x.id === minVId);
+const minDcPronto = () => !!(minDc.on && minDc.tok && minDc.px);
+const minLbFechaMenu = () => { $("lbMenu").hidden = true; $("lbMais").setAttribute("aria-expanded", "false"); };
+$("lbAbrirM").onclick = () => { minLbFechaMenu(); const it = minVItem(); if (it) minAbrirNavegador(it); };
+$("lbComp").onclick = async () => {
+  minLbFechaMenu(); const it = minVItem(); if (!it) return;
+  try {
+    const f = new File([it.blob], (it.name || "imagem.png").replace(/[\\/:*?"<>|]+/g, "_"), { type: it.blob.type || "image/png" });
+    if (navigator.canShare && navigator.canShare({ files: [f] })) await navigator.share({ files: [f] });
+    else toast("Este navegador não compartilha arquivos. Use Salvar.");
+  } catch (e) { if (!e || e.name !== "AbortError") toast("Não consegui compartilhar"); }
+};
+function minEncLista() {
+  const q = $("lbEncBusca").value.trim().toLowerCase(), cs = minCanaisTexto().filter(c => !q || (c.nome || "").toLowerCase().includes(q));
+  $("lbEncLista").innerHTML = cs.length ? cs.map(c => `<button type="button" data-id="${esc(c.id)}"><span>#</span>${esc(c.nome)}</button>`).join("") : '<div class="lb-enc-vazio">Nenhum canal encontrado</div>';
+}
+$("lbEnc").onclick = () => {
+  minLbFechaMenu(); if (!minVItem()) return;
+  if (!minDcPronto()) { toast("Conecte o Discord e o proxy (em Minhas imagens) para encaminhar."); return; }
+  if (minPxV !== null && minPxV < 4) { toast("Seu proxy é antigo: atualize extras/discord-proxy.js para encaminhar imagens."); return; }
+  $("lbEncBusca").value = ""; minEncLista(); $("lbEncSheet").hidden = false;
+};
+$("lbEncBusca").addEventListener("input", minEncLista);
+$("lbEncSheet").addEventListener("click", async e => {
+  if (e.target === $("lbEncSheet")) { $("lbEncSheet").hidden = true; return; }
+  const b = e.target.closest("#lbEncLista button"); if (!b) return; const it = minVItem(); if (!it) return;
+  $("lbEncSheet").hidden = true; toast("Enviando…");
+  try {
+    const nome = (it.name || "imagem.png").replace(/[\\/:*?"<>|]+/g, "_"), fd = new FormData();
+    fd.append("payload_json", JSON.stringify({ allowed_mentions: { parse: [] }, attachments: [{ id: 0, filename: nome }] })); fd.append("files[0]", it.blob, nome);
+    await minDcEnvia("POST", "/channels/" + b.dataset.id + "/messages", fd); toast("Encaminhada para #" + minCanalNome(b.dataset.id));
+  } catch (er) { toast((er && er.message) || "Não consegui encaminhar"); }
+});
+addEventListener("keydown", e => { if (e.key === "Escape" && !$("lbEncSheet").hidden) { $("lbEncSheet").hidden = true; e.stopImmediatePropagation(); } }, true);
+$("lbEmo").innerHTML = ["❤️", "😂", "😍", "🔥", "👍", "😮", "😢", "😈"].map(e => `<button type="button" data-e="${e}">${e}</button>`).join("");
+$("lbReagir").onclick = e => { e.stopPropagation(); $("lbEmo").hidden = !$("lbEmo").hidden; };
+document.addEventListener("pointerdown", e => { const m = $("lbEmo"); if (!m.hidden && !m.contains(e.target) && !e.target.closest("#lbReagir")) m.hidden = true; });
+$("lbEmo").addEventListener("click", async e => {
+  const b = e.target.closest("[data-e]"); if (!b) return; $("lbEmo").hidden = true; const it = minVItem(); if (!it) return;
+  if (!minDcPronto()) { toast("Conecte o Discord e o proxy (em Minhas imagens) para reagir."); return; }
+  const ch = it.ch || (minDc.ids || [])[0]; if (!it.mid || !/^\d+$/.test(String(it.mid)) || !ch) { toast("Não sei de qual mensagem do Discord esta imagem veio."); return; }
+  if (minPxV !== null && minPxV < 5) { toast("Para reagir, atualize o proxy (extras/discord-proxy.js, versão 5)."); return; }
+  try { await minDcEnvia("PUT", "/channels/" + ch + "/messages/" + it.mid + "/reactions/" + encodeURIComponent(b.dataset.e) + "/@me"); toast("Você reagiu com " + b.dataset.e); }
+  catch (er) { toast((er && er.message) || "Não consegui reagir"); }
+});
 const minVFavClique = async () => { const it = minItens.find(x => x.id === minVId); if (it) await minFavAlternar(it); };
 $("minVFav").onclick = minVFavClique; $("minVStar").onclick = minVFavClique; $("lbFav").onclick = minVFavClique;
 function minAbrirNavegador(it) {                           // abre a imagem em uma aba nova do navegador
@@ -5966,7 +6072,7 @@ function minChatMsgs(lista, ordem) {                       // junta as imagens d
 function minChatUrl(it) { let u = minChatUrls.get(it.id); if (!u) { u = URL.createObjectURL(it.blob); minChatUrls.set(it.id, u); } return u; }
 function minChatMsgHtml(m, compacto) {
   const nome = m.au || "Imagem importada", hm = new Date(m.t).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
-  const imgs = m.itens.map(it => `<div class="dcm-img" data-id="${esc(it.id)}"><img src="${minChatUrl(it)}" alt="" decoding="async">${minTipo(it) === "gif" ? '<span class="gbadge">GIF</span>' : ""}<button class="gfav${it.fav ? " on" : ""}" data-fid="${esc(it.id)}" type="button" aria-pressed="${!!it.fav}" aria-label="${it.fav ? "Tirar dos favoritos" : "Favoritar"}">${it.fav ? "★" : "☆"}</button><button class="gopen" type="button" aria-label="Abrir no navegador" title="Abrir no navegador">↗</button><button class="gx" type="button" aria-label="Remover imagem">✕</button></div>`).join("");
+  const imgs = m.itens.map(it => `<div class="dcm-img" data-id="${esc(it.id)}"><img src="${minChatUrl(it)}" alt="" decoding="async">${minTipo(it) === "gif" ? '<span class="gbadge">GIF</span>' : ""}</div>`).join("");
   const txt = m.txt ? `<div class="dcm-txt">${minChatTexto(m.txt)}</div>` : "";
   const resp = /^\d+$/.test(m.k) ? '<div class="dcm-acoes"><button class="dcm-resp" type="button" title="Responder" aria-label="Responder">↩ Responder</button></div>' : "";
   if (compacto) return `<div class="dcm dcm-c" data-k="${esc(m.k)}">${resp}<time class="dcm-hc" title="${esc(minChatHora(m.t))}">${hm}</time>${txt}<div class="dcm-imgs">${imgs}</div></div>`;
@@ -5980,14 +6086,13 @@ function minChatRender(modo) {
   if (chave !== minChatUltChave) { minChatUltChave = chave; minChatQtd = 40; minChatSig = ""; modo = "fim"; }
   if (minChatForca) { modo = "fim"; minChatForca = false; }
   const selCh = minComp.canal || (minDc.ids && minDc.ids[0]) || "", doCanal = selCh ? minLista.filter(it => (it.ch || (minDc.ids && minDc.ids[0]) || "") === selCh) : minLista;
-  const ms = minChatMsgs(doCanal, asc ? "antigo" : "novo"), total = ms.length, outroCanal = !total && minLista.length > 0;
+  const ms = minChatMsgs(doCanal, minOrdemChat === "aleatorio" ? "aleatorio" : asc ? "antigo" : "novo"), total = ms.length, outroCanal = !total && minLista.length > 0;
   minLista = ms.flatMap(m => m.itens);                       // a ordem do visualizador (anterior/próxima) acompanha a conversa
   const vis = cres ? ms.slice(Math.max(0, total - minChatQtd)) : ms.slice(0, minChatQtd);
   minChatTemMais = vis.length < total;
   const nomeCanal = minCanalNome(selCh) || "canal";
   $("dcCanal").textContent = nomeCanal;
   $("dcSub").textContent = minLista.length + (minLista.length === 1 ? " imagem" : " imagens") + " · " + total + (total === 1 ? " mensagem" : " mensagens");
-  $("dcFim").textContent = asc ? "Ir para as mais recentes ↓" : "Ir para as mais antigas ↓";
   const sig = minOrdemChat + "#" + total + "#" + vis.map(m => m.k + ":" + m.itens.length).join("|");
   if (sig === minChatSig && !modo) return;
   minChatSig = sig;
@@ -5995,14 +6100,14 @@ function minChatRender(modo) {
   let html = "", prev = null; const datas = minOrdemChat === "antigo" || minOrdemChat === "novo";
   if (!vis.length) html = outroCanal ? '<div class="dc-vazio">O N34 não importa imagens deste canal. Você ainda pode mandar mensagens e imagens nele pelo campo abaixo.</div>' : '<div class="dc-vazio">Nenhuma imagem neste filtro.</div>';
   else {
-    if (cres) html += minChatTemMais ? `<button type="button" class="dc-maisbtn" data-mais>${asc ? "Mostrar mensagens mais antigas" : "Mostrar mensagens mais recentes"} (${total - vis.length})</button>` : (!asc ? '<div class="dc-fimtxt">Fim das mensagens</div>' : `<div class="dc-intro"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L7 20M17 4l-2 16M4 9h16M3 15h16"/></svg></i><h3>Bem-vindo(a) ao #${esc(nomeCanal)}!</h3><p>Este é o começo do canal #${esc(nomeCanal)}.</p></div>`);
+    if (cres) html += minChatTemMais ? `<button type="button" class="dc-maisbtn" data-mais>${minOrdemChat === "aleatorio" ? "Mostrar mais mensagens" : asc ? "Mostrar mensagens mais antigas" : "Mostrar mensagens mais recentes"} (${total - vis.length})</button>` : (!asc ? '<div class="dc-fimtxt">Fim das mensagens</div>' : `<div class="dc-intro"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L7 20M17 4l-2 16M4 9h16M3 15h16"/></svg></i><h3>Bem-vindo(a) ao #${esc(nomeCanal)}!</h3><p>Este é o começo do canal #${esc(nomeCanal)}.</p></div>`);
     for (const m of vis) {
       const dia = minChatDia(m.t), novoDia = datas && (!prev || minChatDia(prev.t) !== dia);
       if (novoDia) html += `<div class="dc-data"><span>${esc(dia)}</span></div>`;
       const compacto = datas && !!prev && !novoDia && (prev.aid || prev.au) === (m.aid || m.au) && Math.abs(m.t - prev.t) < 7 * 60e3;
       html += minChatMsgHtml(m, compacto); prev = m;
     }
-    if (!cres) html += minChatTemMais ? `<button type="button" class="dc-maisbtn" data-mais>Mostrar mensagens mais antigas (${total - vis.length})</button>` : '<div class="dc-mais">Fim das mensagens</div>';
+    if (!cres) html += minChatTemMais ? `<button type="button" class="dc-maisbtn" data-mais>Mostrar mais mensagens (${total - vis.length})</button>` : '<div class="dc-mais">Fim das mensagens</div>';
   }
   const vivos = new Set(); vis.forEach(m => m.itens.forEach(i => vivos.add(i.id)));
   L.innerHTML = html;
@@ -6045,9 +6150,6 @@ $("dcLista").addEventListener("click", async e => {
   const i = minLista.findIndex(x => x.id === it.id); if (i >= 0) minAbrir(i);
 });
 /* "Só importar de" (por exemplo, só as imagens da Reyna) */
-$("minDcSo").addEventListener("change", () => { minDc.so = $("minDcSo").value.trim(); minDcSalva(); toast(minDc.so ? "Vai importar só de: " + minDc.so : "Vai importar de todos os autores"); });
-$("minDcSoReyna").onclick = () => { $("minDcSo").value = "Reyna"; minDc.so = "Reyna"; minDcSalva(); toast("Vai importar só as imagens da Reyna"); };
-$("minDcSoTodos").onclick = () => { $("minDcSo").value = ""; minDc.so = ""; minDcSalva(); toast("Vai importar de todos os autores"); };
 
 /* ---------- Reyna: falar no servidor, comandos e registro de mensagens apagadas (precisa do proxy; o registro só roda com o N34 aberto) ---------- */
 let minServ = null, minBot = null, minPxV = null, minPxChecando = false, minPxUlt = 0;
@@ -6084,7 +6186,7 @@ async function minDcEnvia(metodo, caminho, corpo) {         // pedidos que mudam
     if (r.status === 204) return null;
     if (r.status === 413) throw new Error("Arquivo grande demais. O Discord aceita até 10 MB por arquivo (e o proxy até 25 MB no total).");
     const tx = await r.text(); let j = null; try { j = JSON.parse(tx); } catch {}
-    if ((r.status === 404 || r.status === 405) && !j) throw Object.assign(new Error("Seu proxy é de uma versão antiga e não aceita isso. Atualize o worker com o arquivo extras/discord-proxy.js (versão 4)."), { proxyAntigo: true });
+    if ((r.status === 404 || r.status === 405) && !j) throw Object.assign(new Error("Seu proxy é de uma versão antiga e não aceita isso. Atualize o worker com o arquivo extras/discord-proxy.js (versão 5)."), { proxyAntigo: true });
     if (!r.ok) throw new Error(minDcErroApi(r.status, j));
     return j;
   }
@@ -6195,7 +6297,7 @@ async function minCompEnviar() {
   if (minComp.enviando) return;
   const t = $("dcTexto"), txt = t.value.trim(), arq = minComp.arq || [];
   if (!txt && !arq.length) return;
-  $("dcCmds").hidden = true; $("dcEmoji").hidden = true; minComp.enviando = true; $("dcEnviar").disabled = true;
+  $("dcCmds").hidden = true; minComp.enviando = true; $("dcEnviar").disabled = true;
   try {
     if (!arq.length && txt[0] === "/") await minCmd(txt);
     else {
@@ -6243,7 +6345,7 @@ $("dcEnviar").onclick = minCompEnviar;
 minComp.arq = []; minComp.fechadas = new Set();
 const MIN_ARQ_MAX = 10;
 function minAnexosPinta() {
-  const box = $("dcAnexos"), a = minComp.arq; box.hidden = !a.length;
+  const box = $("dcAnexos"), a = minComp.arq; box.hidden = !a.length; minEnvVis();
   box.innerHTML = a.map((x, i) => `<div class="dc-anx"><button type="button" class="dc-anx-x" data-x="${i}" aria-label="Remover ${esc(x.nome)}">✕</button><div class="dc-anx-im">${/^image\//.test(x.file.type) ? `<img src="${x.url}" alt="">` : /^video\//.test(x.file.type) ? `<video src="${x.url}" muted preload="metadata"></video>` : "📄"}</div><small title="${esc(x.nome)}">${esc(x.nome)}</small></div>`).join("");
 }
 function minAnexosLimpar() { minComp.arq.forEach(x => URL.revokeObjectURL(x.url)); minComp.arq = []; minAnexosPinta(); }
@@ -6271,12 +6373,9 @@ $("dcTexto").addEventListener("paste", e => { const fs = e.clipboardData && e.cl
   ch.addEventListener("dragleave", e => { if (!temArq(e)) return; n = Math.max(0, n - 1); if (!n) $("dcSolte").hidden = true; });
   ch.addEventListener("drop", e => { if (!temArq(e)) return; e.preventDefault(); n = 0; $("dcSolte").hidden = true; minAnexosAdd(e.dataTransfer.files); });
 }
-/* emojis */
-const MIN_EMOJIS = "😀 😁 😂 🤣 😊 😍 🥰 😘 😎 🤔 😅 😭 😢 😡 🥺 😴 🙄 😏 😉 😇 🤗 🤭 😱 🥵 🥶 🤤 😈 💀 👻 🤖 👍 👎 👏 🙏 💪 👀 ❤️ 🧡 💛 💚 💙 💜 🖤 💔 💕 ✨ 🔥 ⭐ 🎉 🎁 💯 ✅ ❌ ⚠️ 🌸 🌙 ☀️ 🍑 🍆 🍒 🍓 🍺 🎮 📌 🔗".split(" ");
-$("dcEmoji").innerHTML = MIN_EMOJIS.map(e => `<button type="button" data-e="${e}">${e}</button>`).join("");
-$("dcEmojiBtn").onclick = ev => { ev.stopPropagation(); if ($("dcComp").classList.contains("off")) return; $("dcEmoji").hidden = !$("dcEmoji").hidden; };
-$("dcEmoji").addEventListener("click", e => { const b = e.target.closest("[data-e]"); if (!b) return; const t = $("dcTexto"), i = t.selectionStart == null ? t.value.length : t.selectionStart, f = t.selectionEnd == null ? i : t.selectionEnd; t.value = t.value.slice(0, i) + b.dataset.e + t.value.slice(f); t.focus(); t.setSelectionRange(i + b.dataset.e.length, i + b.dataset.e.length); });
-document.addEventListener("pointerdown", e => { const p = $("dcEmoji"); if (!p.hidden && !p.contains(e.target) && !e.target.closest("#dcEmojiBtn")) p.hidden = true; });
+/* o botão de enviar só aparece quando há texto ou imagens para mandar (como no Discord) */
+function minEnvVis() { $("dcEnviar").hidden = !($("dcTexto").value.trim() || (minComp.arq && minComp.arq.length)); }
+$("dcTexto").addEventListener("input", minEnvVis);
 /* barra de canais (como no Discord) */
 function minSideRender() {
   const box = $("dcChs"); if (!box) return;
@@ -6301,7 +6400,7 @@ $("dcChs").addEventListener("click", e => {
 $("dcSideBtn").onclick = () => $("minChat").classList.toggle("side-open");
 $("dcVeu").onclick = () => $("minChat").classList.remove("side-open");
 { const _mca = minCompAtualiza; minCompAtualiza = function () { _mca.apply(this, arguments); try {
-  const off = $("dcComp").classList.contains("off"); $("dcMais").disabled = off; $("dcEmojiBtn").disabled = off;
+  const off = $("dcComp").classList.contains("off"); $("dcMais").disabled = off; minEnvVis();
   const nm = minCanalNome(minComp.canal || (minDc.ids || [])[0]) || "canal"; $("dcCanal").textContent = nm; minSideRender();
   if (!off) $("dcTexto").placeholder = "Conversar em #" + nm;
 } catch {} }; }
@@ -6443,7 +6542,7 @@ function minMeta(m) {
   return { au: nome, aid: u.id || "", av, bot: !!u.bot, txt: txt.slice(0, 600), mid: m.id };
 }
 function minDcAutorOk(m) {                                   // "Só importar de": confere o nome do autor
-  const so = (minDc.so || "").split(/[,;]+/).map(x => x.trim().toLowerCase()).filter(Boolean);
+  const so = [];   // filtro por autor removido: importa de todos
   if (!so.length) return true;
   const u = m.author || {}, nome = [u.username, u.global_name, m.member && m.member.nick].filter(Boolean).join(" ").toLowerCase();
   return so.some(x => nome.includes(x));
@@ -6733,7 +6832,7 @@ function minDcStatus() {
   const tag = $("minDcPxTag"); tag.hidden = !minDc.px && !minDcPxT; tag.title = minDc.px || "";
   tag.className = "mdc-pxtag" + (minDcPxT ? (minDcPxT.estado === "err" ? " err" : minDcPxT.estado === "wait" ? " wait" : "") : "");
   tag.innerHTML = (minDcPxT && minDcPxT.estado === "err" ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>') + (minDcPxT ? minDcPxT.txt : "Configurado");
-  $("minDcForm").hidden = lig; $("minDcConn").hidden = !lig; $("minDcAutorBox").hidden = !lig; if (document.activeElement !== $("minDcSo")) $("minDcSo").value = minDc.so || ""; $("minDcConnIds").textContent = minDc.ids.join(", ");
+  $("minDcForm").hidden = lig; $("minDcConn").hidden = !lig; $("minDcConnIds").textContent = minDc.ids.join(", ");
   $("minDcLiga").hidden = lig; $("minDcDesl").hidden = !(lig || minDc.tok);
   const st = $("minDcSt"); st.className = "mdc-msg" + (minDcErro ? " err" : "");
   const base = !lig ? (conectando ? "Conectando ao Discord…" : "") : minDcRecon ? "Conexão caiu, reconectando…" : !minDcModo ? "Conectando ao Discord…"
