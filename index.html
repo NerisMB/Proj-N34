@@ -2309,7 +2309,6 @@
     <div class="lb-pilula" role="toolbar" aria-label="Ações da imagem">
       <button type="button" id="lbZoom" aria-label="Ampliar" title="Ampliar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></button>
       <button type="button" id="lbFav" aria-label="Favoritar" title="Favoritar" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17.5 6.6 20.4l1-6.1-4.4-4.3 6.1-.9z"/></svg></button>
-      <button type="button" id="lbAbrir" aria-label="Abrir no navegador" title="Abrir no navegador"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></button>
       <button type="button" id="lbMais" aria-label="Mais opções" title="Mais opções" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></button>
     </div>
     <button type="button" id="lbX" class="lb-x" aria-label="Fechar" title="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -2331,7 +2330,6 @@
 <div id="toast" hidden></div>
 <div id="galView" hidden>
   <button class="ghost" id="galFechar" aria-label="Fechar" style="position:absolute;top:calc(10px + env(safe-area-inset-top,0px));right:10px;min-height:44px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-  <button class="ghost vabrir" id="galAbrir" type="button" aria-label="Abrir a imagem no navegador" title="Abrir a imagem no navegador"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></button>
   <button class="vnav" id="galPrev" style="left:6px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
   <div id="galMid"></div>
   <button class="vnav" id="galNext" style="right:6px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -2340,7 +2338,6 @@
 <div id="grpModal" hidden><div class="sheet" id="grpSheet"></div></div>
 <div id="itemView" hidden>
   <button class="ghost" id="ivFechar" aria-label="Fechar" style="position:absolute;top:calc(10px + env(safe-area-inset-top,0px));right:10px;min-height:44px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-  <button class="ghost vabrir" id="ivAbrir" type="button" aria-label="Abrir a imagem no navegador" title="Abrir a imagem no navegador"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></button>
   <button class="vnav" id="ivPrev" style="left:6px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
   <div id="ivMid"></div>
   <button class="vnav" id="ivNext" style="right:6px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -5620,8 +5617,6 @@ function abrirNoNavegador(u) {
   const a = document.createElement("a"); a.href = u; a.target = "_blank"; a.rel = "noopener noreferrer";
   document.body.appendChild(a); a.click(); a.remove();   // link clicado pelo toque do usuário: o navegador não bloqueia como pop-up
 }
-$("galAbrir").onclick = () => { const it = galItens[galI]; abrirNoNavegador(it && (it.full || it.sample || it.prev)); };
-$("ivAbrir").onclick = () => { const it = itemAtual(); abrirNoNavegador(it && (it.f || it.s || it.p)); };
 
 if ("serviceWorker" in navigator) {
   const tinha = !!navigator.serviceWorker.controller;
@@ -5797,7 +5792,7 @@ async function minComprimir(file) {
 function minCelula(it, i) {
   const u = URL.createObjectURL(it.th || it.blob), m = !!(minSel && minSel.has(it.id));
   minUrls.push(u);
-  return `<div class="gcell${m ? " sel" : ""}" data-id="${esc(it.id)}"><button class="gth" data-i="${i}" type="button" aria-label="${minSel ? (m ? "Desmarcar" : "Marcar") : "Abrir"} imagem ${minPos.get(it.id) || i + 1}"${minSel ? ` aria-pressed="${m}"` : ""}><img class="ok" src="${u}" alt="" decoding="async" loading="lazy">${minTipo(it) === "gif" ? '<span class="gbadge">GIF</span>' : ""}<span class="gmeta"><span></span><span>${esc(minDataCurta(it.t))}</span></span></button>${minSel ? `<span class="gchk" aria-hidden="true">${m ? "✓" : ""}</span>` : `<button class="gfav${it.fav ? " on" : ""}" data-fid="${esc(it.id)}" data-i="${i}" type="button" aria-pressed="${!!it.fav}" aria-label="${it.fav ? "Tirar dos favoritos" : "Favoritar"}">${it.fav ? "★" : "☆"}</button><button class="gopen" data-i="${i}" type="button" aria-label="Abrir no navegador" title="Abrir no navegador">↗</button><button class="gx" data-i="${i}" type="button" aria-label="Remover imagem">✕</button>`}</div>`;
+  return `<div class="gcell${m ? " sel" : ""}" data-id="${esc(it.id)}"><button class="gth" data-i="${i}" type="button" aria-label="${minSel ? (m ? "Desmarcar" : "Marcar") : "Abrir"} imagem ${minPos.get(it.id) || i + 1}"${minSel ? ` aria-pressed="${m}"` : ""}><img class="ok" src="${u}" alt="" decoding="async" loading="lazy">${minTipo(it) === "gif" ? '<span class="gbadge">GIF</span>' : ""}<span class="gmeta"><span></span><span>${esc(minDataCurta(it.t))}</span></span></button>${minSel ? `<span class="gchk" aria-hidden="true">${m ? "✓" : ""}</span>` : `<button class="gfav${it.fav ? " on" : ""}" data-fid="${esc(it.id)}" data-i="${i}" type="button" aria-pressed="${!!it.fav}" aria-label="${it.fav ? "Tirar dos favoritos" : "Favoritar"}">${it.fav ? "★" : "☆"}</button><button class="gx" data-i="${i}" type="button" aria-label="Remover imagem">✕</button>`}</div>`;
 }
 function minMaisCards() {                                  // mostra mais miniaturas sem refazer a grade inteira
   const de = Math.min(minQtd, minLista.length); minQtd += MIN_PAG;
@@ -5947,7 +5942,6 @@ function minAbrirNavegador(it) {                           // abre a imagem em u
   setTimeout(() => URL.revokeObjectURL(u), 180000);
 }
 $("minVAbrir").onclick = () => { const it = minItens.find(x => x.id === minVId); if (it) minAbrirNavegador(it); };
-$("lbAbrir").onclick = () => $("minVAbrir").click();
 $("minMais").onclick = minMaisCards;
 addEventListener("scroll", minVerificaMais, { passive: true });
 $("minSelBtn").onclick = () => { minSel = minSel ? null : new Set(); minRender(); };

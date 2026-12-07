@@ -1,3 +1,7 @@
+REMOVIDO O BOTÃO ↗ (ABRIR NO NAVEGADOR) EM FORMA DE BOLINHA (sw.js v73)
+- Saiu do visualizador de itens/grupos (o do print), do visualizador da Galeria, do visualizador de Minhas imagens (barra do topo) e das miniaturas da Galeria de Minhas imagens. O "Abrir no navegador" continua no menu ⋮ do visualizador e o botão de texto "Abrir ↗" continua no formato Galeria.
+
+
 N34 — versão para GitHub Pages
 ==============================
 
