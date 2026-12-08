@@ -1455,7 +1455,6 @@
   .mdc-pxtag.err { color:var(--err); border-color:var(--err); background:rgba(255,143,163,.1); box-shadow:none; }
   .mdc-pxtag.wait { color:var(--muted); box-shadow:none; }
   .mdc-pxtag[hidden] { display:none; }
-
   /* ===== Minhas imagens: formatos (Galeria | Discord), autor, abrir no navegador ===== */
   .mincontrols { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-left:auto; }
   .minmodo { flex:none; }
@@ -2231,7 +2230,7 @@
         <h4><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5M3 21v-5h5"/></svg>Sincronização</h4>
         <div class="sync"><span class="syncl"><i id="syncDot" class="sdot" aria-hidden="true"></i><span id="syncSt">Sincronização: aguardando</span></span><span class="syncbtns"><button type="button" id="syncAgora" class="ghost">Sincronizar agora</button><button id="syncTeste" class="ghost" type="button">Testar</button><button id="syncForca" class="ghost" type="button">Reenviar daqui</button><button id="syncDesfaz" class="ghost" type="button" hidden>Desfazer última</button></span></div>
         <div id="syncResumo" class="synchips" role="status"></div>
-        <small class="cfgdica">Seus favoritos, grupos, galeria, seguindo e blacklist ficam iguais em todos os aparelhos onde você entrar com o mesmo User ID e API key.</small>
+        <small class="cfgdica">Seus favoritos (inclusive os de Minhas imagens), grupos, galeria, seguindo e blacklist ficam iguais em todos os aparelhos onde você entrar com o mesmo User ID e API key.</small>
       </section>
       <section class="cfgsec">
         <h4><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="8" cy="10" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="16" cy="10" r="1"/></svg>Aparência</h4>
@@ -2309,6 +2308,7 @@
     <div class="lb-pilula" role="toolbar" aria-label="Ações da imagem">
       <button type="button" id="lbZoom" aria-label="Ampliar" title="Ampliar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></button>
       <button type="button" id="lbFav" aria-label="Favoritar" title="Favoritar" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17.5 6.6 20.4l1-6.1-4.4-4.3 6.1-.9z"/></svg></button>
+      <button type="button" id="lbAbrir" aria-label="Abrir no navegador" title="Abrir no navegador"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></button>
       <button type="button" id="lbMais" aria-label="Mais opções" title="Mais opções" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></button>
     </div>
     <button type="button" id="lbX" class="lb-x" aria-label="Fechar" title="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -2330,6 +2330,7 @@
 <div id="toast" hidden></div>
 <div id="galView" hidden>
   <button class="ghost" id="galFechar" aria-label="Fechar" style="position:absolute;top:calc(10px + env(safe-area-inset-top,0px));right:10px;min-height:44px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <button class="ghost vabrir" id="galAbrir" type="button" aria-label="Abrir a imagem no navegador" title="Abrir a imagem no navegador"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></button>
   <button class="vnav" id="galPrev" style="left:6px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
   <div id="galMid"></div>
   <button class="vnav" id="galNext" style="right:6px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -2338,6 +2339,7 @@
 <div id="grpModal" hidden><div class="sheet" id="grpSheet"></div></div>
 <div id="itemView" hidden>
   <button class="ghost" id="ivFechar" aria-label="Fechar" style="position:absolute;top:calc(10px + env(safe-area-inset-top,0px));right:10px;min-height:44px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <button class="ghost vabrir" id="ivAbrir" type="button" aria-label="Abrir a imagem no navegador" title="Abrir a imagem no navegador"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></button>
   <button class="vnav" id="ivPrev" style="left:6px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
   <div id="ivMid"></div>
   <button class="vnav" id="ivNext" style="right:6px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -2410,6 +2412,8 @@
 })();
 ;
 const $ = id => document.getElementById(id);
+/* Title Case como o .title() do Python: "banana grátis" -> "Banana Grátis". Só muda o que aparece na tela; o que fica salvo e o que é buscado continua igual. */
+function titulo(s) { return String(s ?? "").replace(/\p{L}[\p{L}\p{M}]*(?:['’]\p{L}[\p{L}\p{M}]*)*/gu, w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()); }
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let quotaAvisado = false;
 function quotaAviso(e) {
@@ -3230,7 +3234,7 @@ async function mostrarTags(p) {
       : k === "personagem"
       ? (() => { const on = seguindoTem(t), nome = esc(t.replace(/_/g, " ")), tx = on ? "Deixar de seguir" : "Seguir"; return `<button type="button" class="tfol" data-kind="personagem" data-tag="${esc(t)}" aria-pressed="${on}" aria-label="${tx} ${nome}" title="${tx}">${on ? "★" : "☆"}</button>`; })()
       : "";
-    return `<span class="tpar"><a class="tchip ${k}" data-tag="${esc(t)}" href="${n34Busca(t)}" data-nl>${esc(t.replace(/_/g, " "))}</a>${seg}</span>`;
+    return `<span class="tpar"><a class="tchip ${k}" data-tag="${esc(t)}" href="${n34Busca(t)}" data-nl>${esc(nomeBonito(t))}</a>${seg}</span>`;
   };
   const secs = TAG_SECOES.filter(([k]) => grupos[k] && grupos[k].length).map(([k, nome, cor]) => {
     const abre = SECAO_ABERTA.has(k);
@@ -3835,7 +3839,7 @@ function fecharPicker() { $("grpModal").hidden = true; delete $("grpSheet").data
 function abrirPicker(item, deGrupo) {
   const sh = $("grpSheet"); delete sh.dataset.v;
   sh.innerHTML = `<div class="top"><b>${deGrupo ? "Mover para" : "Adicionar ao grupo"}</b><button class="ghost" id="pkFechar">Fechar</button></div>
-    ${cols.filter(g => g.id !== deGrupo).map(g => `<button class="pkitem" data-g="${g.id}"><span class="dot" style="background:${g.cor}"></span><span>${esc(g.nome)}</span><span class="muted">${g.itens.length}</span></button>`).join("")}
+    ${cols.filter(g => g.id !== deGrupo).map(g => `<button class="pkitem" data-g="${g.id}"><span class="dot" style="background:${g.cor}"></span><span>${esc(titulo(g.nome))}</span><span class="muted">${g.itens.length}</span></button>`).join("")}
     <button class="pkitem" data-novo="1"><span class="dot">＋</span><span>Novo grupo...</span></button>`;
   $("grpModal").hidden = false; travarScroll();
   $("pkFechar").onclick = fecharPicker;
@@ -3864,7 +3868,7 @@ function renderGrupos() {
   box.innerHTML = cols.map(g => `
     <section class="grp" data-g="${g.id}" style="--c:${g.cor}">
       <div class="grphead">
-        <button class="grphandle" data-act="arrastar" type="button" aria-label="Arrastar para reordenar o grupo" title="Arraste para reordenar">⠿</button>${capaHtml(g)}<button class="grptag${g.fechado ? " min" : ""}" data-act="tog" aria-expanded="${!g.fechado}" title="${g.fechado ? "Expandir" : "Minimizar"} grupo">${CHEV_SVG}<span class="grpnome">${esc(g.nome)}</span><span class="grpn">${g.itens.length}</span></button>
+        <button class="grphandle" data-act="arrastar" type="button" aria-label="Arrastar para reordenar o grupo" title="Arraste para reordenar">⠿</button>${capaHtml(g)}<button class="grptag${g.fechado ? " min" : ""}" data-act="tog" aria-expanded="${!g.fechado}" title="${g.fechado ? "Expandir" : "Minimizar"} grupo">${CHEV_SVG}<span class="grpnome">${esc(titulo(g.nome))}</span><span class="grpn">${g.itens.length}</span></button>
         <button class="ghost grpmenu" data-act="menu" aria-label="Opções do grupo">⋯</button>
       </div>
       ${g.fechado ? "" : `<div class="grpgrid">${g.itens.length ? g.itens.map((it, i) => `<button class="gth" data-act="item" data-i="${i}"><img src="${esc(thumbItem(it))}" ${fbAttr({ preview_url: it.p })} referrerpolicy="no-referrer" loading="lazy" decoding="async" alt="">${it.v ? vidBadge(it.f) : ""}</button>`).join("") : '<span class="muted" style="grid-column:1/-1;padding:6px">Vazio</span>'}</div>`}
@@ -3884,7 +3888,7 @@ $("novoGrupo").onclick = async () => { const n = ((await pedirTexto("Novo grupo"
 
 function menuGrupo(g) {
   const sh = $("grpSheet"); delete sh.dataset.v;
-  sh.innerHTML = `<div class="top"><b>${esc(g.nome)}</b><button class="ghost" id="mnFechar">Fechar</button></div>
+  sh.innerHTML = `<div class="top"><b>${esc(titulo(g.nome))}</b><button class="ghost" id="mnFechar">Fechar</button></div>
     <div class="swatches">${CORES.map(c => `<button class="sw${c === g.cor ? " on" : ""}" data-cor="${c}" style="background:${c}" aria-label="Cor"></button>`).join("")}</div>
     <button class="ghost menubtn" data-m="ren">Renomear</button>
     <button class="ghost menubtn" data-m="share" ${g.itens.length ? "" : "disabled"}>Compartilhar imagens (até 15)</button>
@@ -4091,16 +4095,23 @@ setTimeout(() => autoAtualizar(false), 800);
 
 /* Buscas recentes (toque para repetir) */
 (function () {
+  const HIST_MAX = 15;   // depois de 15 pesquisas o histórico é limpo sozinho
   const box = $("recentes");
   const ler = () => { try { return JSON.parse(LS.get("n34_recentes", "[]")) || []; } catch { return []; } };
   const render = () => {
     const l = ler();
-    box.innerHTML = l.length ? '<button type="button" class="rec x" data-x="1">Limpar ✕</button>' + l.map(t => `<a class="rec" data-t="${esc(t)}" href="${n34Busca(t)}" data-nl>${esc(t)}</a>`).join("") : "";
+    box.innerHTML = l.length ? '<button type="button" class="rec x" data-x="1">Limpar ✕</button>' + l.map(t => `<a class="rec" data-t="${esc(t)}" href="${n34Busca(t)}" data-nl>${esc(titulo(t))}</a>`).join("") : "";
   };
   const salvar = txt => {
     const t = String(txt || "").trim().toLowerCase().split(/\s+/).filter(Boolean).join(" ");
     if (!t) return;
-    LS.set("n34_recentes", JSON.stringify([t, ...ler().filter(x => x !== t)].slice(0, 12)));
+    const ant = ler().filter(x => x !== t);   // repetir uma pesquisa que já está na lista não conta como nova
+    if (ant.length >= HIST_MAX) {             // chegou a 15 pesquisas: apaga o histórico todo e começa de novo com esta
+      LS.set("n34_recentes", JSON.stringify([t]));
+      try { toast("Histórico de pesquisas limpo (15 pesquisas)"); } catch {}
+      try { renderHome(); } catch {}
+      try { renderVistos(); } catch {}
+    } else LS.set("n34_recentes", JSON.stringify([t, ...ant]));
     render();
   };
   box.addEventListener("click", e => {
@@ -4124,7 +4135,7 @@ setTimeout(() => autoAtualizar(false), 800);
   const render = () => {
     const l = ler(), atual = norm($("expTags").value);
     box.hidden = !l.length;
-    box.innerHTML = l.map(t => `<span class="rec-wrap"><a class="rec pin" data-t="${esc(t)}" href="${n34Busca(t)}" data-nl title="Repetir busca">★ ${esc(t)}</a><button type="button" class="rec pin del" data-d="${esc(t)}" aria-label="Remover busca salva ${esc(t)}">✕</button></span>`).join("");
+    box.innerHTML = l.map(t => `<span class="rec-wrap"><a class="rec pin" data-t="${esc(t)}" href="${n34Busca(t)}" data-nl title="Repetir busca">★ ${esc(titulo(t))}</a><button type="button" class="rec pin del" data-d="${esc(t)}" aria-label="Remover busca salva ${esc(t)}">✕</button></span>`).join("");
     const on = !!atual && l.includes(atual);
     if (btn) { btn.setAttribute("aria-pressed", on); btn.textContent = on ? "★ Busca salva (tocar remove)" : "☆ Salvar esta busca"; }
   };
@@ -4320,7 +4331,7 @@ function renderLinks() {
   const cards = l.map(x => {
     const nome = x.nome || hostDe(x.url), id = esc(x.id), gn = nomeG(x.g);
     return `<div class="hlink"><a href="${esc(urlAbrir(x.url))}" target="_blank" rel="noopener noreferrer"><span class="hli">${esc(nome.trim().charAt(0).toUpperCase() || "•")}<img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(hostDe(x.url))}&sz=64" alt="" loading="lazy" referrerpolicy="no-referrer" onload="if(this.naturalWidth>1)this.parentNode.classList.add('ok');else this.remove()" onerror="this.remove()"></span><span class="hlt"><b>${esc(nome)}</b><small>${esc(hostDe(x.url))}${gn && !linkGrupoSel ? " · " + esc(gn) : ""}</small></span></a>`
-      + (ed ? `<span class="hle"><select class="lksel" data-lg="${id}" aria-label="Grupo de ${esc(nome)}"><option value="">Sem grupo</option>${gs.map(g => `<option value="${esc(g.id)}"${g.id === x.g ? " selected" : ""}>${esc(g.nome)}</option>`).join("")}</select><button type="button" data-lk="up" data-lid="${id}" aria-label="Subir ${esc(nome)}">↑</button><button type="button" data-lk="ren" data-lid="${id}" aria-label="Editar ${esc(nome)}">✎</button></span>` : "")
+      + (ed ? `<span class="hle"><select class="lksel" data-lg="${id}" aria-label="Grupo de ${esc(nome)}"><option value="">Sem grupo</option>${gs.map(g => `<option value="${esc(g.id)}"${g.id === x.g ? " selected" : ""}>${esc(titulo(g.nome))}</option>`).join("")}</select><button type="button" data-lk="up" data-lid="${id}" aria-label="Subir ${esc(nome)}">↑</button><button type="button" data-lk="ren" data-lid="${id}" aria-label="Editar ${esc(nome)}">✎</button></span>` : "")
       + `<button type="button" class="hlx" data-lk="del" data-lid="${id}" aria-label="Remover ${esc(nome)}" title="Remover">✕</button></div>`;
   }).join("");
   const nSem = all.filter(x => !x.g || !gs.some(g => g.id === x.g)).length;
@@ -4406,7 +4417,7 @@ function renderHome() {
         const u = foto(f);
         return `<button class="hav${novo(f) ? " hnew" : ""}" data-tag="${esc(f.tag)}" title="${esc(f.tag)}"><span class="ring">${u ? `<img src="${esc(u)}" referrerpolicy="no-referrer" loading="lazy" alt="">` : `<i>${esc((f.tag.replace(/[^a-z0-9]/gi, "")[0] || "?").toUpperCase())}</i>`}</span><small>${esc(f.tag)}</small></button>`;
       }).join("")}</div></div>` : "")
-    + (fix.length ? `<div class="hsec"><h3>Buscas salvas</h3><div class="hrec">${fix.map(t => `<a data-q="${esc(t)}" href="${n34Busca(t)}" data-nl>★ ${esc(t)}</a>`).join("")}</div></div>` : "")
+    + (fix.length ? `<div class="hsec"><h3>Buscas salvas</h3><div class="hrec">${fix.map(t => `<a data-q="${esc(t)}" href="${n34Busca(t)}" data-nl>★ ${esc(titulo(t))}</a>`).join("")}</div></div>` : "")
     + `<div class="hstats"><span class="hstat go" role="button" tabindex="0" data-go="favs"><b>${favs.length}</b>Favoritos</span>${nNovos ? `<span class="hstat hot go" role="button" tabindex="0" data-go="favs"><b>${nNovos}</b>Novos Posts</span>` : ""}<span class="hstat go" role="button" tabindex="0" data-go="grupos"><b>${nGrp}</b>Grupos</span><span class="hstat go" role="button" tabindex="0" data-go="galeria"><b>${nGal}</b>Galeria</span></div>`;
 }
 $("homeExtra").addEventListener("click", e => {
@@ -4523,7 +4534,7 @@ addEventListener("keydown", e => {   // atalhos do player: espaço, M, F, J/L
   else if (k === "j") v.currentTime = Math.max(0, v.currentTime - 5);
   else if (k === "l") v.currentTime += 5;
 });
-const nomeBonito = t => String(t || "").replace(/(^|[_\-\s])([a-z\u00e0-\u00ff])/g, (m, a, b) => a + b.toUpperCase());
+const nomeBonito = t => titulo(String(t || "").replace(/_/g, " "));
 
 /* ---------- Blacklist ao alcance (botão flutuante no Explorar) ---------- */
 const blkHome = { p: $("blackBox").parentNode, n: $("blackBox").nextSibling };
@@ -4543,7 +4554,7 @@ $("galFavBtn").onclick = () => {
 $("galCopiar").onclick = () => { const it = galItens[galI]; if (it) copiarImg({ v: it.tipo === "video", f: it.full, s: it.sample, id: it.id }); };
 
 /* ---------- Sincronização entre aparelhos (mesmo User ID + API Key) ---------- */
-const SYNC_KEYS = ["r34_favs", "r34_black", "r34_cols", "n34_galeria", "r34_semia", "n34_seguindo", "n34_buscas", "n34_links", "n34_linkgrupos"];
+const SYNC_KEYS = ["r34_favs", "r34_black", "r34_cols", "n34_galeria", "r34_semia", "n34_seguindo", "n34_buscas", "n34_links", "n34_linkgrupos", "n34_minfavs"];
 /* ---------- Servidor opcional ----------
    No GitHub Pages não há servidor: a sincronização é feita pelo textdb.online e a cópia de imagens por servidor fica desligada. */
 const N34_API = "";
@@ -4602,6 +4613,11 @@ function uniao(k, a, b) {   // 1ª vez neste aparelho: junta o que já existe no
   try {
     if (k === "r34_black") return [...new Set((a + " " + b).split(/\s+/).filter(Boolean))].join(" ");
     if (k === "r34_semia") return a === "1" || b === "1" ? "1" : "0";
+    if (k === "n34_minfavs") {   // favoritos de Minhas imagens: para cada imagem vale a mudança mais recente (favoritar ou desfavoritar)
+      const m = new Map();
+      for (const x of [...JSON.parse(b || "[]"), ...JSON.parse(a || "[]")]) { const o = m.get(x.i); if (!o || (x.t || 0) >= (o.t || 0)) m.set(x.i, x); }
+      return JSON.stringify([...m.values()]);
+    }
     const A = JSON.parse(a || "[]"), B = JSON.parse(b || "[]"), chave = x => (x && (x.tag ?? x.id)) ?? JSON.stringify(x);
     const un = arr => { const m = new Map(); arr.forEach(x => m.set(chave(x), x)); return [...m.values()]; };
     if (k === "r34_cols") {
@@ -4709,7 +4725,8 @@ function pintarResumo(el, txt) {   // transforma "15 favoritos · 2 grupos · ..
 function resumoSync(d) {
   const n = k => { try { return JSON.parse(d[k] || "[]").length; } catch { return 0; } };
   let imgs = 0; try { imgs = JSON.parse(d.r34_cols || "[]").reduce((t, g) => t + (g.itens || []).length, 0); } catch {}
-  return `${n("r34_favs")} favoritos · ${n("r34_cols")} grupos (${imgs} imagens) · ${n("n34_galeria")} na galeria · ${n("n34_seguindo")} seguindo · ${String(d.r34_black || "").split(/\s+/).filter(Boolean).length} na blacklist`;
+  let fm = 0; try { fm = JSON.parse(d.n34_minfavs || "[]").filter(e => e.f === 1).length; } catch {}
+  return `${n("r34_favs")} favoritos · ${fm} favoritos em Minhas imagens · ${n("r34_cols")} grupos (${imgs} imagens) · ${n("n34_galeria")} na galeria · ${n("n34_seguindo")} seguindo · ${String(d.r34_black || "").split(/\s+/).filter(Boolean).length} na blacklist`;
 }
 var syncRetry = null; let syncErros = 0, syncGen = 0;
 function overlayAberto() { return ["favModal", "grpModal", "viewer", "itemView", "galView", "blkModal"].some(id => { const el = $(id); return el && !el.hidden; }); }
@@ -4718,6 +4735,7 @@ function aplicarEstadoRemoto() {   // dados novos do outro aparelho entram na te
   try { cols = JSON.parse(LS.get("r34_cols", "[]")); } catch {}
   try { const g = JSON.parse(LS.get("n34_galeria", "[]")); if (Array.isArray(g)) galItens = g; } catch {}
   $("black").value = LS.get("r34_black"); renderBlack(); contarFavs();
+  try { minFavC = null; minFavAplicar(false); } catch {}
   const aba = document.body.dataset.aba;
   if (aba === "favs") renderFavs(); else if (aba === "grupos") renderGrupos(); else if (aba === "galeria") galCarregar(); else if (aba === "inicio") renderHome(); else if (aba === "seg") segRender(false);
 }
@@ -4799,7 +4817,7 @@ async function desfazerSync() {
 async function reenviarDaqui() {   // substitui o que está salvo no serviço pelo que este aparelho tem agora
   const c = creds(); if (!c.uid || !c.key) return syncSt("configure o User ID e a API Key");
   if (!window.crypto || !crypto.subtle) return syncSt("indisponível (precisa de https)");
-  if (!await confirmar("Reenviar os dados deste aparelho?", "Os dados que estão salvos no serviço de sincronização serão substituídos pelos deste aparelho (favoritos, grupos, galeria, seguindo e blacklist). Os outros aparelhos vão receber esta versão.", "Reenviar", true)) return;
+  if (!await confirmar("Reenviar os dados deste aparelho?", "Os dados que estão salvos no serviço de sincronização serão substituídos pelos deste aparelho (favoritos, favoritos de Minhas imagens, grupos, galeria, seguindo e blacklist). Os outros aparelhos vão receber esta versão.", "Reenviar", true)) return;
   if (syncBusy) return toast("Já está sincronizando, tente de novo em instantes");
   syncBusy = true; syncSt("reenviando...");
   try {
@@ -4822,7 +4840,7 @@ setInterval(() => { if (!document.hidden && !syncBusy && creds().uid && Date.now
 addEventListener("online", () => { if (!syncBusy) sincronizar(); });
 setTimeout(sincronizar, 900);
 /* ---------- Backup, armazenamento, modo economia ---------- */
-const BK_KEYS = ["r34_favs", "r34_cols", "n34_galeria", "r34_black", "r34_semia", "n34_recentes", "n34_buscas", "n34_links", "n34_linkgrupos", "n34_tipoF", "n34_lay"];
+const BK_KEYS = ["r34_favs", "r34_cols", "n34_galeria", "r34_black", "r34_semia", "n34_recentes", "n34_buscas", "n34_links", "n34_linkgrupos", "n34_minfavs", "n34_tipoF", "n34_lay"];
 function usoLS() { let b = 0; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); b += (k.length + (localStorage.getItem(k) || "").length) * 2; } } catch {} return b; }
 function pintarUso() {
   const b = usoLS(), pct = Math.round(b / (5 * 1048576) * 100), el = $("usoLS");
@@ -5090,7 +5108,7 @@ function segTogPintar() {
 $("segTogChips").onclick = () => { segChipsOculto = !segChipsOculto; LS.set("n34_segOculto", segChipsOculto ? "1" : "0"); segTogPintar(); };
 function segChips() {
   segTogPintar();
-  $("segChips").innerHTML = seguindo.length ? `<span class="schip${segSel ? "" : " on"}"><button type="button" data-t="">Todos (${seguindo.length})</button></span>` + seguindo.map(x => `<span class="schip${segSel === x.tag ? " on" : ""}">${avatarSeg(x, true)}<a data-t="${esc(x.tag)}" href="${n34Busca(x.tag)}" data-nl>${esc(bonitoTag(x.tag))}</a><button type="button" data-x="${esc(x.tag)}" aria-label="Deixar de seguir">✕</button></span>`).join("") : "";
+  $("segChips").innerHTML = seguindo.length ? `<span class="schip${segSel ? "" : " on"}"><button type="button" data-t="">Todos (${seguindo.length})</button></span>` + seguindo.map(x => `<span class="schip${segSel === x.tag ? " on" : ""}">${avatarSeg(x, true)}<a data-t="${esc(x.tag)}" href="${n34Busca(x.tag)}" data-nl>${esc(nomeBonito(x.tag))}</a><button type="button" data-x="${esc(x.tag)}" aria-label="Deixar de seguir">✕</button></span>`).join("") : "";
 }
 function segRender(reset) {
   seguindo = lerSeg(); if (segSel && !seguindoTem(segSel)) segSel = "";
@@ -5520,7 +5538,7 @@ function histAdd(p) {
 function renderVistos() {   // histórico (pesquisas e vistos) mora nas configurações
   const hb = $("histBusca"), hv = $("histVistos"); if (!hb || !hv) return;
   let rec = []; try { rec = JSON.parse(LS.get("n34_recentes", "[]")) || []; } catch {}
-  hb.innerHTML = rec.length ? rec.map(t => `<a data-q="${esc(t)}" href="${n34Busca(t)}" data-nl>${esc(t)}</a>`).join("") : '<span class="muted">Nenhuma pesquisa ainda.</span>';
+  hb.innerHTML = rec.length ? rec.map(t => `<a data-q="${esc(t)}" href="${n34Busca(t)}" data-nl>${esc(titulo(t))}</a>`).join("") : '<span class="muted">Nenhuma pesquisa ainda.</span>';
   hv.innerHTML = hist.length ? hist.map(x => `<button class="htc" type="button" data-id="${esc(x.id)}" aria-label="Abrir de novo"><img src="${esc(x.p)}" referrerpolicy="no-referrer" loading="lazy" decoding="async" alt="" onerror="this.style.visibility='hidden'">${x.v ? '<span class="rvid">vídeo</span>' : ""}</button>`).join("") : '<span class="muted">Nada visto ainda.</span>';
 }
 { const m0 = mostrarViewer; mostrarViewer = function (i) { m0(i); histAdd(gridPosts[i]); }; }
@@ -5617,6 +5635,8 @@ function abrirNoNavegador(u) {
   const a = document.createElement("a"); a.href = u; a.target = "_blank"; a.rel = "noopener noreferrer";
   document.body.appendChild(a); a.click(); a.remove();   // link clicado pelo toque do usuário: o navegador não bloqueia como pop-up
 }
+$("galAbrir").onclick = () => { const it = galItens[galI]; abrirNoNavegador(it && (it.full || it.sample || it.prev)); };
+$("ivAbrir").onclick = () => { const it = itemAtual(); abrirNoNavegador(it && (it.f || it.s || it.p)); };
 
 if ("serviceWorker" in navigator) {
   const tinha = !!navigator.serviceWorker.controller;
@@ -5697,6 +5717,7 @@ async function minCarregar() {
   minRefazDids();
   minHashes.clear(); for (const it of minItens) { if (it.hf) minHashes.set(it.hf, it.id); if (it.h) minHashes.set(it.h, it.id); }
   minCarregado = true;
+  minFavAplicar(true).catch(() => {});
   if (!minLegadoFeito) { minLegadoFeito = true; setTimeout(minHashLegado, 1200); }
 }
 /* ---- imagens repetidas: só entra uma cópia de cada imagem (mesmo conteúdo = mesma imagem) ---- */
@@ -5729,7 +5750,7 @@ async function minDedupExistentes() {
     for (const k of ks) if (!dono.has(k)) dono.set(k, ficou);
   }
   if (!tirar.length) return;
-  for (const f of favs) { try { await minTx("readwrite", s => s.put(f)); } catch {} }
+  for (const f of favs) { try { await minTx("readwrite", s => s.put(f)); } catch {} minFavRegistra(f); }
   tirar.forEach(it => { if (it.did && !minDupDids.includes(it.did)) minDupDids.push(it.did); }); minDupSalva();
   try { await minApagar(tirar.map(i => i.id)); } catch { return; }
   minHashes.clear(); for (const it of minItens) { if (it.hf) minHashes.set(it.hf, it.id); if (it.h) minHashes.set(it.h, it.id); }
@@ -5792,7 +5813,7 @@ async function minComprimir(file) {
 function minCelula(it, i) {
   const u = URL.createObjectURL(it.th || it.blob), m = !!(minSel && minSel.has(it.id));
   minUrls.push(u);
-  return `<div class="gcell${m ? " sel" : ""}" data-id="${esc(it.id)}"><button class="gth" data-i="${i}" type="button" aria-label="${minSel ? (m ? "Desmarcar" : "Marcar") : "Abrir"} imagem ${minPos.get(it.id) || i + 1}"${minSel ? ` aria-pressed="${m}"` : ""}><img class="ok" src="${u}" alt="" decoding="async" loading="lazy">${minTipo(it) === "gif" ? '<span class="gbadge">GIF</span>' : ""}<span class="gmeta"><span></span><span>${esc(minDataCurta(it.t))}</span></span></button>${minSel ? `<span class="gchk" aria-hidden="true">${m ? "✓" : ""}</span>` : `<button class="gfav${it.fav ? " on" : ""}" data-fid="${esc(it.id)}" data-i="${i}" type="button" aria-pressed="${!!it.fav}" aria-label="${it.fav ? "Tirar dos favoritos" : "Favoritar"}">${it.fav ? "★" : "☆"}</button><button class="gx" data-i="${i}" type="button" aria-label="Remover imagem">✕</button>`}</div>`;
+  return `<div class="gcell${m ? " sel" : ""}" data-id="${esc(it.id)}"><button class="gth" data-i="${i}" type="button" aria-label="${minSel ? (m ? "Desmarcar" : "Marcar") : "Abrir"} imagem ${minPos.get(it.id) || i + 1}"${minSel ? ` aria-pressed="${m}"` : ""}><img class="ok" src="${u}" alt="" decoding="async" loading="lazy">${minTipo(it) === "gif" ? '<span class="gbadge">GIF</span>' : ""}<span class="gmeta"><span></span><span>${esc(minDataCurta(it.t))}</span></span></button>${minSel ? `<span class="gchk" aria-hidden="true">${m ? "✓" : ""}</span>` : `<button class="gfav${it.fav ? " on" : ""}" data-fid="${esc(it.id)}" data-i="${i}" type="button" aria-pressed="${!!it.fav}" aria-label="${it.fav ? "Tirar dos favoritos" : "Favoritar"}">${it.fav ? "★" : "☆"}</button><button class="gopen" data-i="${i}" type="button" aria-label="Abrir no navegador" title="Abrir no navegador">↗</button><button class="gx" data-i="${i}" type="button" aria-label="Remover imagem">✕</button>`}</div>`;
 }
 function minMaisCards() {                                  // mostra mais miniaturas sem refazer a grade inteira
   const de = Math.min(minQtd, minLista.length); minQtd += MIN_PAG;
@@ -5858,9 +5879,48 @@ $("minOrdem").onchange = e => {
 $("minOrdem").addEventListener("reselect", () => { if (minModo === "discord" && minOrdemChat === "aleatorio") { minAleat.clear(); minChatForca = true; minRender(); toast("Embaralhado de novo"); return; } if (minModo !== "discord" && minOrdem === "aleatorio") { minAleat.clear(); minQtd = MIN_PAG; minRender(); toast("Embaralhado de novo"); } });
 $("minFiltro").addEventListener("click", e => { const b = e.target.closest("button[data-f]"); if (!b) return; minFiltro = b.dataset.f; LS.set("n34_minFiltro", minFiltro); minQtd = MIN_PAG; minRender(); });
 const minFavPintar = it => { $("minVFav").textContent = it.fav ? "★ Favorito" : "☆ Favoritar"; $("minVFav").classList.toggle("on", !!it.fav); const st = $("minVStar"); st.dataset.fid = it.id; st.textContent = it.fav ? "★" : "☆"; st.classList.toggle("on", !!it.fav); st.setAttribute("aria-pressed", String(!!it.fav)); st.setAttribute("aria-label", it.fav ? "Tirar dos favoritos" : "Favoritar"); const lf = $("lbFav"); lf.classList.toggle("on", !!it.fav); lf.setAttribute("aria-pressed", String(!!it.fav)); lf.title = lf.ariaLabel = it.fav ? "Tirar dos favoritos" : "Favoritar"; };
+/* ---------- Sincronizar os favoritos de Minhas imagens entre aparelhos ----------
+   Cada favorito é identificado pelo anexo do Discord (igual em todos os aparelhos) e leva a data da mudança:
+   vale sempre a mais recente, então favoritar OU desfavoritar em um aparelho chega no outro. As imagens em si não são enviadas. */
+const MINFAV_KEY = "n34_minfavs";
+let minFavC = null;
+function minFavMapa() { try { const a = JSON.parse(LS.get(MINFAV_KEY, "[]")); return Array.isArray(a) ? a : []; } catch { return []; } }
+function minFavGrava(a) {
+  const lim = Date.now() - 90 * 86400e3;
+  a = a.filter(e => e && e.i && (e.f === 1 || (e.t || 0) > lim));            // desfavoritados há mais de 90 dias deixam de precisar ser lembrados
+  minFavC = null; LS.set(MINFAV_KEY, JSON.stringify(a));                     // gravar aqui já dispara a sincronização
+}
+const minFavId = it => it.did || (it.h ? "h:" + it.h : "");
+function minFavRegistra(it) {
+  const id = minFavId(it); if (!id) return;
+  const a = minFavMapa(), e = { i: id, f: it.fav ? 1 : 0, t: Date.now() }; if (it.h) e.h = it.h;
+  const k = a.findIndex(x => x.i === id); if (k >= 0) a[k] = e; else a.push(e);
+  minFavGrava(a);
+}
+function minFavQuer(did, h) {                                                // imagem nova que chega: já nasce favorita se o outro aparelho a favoritou
+  if (!minFavC) { minFavC = new Map(); for (const e of minFavMapa()) for (const k of [e.i, e.h]) { if (!k) continue; const o = minFavC.get(k); if (!o || (e.t || 0) > (o.t || 0)) minFavC.set(k, e); } }
+  const e = [minFavC.get(did), h && minFavC.get(h)].filter(Boolean).sort((x, y) => (y.t || 0) - (x.t || 0))[0];
+  return !!(e && e.f === 1);
+}
+async function minFavAplicar(reg) {                                         // deixa as imagens guardadas iguais à lista sincronizada
+  if (!minCarregado) return;
+  const a = minFavMapa(), escolha = new Map();
+  for (const e of a) {
+    const ids = new Set(), p = minPorDid.get(e.i); if (p) ids.add(p.id);
+    if (e.h) { const id = minHashes.get(e.h); if (id && id !== "?") ids.add(id); }
+    for (const id of ids) { const c = escolha.get(id); if (!c || (e.t || 0) > (c.t || 0)) escolha.set(id, e); }
+  }
+  const porId = new Map(minItens.map(i => [i.id, i])), mudar = []; let novas = 0;
+  for (const [id, e] of escolha) { const it = porId.get(id); if (!it) continue; const quer = e.f === 1; if (!!it.fav !== quer) { if (quer) it.fav = true; else delete it.fav; mudar.push(it); } }
+  if (reg) for (const it of minItens) if (it.fav && !escolha.has(it.id)) { const id = minFavId(it); if (!id) continue; const e = { i: id, f: 1, t: Date.now() }; if (it.h) e.h = it.h; a.push(e); novas++; }   // favoritos que já existiam antes da sincronização entram na lista
+  if (mudar.length) { try { await minTx("readwrite", st => mudar.forEach(it => st.put(it))); } catch {} }
+  if (novas) minFavGrava(a);
+  if (mudar.length) { minChatSig = ""; if (minVisivel()) minRender(); if (!reg) toast(mudar.length + (mudar.length === 1 ? " favorito atualizado" : " favoritos atualizados") + " pela sincronização"); }
+}
 async function minFavAlternar(it) {                       // favoritar/desfavoritar (grade, formato Discord e visualizador)
   const antes = !!it.fav; if (antes) delete it.fav; else it.fav = true;
   try { await minTx("readwrite", st => st.put(it)); } catch { if (antes) it.fav = true; else delete it.fav; toast("Não consegui salvar"); return false; }
+  minFavRegistra(it);
   const c = $("minFiltro").querySelector('[data-f="fav"] b'); if (c) c.textContent = minItens.filter(x => x.fav && (!minAutor || x.au === minAutor)).length;
   document.querySelectorAll('[data-fid="' + String(it.id).replace(/"/g, "") + '"]').forEach(b => { b.classList.toggle("on", !!it.fav); b.textContent = it.fav ? "★" : "☆"; b.setAttribute("aria-pressed", String(!!it.fav)); b.setAttribute("aria-label", it.fav ? "Tirar dos favoritos" : "Favoritar"); });
   if (minVId === it.id) { minFavPintar(it); minFavMudou = true; }
@@ -5942,6 +6002,7 @@ function minAbrirNavegador(it) {                           // abre a imagem em u
   setTimeout(() => URL.revokeObjectURL(u), 180000);
 }
 $("minVAbrir").onclick = () => { const it = minItens.find(x => x.id === minVId); if (it) minAbrirNavegador(it); };
+$("lbAbrir").onclick = () => $("minVAbrir").click();
 $("minMais").onclick = minMaisCards;
 addEventListener("scroll", minVerificaMais, { passive: true });
 $("minSelBtn").onclick = () => { minSel = minSel ? null : new Set(); minRender(); };
@@ -6568,7 +6629,7 @@ async function minDcImportar(msgs, ch) {
           const hf = r.blob === file ? h : await minHash(r.blob);
           if (hf && hf !== h && minHashes.has(hf)) { minDcRepetida(a.id); if (h) minHashes.set(h, minHashes.get(hf)); }
           else {
-            const it = { id: minId(), name: r.name, blob: r.blob, th: r.th || null, orig: file.size, size: r.blob.size, ord: ++ord, ai, t: Date.parse(m.timestamp) || Date.now(), did: a.id, ch, h, hf, ...minMeta(m) };
+            const it = { id: minId(), name: r.name, blob: r.blob, th: r.th || null, orig: file.size, size: r.blob.size, ord: ++ord, ai, t: Date.parse(m.timestamp) || Date.now(), did: a.id, ch, h, hf, ...minMeta(m), ...(minFavQuer(a.id, h) ? { fav: true } : {}) };
             await minTx("readwrite", s => s.put(it));
             minItens.push(it); minDids.add(a.id); novos++;
             if (h) minHashes.set(h, it.id); if (hf) minHashes.set(hf, it.id);

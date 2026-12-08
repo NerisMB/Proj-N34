@@ -1,7 +1,3 @@
-REMOVIDO O BOTÃO ↗ (ABRIR NO NAVEGADOR) EM FORMA DE BOLINHA (sw.js v73)
-- Saiu do visualizador de itens/grupos (o do print), do visualizador da Galeria, do visualizador de Minhas imagens (barra do topo) e das miniaturas da Galeria de Minhas imagens. O "Abrir no navegador" continua no menu ⋮ do visualizador e o botão de texto "Abrir ↗" continua no formato Galeria.
-
-
 N34 — versão para GitHub Pages
 ==============================
 
@@ -257,3 +253,21 @@ REYNA (Minhas imagens > cartão "Reyna") — mandar mensagens e apagar pelo N34
 - Segurança do proxy v2: só aceita ler, mandar mensagem e apagar mensagem em canais; qualquer outra rota é recusada. Para só o seu site poder usá-lo, crie a variável ORIGEM no Worker (ex.: https://seunome.github.io).
 
 FORMATO DISCORD (Minhas imagens): a conversa abre sempre no FIM da lista e se rola para CIMA para ver o resto, nas duas ordens. O menu de ordem só decide qual ponta fica embaixo: "Mais recentes primeiro" (padrão) deixa as mensagens novas embaixo, como o Discord; "Mais antigas primeiro" deixa as mais antigas embaixo e as novas ficam acima. Rolando para cima o restante carrega sozinho, e há o botão "Mostrar mensagens mais antigas/recentes (N)" no topo. A lista fica presa no fim enquanto as imagens carregam (até você mexer nela). O formato Discord tem a própria ordem; a da Galeria não interfere, e "Maiores primeiro" e "Ordem aleatória" ficam só na Galeria. As cores do chat seguem o roxo do site.
+
+
+SINCRONIZAR OS FAVORITOS DE MINHAS IMAGENS (esta versão)
+- Os favoritos (★) de Minhas imagens agora entram na mesma sincronização dos favoritos, grupos, galeria, seguindo e blacklist: basta usar o mesmo User ID e API key nos aparelhos (⚙ Configurações > Sincronização).
+- Como funciona: cada favorito é identificado pelo anexo do Discord, que é o mesmo em todos os aparelhos, e leva a data da mudança. Vale a mudança mais recente, então favoritar E desfavoritar em um aparelho chega no outro (e se os dois mudarem ao mesmo tempo, as mudanças se juntam). As imagens em si NÃO são enviadas: cada aparelho continua importando as suas do Discord.
+- Imagens que ainda não foram importadas em um aparelho já nascem favoritas quando chegam, se foram favoritadas em outro. O que já estava favoritado antes desta versão entra na lista na primeira vez que a aba é aberta.
+- Na aba Minhas imagens há uma faixa "Favoritos sincronizados" com a quantidade, o estado da sincronização e o botão "Sincronizar agora". Sem conta configurada, ela mostra o botão "Configurar".
+- O backup (Configurações) e o "Reenviar daqui" também incluem esses favoritos. O resumo da sincronização mostra "N favoritos em Minhas imagens".
+- Se a mesma imagem foi guardada com outro anexo em outro aparelho (repetida), o favorito também vale para ela (pelo conteúdo da imagem, quando já calculado).
+- sw.js agora é v73.
+
+
+ATUALIZAÇÃO (títulos, histórico e sincronização)
+- Nomes e buscas aparecem em Title Case, como o .title() do Python: "banana grátis" vira "Banana Grátis" (tags, buscas recentes e salvas, histórico, seguindo, grupos).
+  Só muda o que aparece na tela: o que fica salvo e o que é enviado na busca continua igual.
+- O histórico de pesquisas é limpo sozinho depois de 15 pesquisas: a 16ª pesquisa apaga a lista toda e começa uma nova. Repetir uma pesquisa que já está na lista não conta.
+- Saiu a faixa "Sincronizar favoritos" de Minhas imagens. Tudo fica em ⚙ > Sincronização, e os favoritos de Minhas imagens já sincronizam sozinhos, como o resto.
+- Atualize também o sw.js (agora v74) para a nova versão aparecer.
