@@ -1097,7 +1097,7 @@
 
   .syncl { display:inline-flex; align-items:center; min-width:0; }
   .sdot { flex:none; width:11px; height:11px; margin-right:9px; border-radius:50%; background:#7d6aa3; box-shadow:0 0 0 3px rgba(125,106,163,.18); }
-  .sdot[data-s="ok"] { background:#4ade80; box-shadow:0 0 0 3px rgba(74,222,128,.2); }
+  .sdot[data-s="ok"] { background:#a855f7; box-shadow:0 0 0 3px rgba(168,85,247,.28); }
   .sdot[data-s="busy"] { background:#fbbf24; box-shadow:0 0 0 3px rgba(251,191,36,.2); animation:n34pulso 1s ease-in-out infinite; }
   .sdot[data-s="erro"] { background:#f87171; box-shadow:0 0 0 3px rgba(248,113,113,.22); }
   @keyframes n34pulso { 50% { opacity:.35; } }
@@ -1119,6 +1119,11 @@
   .hlt b { font-size:.92rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   .hlt small { color:var(--muted); font-size:.74rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   .hle { display:flex; gap:6px; }
+  .hle .dd { display:block; flex:1; min-width:0; max-width:170px; }
+  .hle .dd-btn { width:100%; min-height:40px; padding:0 10px; gap:6px; border-radius:12px; background:#1f0d3a; border-color:var(--line); font-size:.82rem; }
+  .hle .dd-btn .dd-cur { overflow:hidden; text-overflow:ellipsis; }
+  .hle .dd-list { left:0; right:auto; min-width:100%; max-width:min(70vw,260px); }
+  .hle .dd-list li { white-space:normal; }
   .hle button { width:40px; border:1px solid var(--line); border-radius:12px; background:#1f0d3a; color:#e5d4ff; font:inherit; font-size:1rem; cursor:pointer; }
   .hle button:hover { border-color:var(--accent); }
   .hle button[data-lk="del"] { color:#ff8fa3; }
@@ -1269,7 +1274,7 @@
   .favprog .bar2 { width:110px; height:6px; overflow:hidden; border-radius:99px; background:rgba(255,255,255,.1); }
   .favprog .bar2 s { display:block; height:100%; border-radius:99px; background:linear-gradient(90deg,#a855f7,#e879f9); transition:width .35s ease; }
   .favprog.ok { animation:favpop .35s ease; }
-  .favprog.ok svg { width:16px; height:16px; fill:none; stroke:#4ade80; stroke-width:3; stroke-linecap:round; stroke-linejoin:round; }
+  .favprog.ok svg { width:16px; height:16px; fill:none; stroke:#c084fc; stroke-width:3; stroke-linecap:round; stroke-linejoin:round; }
   @keyframes favspin { to { transform:rotate(360deg); } }
   @keyframes favdot { 0%,100% { opacity:.2; } 50% { opacity:1; } }
   @keyframes favpop { from { transform:scale(.85); opacity:0; } to { transform:none; opacity:1; } }
@@ -1465,6 +1470,7 @@
   .gcell:hover .gopen, .gcell:focus-within .gopen, .dcm-img:hover .gopen, .dcm-img:focus-within .gopen, .dcm-img:hover .gx, .dcm-img:focus-within .gx { opacity:1; }
   @media (hover:none) { .gopen, .dcm-img .gx { opacity:.9; } }
   #minVStar { position:absolute; z-index:6; }
+  @media (max-width:700px) { #minVStar { display:none !important; } }
   .mdc-so { display:flex; flex-direction:column; gap:10px; }
   .mdc-so label { display:flex; flex-direction:column; gap:4px; font-size:.78rem; color:var(--muted); }
   .mdc-so input { width:100%; min-height:42px; padding:0 12px; font-size:.9rem; }
@@ -1579,6 +1585,20 @@
   .mdc-rey-av { position:relative; display:grid; place-items:center; width:40px; height:40px; border-radius:50%; overflow:hidden; background:linear-gradient(135deg,var(--accent2),var(--accent)); color:#fff; font-weight:700; flex:none; }
   .mdc-rey-av img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
   .mdc-reyna .mdc-botoes .ghost:disabled { opacity:.45; }
+
+  /* listas suspensas na cor do site (o navegador usava azul/branco) */
+  select { color-scheme:dark; }
+  select option, select optgroup { background:#120922; color:#f1e7ff; }
+  select option:checked, select option:hover { background:#7c3aed linear-gradient(#7c3aed,#7c3aed); color:#fff; }
+  .mdc-msg[hidden] { display:none; }
+  .rc-box { display:flex; flex-direction:column; gap:8px; padding-top:10px; }
+  .rc-box label { font-size:.82rem; color:var(--muted); }
+  .rc-foto { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  .rc-foto .mdc-rey-av { width:56px; height:56px; font-size:1.3rem; }
+  .rc-lin { display:flex; gap:8px; align-items:stretch; }
+  .rc-lin input { flex:1 1 auto; min-width:0; }
+  .rc-lin .ghost { flex:none; min-height:40px; padding:0 14px; font-size:.86rem; text-transform:capitalize; }
+  .rc-box .ghost:disabled { opacity:.45; }
   @media (max-width:560px) { .dc-canalbtn { max-width:38%; } .dc-cmds, .dc-canais { bottom:66px; } }
   @media (max-width:560px) { #minView.dc #minVBody { padding:calc(66px + env(safe-area-inset-top,0px)) 8px 12px; } #minView.dc .lb-autor { left:10px; max-width:calc(100% - 215px); } #minView.dc .lb-topo { right:8px; gap:6px; } .lb-pilula button { width:34px; } .lb-x { width:38px; } .lb-menu { right:46px; } }
   @media (max-width:560px) { .dcm { padding-left:62px; padding-right:10px; } .dcm-av { left:10px; width:38px; height:38px; } .dcm-hc { display:none; } .dc-lista { height:72vh; } .dc-topo { padding:0 12px; } }
@@ -1662,7 +1682,7 @@
   .dc-ch-ic { flex:none; width:20px; text-align:center; font-size:1.25rem; line-height:1; color:var(--muted); }
   .dc-ch.on .dc-ch-ic { color:var(--fg); }
   .dc-ch-n { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-  .dc-ch-img { flex:none; width:7px; height:7px; border-radius:50%; background:#23a55a; }
+  .dc-ch-img { flex:none; width:7px; height:7px; border-radius:50%; background:#a855f7; box-shadow:0 0 6px rgba(168,85,247,.7); }
   .dc-user { display:flex; align-items:center; gap:8px; padding:0 8px; height:52px; border-top:1px solid var(--dcl); background:#080809; }
   .dc-user[hidden] { display:none; }
   .dc-user-av { position:relative; flex:none; display:grid; place-items:center; width:32px; height:32px; border-radius:50%; overflow:hidden; background:var(--dcbr); color:#fff; font-weight:700; }
@@ -2107,7 +2127,20 @@
         <div id="minDcReyna" class="mdc-reyna" hidden>
           <div class="mdc-rey-cab"><span class="mdc-rey-av" id="reyAv"></span><div><b id="reyNome">Reyna</b><small id="reyInfo"></small></div></div>
           <div class="mdc-botoes"><button id="reyLogCriar" class="ghost" type="button">Criar canal de logs</button><button id="reyLogToggle" class="ghost" type="button" disabled>Ligar logs</button></div>
-          <p class="mdc-dica" id="reyDica"></p>
+          <p class="mdc-dica" id="reyDica" hidden></p>
+          <details class="mdc-ajuda" id="reyCust"><summary>Personalizar a Reyna</summary>
+            <div class="rc-box">
+              <div class="rc-foto"><span class="mdc-rey-av" id="reyFotoPrev"></span>
+                <div class="mdc-botoes"><button id="reyFotoBtn" class="ghost" type="button">Trocar foto</button><button id="reyFotoDel" class="ghost" type="button">Remover foto</button></div>
+                <input type="file" id="reyFotoIn" accept="image/*" hidden></div>
+              <label for="reyNomeIn">Nome do bot (vale no Discord inteiro)</label>
+              <div class="rc-lin"><input id="reyNomeIn" type="text" maxlength="32" autocomplete="off" autocapitalize="off" spellcheck="false"><button id="reyNomeSalva" class="ghost" type="button">Salvar nome</button></div>
+              <label for="reyNickIn">Apelido neste servidor</label>
+              <div class="rc-lin"><input id="reyNickIn" type="text" maxlength="32" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Sem apelido"><button id="reyNickSalva" class="ghost" type="button">Salvar apelido</button></div>
+              <div class="mdc-botoes"><button id="reyNickTira" class="ghost" type="button">Tirar apelido</button></div>
+              <p class="mdc-dica" id="reyCustDica"></p>
+            </div>
+          </details>
         </div>
         <div class="mdc-botoes">
           <button id="minDcLiga" class="ghost" type="button">Conectar</button>
@@ -2117,7 +2150,8 @@
           <ol>
             <li>Abra discord.com/developers/applications, toque em New Application, depois em Bot e em Reset Token. Copie o token.</li>
             <li>Na mesma página (Bot), ligue <b>Message Content Intent</b>. Sem isso o Discord não entrega os anexos, as mensagens encaminhadas nem as imagens de links.</li>
-            <li>Em OAuth2 &gt; URL Generator marque <b>bot</b> e, nas permissões, <b>View Channels</b> e <b>Read Message History</b>. Abra o link gerado e adicione o bot ao seu servidor.</li>
+            <li>Em OAuth2 &gt; URL Generator marque <b>bot</b> e, nas permissões, <b>View Channels</b>, <b>Read Message History</b>, <b>Send Messages</b>, <b>Embed Links</b>, <b>Attach Files</b>, <b>Manage Messages</b>, <b>Manage Channels</b> e <b>Change Nickname</b> (as últimas são para os comandos e a personalização da Reyna). Abra o link gerado e adicione o bot ao seu servidor.</li>
+<li id="reyConviteLi" hidden>Já adicionou o bot? <a id="reyConvite" target="_blank" rel="noopener">Dar as permissões que faltam</a> (abre o Discord; é só confirmar).</li>
             <li>No Discord, ative o Modo desenvolvedor (Configurações &gt; Avançado), toque e segure o canal e escolha Copiar ID.</li>
           </ol>
           <p>O token fica só neste aparelho: não entra na sincronização nem no backup. Use um bot só com essas duas permissões e, se suspeitar de vazamento, gere outro token no Developer Portal.</p>
@@ -2230,8 +2264,7 @@
         <h4><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5M3 21v-5h5"/></svg>Sincronização</h4>
         <div class="sync"><span class="syncl"><i id="syncDot" class="sdot" aria-hidden="true"></i><span id="syncSt">Sincronização: aguardando</span></span><span class="syncbtns"><button type="button" id="syncAgora" class="ghost">Sincronizar agora</button><button id="syncTeste" class="ghost" type="button">Testar</button><button id="syncForca" class="ghost" type="button">Reenviar daqui</button><button id="syncDesfaz" class="ghost" type="button" hidden>Desfazer última</button></span></div>
         <div id="syncResumo" class="synchips" role="status"></div>
-        <small class="cfgdica">Seus favoritos (inclusive os de Minhas imagens), grupos, galeria, seguindo e blacklist ficam iguais em todos os aparelhos onde você entrar com o mesmo User ID e API key.</small>
-      </section>
+            </section>
       <section class="cfgsec">
         <h4><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="8" cy="10" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="16" cy="10" r="1"/></svg>Aparência</h4>
         <div class="temas" id="temas" role="group" aria-label="Cor do site"><button type="button" data-h="273" title="Roxo" aria-label="Roxo" style="--sw:hsl(273 85% 62%)"></button><button type="button" data-h="330" title="Rosa" aria-label="Rosa" style="--sw:hsl(330 85% 62%)"></button><button type="button" data-h="352" title="Vermelho" aria-label="Vermelho" style="--sw:hsl(352 85% 62%)"></button><button type="button" data-h="24" title="Laranja" aria-label="Laranja" style="--sw:hsl(24 85% 62%)"></button><button type="button" data-h="42" title="Âmbar" aria-label="Âmbar" style="--sw:hsl(42 85% 62%)"></button><button type="button" data-h="142" title="Verde" aria-label="Verde" style="--sw:hsl(142 85% 62%)"></button><button type="button" data-h="186" title="Ciano" aria-label="Ciano" style="--sw:hsl(186 85% 62%)"></button><button type="button" data-h="214" title="Azul" aria-label="Azul" style="--sw:hsl(214 85% 62%)"></button><button type="button" data-h="245" title="Índigo" aria-label="Índigo" style="--sw:hsl(245 85% 62%)"></button></div>
@@ -2254,7 +2287,7 @@
         <div class="sync drow"><span id="usoLS">Armazenamento: calculando...</span><button type="button" id="bkExp" class="ghost">Exportar backup</button></div>
         <div class="sync drow"><span id="bkSt">Backup: nunca feito</span><button type="button" id="bkImp" class="ghost">Importar backup</button><input type="file" id="bkFile" accept=".json,application/json" hidden></div>
         <small id="usoDet" class="cfgdica"></small>
-        <button id="liberar" class="ghost" type="button" style="margin-top:8px;width:100%">Liberar espaço (comprimir dados)</button>
+        <button id="liberar" class="ghost" type="button" style="margin-top:8px;width:100%">Liberar Espaço</button>
         <button id="diag" class="ghost" type="button" style="margin-top:12px;width:100%">Copiar Diagnóstico</button>
       </section>
     </div>
@@ -3489,7 +3522,7 @@ function menuSuspenso(sel) {
   };
   const marcar = i => { foco = (i + lis().length) % lis().length; lis().forEach((li, k) => li.classList.toggle("foco", k === foco)); lis()[foco].scrollIntoView({ block: "nearest" }); };
   const abrir = on => { w.classList.toggle("open", on); ul.hidden = !on; b.setAttribute("aria-expanded", String(on)); if (on) marcar(Math.max(0, sel.selectedIndex)); };
-  const escolher = v => { abrir(false); if (sel.value !== v) { sel.value = v; sel.dispatchEvent(new Event("change")); } else sel.dispatchEvent(new Event("reselect")); pintar(); b.focus(); };
+  const escolher = v => { abrir(false); if (sel.value !== v) { sel.value = v; sel.dispatchEvent(new Event("change", { bubbles: true })); } else sel.dispatchEvent(new Event("reselect", { bubbles: true })); pintar(); b.focus(); };
   b.onclick = () => abrir(ul.hidden);
   ul.onclick = e => { const li = e.target.closest("li"); if (li) escolher(li.dataset.v); };
   w.addEventListener("keydown", e => {
@@ -3500,7 +3533,8 @@ function menuSuspenso(sel) {
     else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); escolher(lis()[foco].dataset.v); }
     else if (e.key === "Tab") abrir(false);
   });
-  document.addEventListener("pointerdown", e => { if (!ul.hidden && !w.contains(e.target)) abrir(false); });
+  const fora = e => { if (!w.isConnected) { document.removeEventListener("pointerdown", fora); return; } if (!ul.hidden && !w.contains(e.target)) abrir(false); };
+  document.addEventListener("pointerdown", fora);
   pintar(); return pintar;
 }
 const galOrdemPintar = menuSuspenso($("galOrdem"));
@@ -3622,7 +3656,7 @@ $("galFiltro").addEventListener("click", e => {
   const b = e.target.closest("[data-f]"); if (!b) return;
   galFiltro = b.dataset.f; LS.set("n34_galFiltro", galFiltro); galCarregar(true);
 });
-$("galOrdem").addEventListener("reselect", () => { if (galOrdem === "aleatorio") { galAleat.clear(); galCarregar(true); toast("Embaralhado de novo"); } });
+$("galOrdem").addEventListener("reselect", () => { if (galOrdem === "aleatorio") { galAleat.clear(); galCarregar(true); toast("Feito"); } });
 $("galOrdem").onchange = e => { galOrdem = e.target.value; galAleat.clear(); LS.set("n34_galOrdem", galOrdem); galCarregar(true); };
 new IntersectionObserver(es => { if (es[0].isIntersecting && !$("galMais").hidden && !$("view-galeria").hidden) $("galMais").click(); }, { rootMargin: "700px" }).observe($("galMais"));
 $("galMais").onclick = () => { galQtd += GAL_LOTE; galPintar(true); galAtualizarSel(); };
@@ -3882,7 +3916,7 @@ $("grupoLista").addEventListener("click", e => {
   else if (b.dataset.act === "menu") menuGrupo(g);
   else if (b.dataset.act === "item") abrirItem(gid, +b.dataset.i);
 });
-$("grpShuf").onclick = () => { if (cols.length < 2) return; cols = embaralhar(cols); saveCols(); renderGrupos(); toast("Grupos embaralhados"); };
+$("grpShuf").onclick = () => { if (cols.length < 2) return; cols = embaralhar(cols); saveCols(); renderGrupos(); toast("Feito"); };
 $("grpTodos").onclick = () => { const min = $("grpTodos").dataset.min === "1"; cols.forEach(g => { g.fechado = min; }); saveCols(); renderGrupos(); };
 $("novoGrupo").onclick = async () => { const n = ((await pedirTexto("Novo grupo", "", "Criar")) || "").trim(); if (n) { criarGrupo(n); renderGrupos(); } };
 
@@ -4336,12 +4370,13 @@ function renderLinks() {
   }).join("");
   const nSem = all.filter(x => !x.g || !gs.some(g => g.id === x.g)).length;
   const chip = (v, txt, n) => `<button type="button" class="chip gchip${linkGrupoSel === v ? " active" : ""}" data-lk="gsel" data-g="${esc(v)}">${esc(txt)} (${n})</button>`;
-  const chips = `<div class="lkgrupos" role="group" aria-label="Grupos de links">${chip("", "Todos", all.length)}${gs.map(g => chip(g.id, g.nome, all.filter(x => x.g === g.id).length)).join("")}${gs.length && nSem ? chip("-", "Sem grupo", nSem) : ""}<button type="button" class="chip gchip lknovo" data-lk="gnew">＋ Grupo</button></div>`;
+  const chips = `<div class="lkgrupos" role="group" aria-label="Grupos de links">${chip("", "Todos", all.length)}${gs.map(g => chip(g.id, titulo(g.nome), all.filter(x => x.g === g.id).length)).join("")}${gs.length && nSem ? chip("-", "Sem grupo", nSem) : ""}<button type="button" class="chip gchip lknovo" data-lk="gnew">＋ Grupo</button></div>`;
   sh.innerHTML = `<div class="top"><b>Meus links</b><button class="ghost" id="lkFechar" type="button">Fechar</button></div>
     <div class="lkacts"><button class="ghost" type="button" data-lk="add">＋ Adicionar</button><button class="ghost" type="button" data-lk="copy" ${l.length ? "" : "disabled"}>${grupoSel ? "Copiar grupo" : "Copiar todos"}</button>${l.length > 1 ? `<button class="ghost" type="button" data-lk="shuf">Embaralhar</button>` : ""}${l.length ? `<button class="ghost" type="button" data-lk="edit">${ed ? "Concluir" : "Editar"}</button>` : ""}${grupoSel ? `<button class="ghost" type="button" data-lk="gren">Renomear grupo</button><button class="ghost" type="button" data-lk="gdel">Excluir grupo</button>` : ""}</div>`
     + chips
     + (l.length ? `<div class="hlinks${ed ? " edit" : ""}">${cards}</div>` : `<p class="hvazio">${all.length ? "Nenhum link neste grupo. Toque em “＋ Adicionar” ou mova links para cá em Editar." : "Guarde aqui os links dos seus outros sites. Toque em “＋ Adicionar”."}</p>`);
   $("lkFechar").onclick = fecharPicker;
+  sh.querySelectorAll(".lksel").forEach(x => menuSuspenso(x));
 }
 function abrirLinks() {
   const sh = $("grpSheet"); sh.dataset.v = "links"; homeEditLinks = false;
@@ -4382,7 +4417,7 @@ async function linkAcao(ac, id, g) {
   if (ac === "shuf") {
     if (vis.length < 2) return;
     const pos = l.map((x, i) => i).filter(i => linkNoFiltro(l[i], gs)), mix = embaralhar(pos.map(i => l[i]));
-    pos.forEach((i, k) => { l[i] = mix[k]; }); gravarLinks(l); return toast("Links embaralhados");
+    pos.forEach((i, k) => { l[i] = mix[k]; }); gravarLinks(l); return toast("Feito");
   }
   if (ac === "copy") { if (!vis.length) return; return toast(await copiarTexto(vis.map(linhaLink).join("\n")) ? `${vis.length} link(s) copiado(s)` : "Não consegui copiar os links"); }
   if (ac === "add") {
@@ -4568,7 +4603,7 @@ const htmlResp = t => /^\s*<(!doctype|html)/i.test(t || "");
 let aplicandoRemoto = false, pushT = null, syncBusy = false, syncPend = false, syncUltima = 0;
 const syncSt = t => {
   const el = $("syncSt");
-  if (el) { const x = /^ok\b/.test(t) ? "Em dia" + t.slice(2).replace(/^\s*às/, " · atualizado às") : t; el.textContent = x.charAt(0).toUpperCase() + x.slice(1); }
+  if (el) { const hm = (t.match(/\d{1,2}:\d{2}/) || [""])[0], x = /^ok\b/.test(t) ? "Sincronizado" + (hm ? " - " + hm : "") : t; el.textContent = x.charAt(0).toUpperCase() + x.slice(1); }
   const e = /^(erro|indispon)/.test(t) ? "erro" : /^(sincronizando|testando)/.test(t) ? "busy" : /^ok/.test(t) ? "ok" : "";
   const dt = $("syncDot"); if (dt) { if (e) dt.dataset.s = e; else delete dt.dataset.s; }
 };
@@ -5451,7 +5486,7 @@ function capaHtml(g) {
 }
 function organizarGrupo(g, modo) {
   const ix = g.itens.map((x, i) => [x, i]), ts = x => x.ts || 0;
-  if (modo === "o-aleat") { g.itens = embaralhar(g.itens); saveCols(); renderGrupos(); toast("Itens embaralhados"); return; }
+  if (modo === "o-aleat") { g.itens = embaralhar(g.itens); saveCols(); renderGrupos(); toast("Feito"); return; }
   if (modo === "o-novos") ix.sort((a, b) => ts(b[0]) - ts(a[0]) || b[1] - a[1]);
   else if (modo === "o-velhos") ix.sort((a, b) => ts(a[0]) - ts(b[0]) || a[1] - b[1]);
   else if (modo === "o-video") ix.sort((a, b) => (b[0].v ? 1 : 0) - (a[0].v ? 1 : 0) || a[1] - b[1]);
@@ -5813,7 +5848,7 @@ async function minComprimir(file) {
 function minCelula(it, i) {
   const u = URL.createObjectURL(it.th || it.blob), m = !!(minSel && minSel.has(it.id));
   minUrls.push(u);
-  return `<div class="gcell${m ? " sel" : ""}" data-id="${esc(it.id)}"><button class="gth" data-i="${i}" type="button" aria-label="${minSel ? (m ? "Desmarcar" : "Marcar") : "Abrir"} imagem ${minPos.get(it.id) || i + 1}"${minSel ? ` aria-pressed="${m}"` : ""}><img class="ok" src="${u}" alt="" decoding="async" loading="lazy">${minTipo(it) === "gif" ? '<span class="gbadge">GIF</span>' : ""}<span class="gmeta"><span></span><span>${esc(minDataCurta(it.t))}</span></span></button>${minSel ? `<span class="gchk" aria-hidden="true">${m ? "✓" : ""}</span>` : `<button class="gfav${it.fav ? " on" : ""}" data-fid="${esc(it.id)}" data-i="${i}" type="button" aria-pressed="${!!it.fav}" aria-label="${it.fav ? "Tirar dos favoritos" : "Favoritar"}">${it.fav ? "★" : "☆"}</button><button class="gopen" data-i="${i}" type="button" aria-label="Abrir no navegador" title="Abrir no navegador">↗</button><button class="gx" data-i="${i}" type="button" aria-label="Remover imagem">✕</button>`}</div>`;
+  return `<div class="gcell${m ? " sel" : ""}" data-id="${esc(it.id)}"><button class="gth" data-i="${i}" type="button" aria-label="${minSel ? (m ? "Desmarcar" : "Marcar") : "Abrir"} imagem ${minPos.get(it.id) || i + 1}"${minSel ? ` aria-pressed="${m}"` : ""}><img class="ok" src="${u}" alt="" decoding="async" loading="lazy">${minTipo(it) === "gif" ? '<span class="gbadge">GIF</span>' : ""}<span class="gmeta"><span></span><span>${esc(minDataCurta(it.t))}</span></span></button>${minSel ? `<span class="gchk" aria-hidden="true">${m ? "✓" : ""}</span>` : `<button class="gfav${it.fav ? " on" : ""}" data-fid="${esc(it.id)}" data-i="${i}" type="button" aria-pressed="${!!it.fav}" aria-label="${it.fav ? "Tirar dos favoritos" : "Favoritar"}">${it.fav ? "★" : "☆"}</button><button class="gx" data-i="${i}" type="button" aria-label="Remover imagem">✕</button>`}</div>`;
 }
 function minMaisCards() {                                  // mostra mais miniaturas sem refazer a grade inteira
   const de = Math.min(minQtd, minLista.length); minQtd += MIN_PAG;
@@ -5876,7 +5911,7 @@ function minOrdemSync() {                                   // o formato Discord
 $("minOrdem").onchange = e => {
   if (minModo === "discord") { minOrdemChat = e.target.value === "antigo" || e.target.value === "aleatorio" ? e.target.value : "novo"; minAleat.clear(); LS.set("n34_minOrdemChat2", minOrdemChat); minChatForca = true; minRender(); return; }
   minOrdem = e.target.value; minAleat.clear(); LS.set("n34_minOrdem", minOrdem); minQtd = MIN_PAG; minRender(); };
-$("minOrdem").addEventListener("reselect", () => { if (minModo === "discord" && minOrdemChat === "aleatorio") { minAleat.clear(); minChatForca = true; minRender(); toast("Embaralhado de novo"); return; } if (minModo !== "discord" && minOrdem === "aleatorio") { minAleat.clear(); minQtd = MIN_PAG; minRender(); toast("Embaralhado de novo"); } });
+$("minOrdem").addEventListener("reselect", () => { if (minModo === "discord" && minOrdemChat === "aleatorio") { minAleat.clear(); minChatForca = true; minRender(); toast("Feito"); return; } if (minModo !== "discord" && minOrdem === "aleatorio") { minAleat.clear(); minQtd = MIN_PAG; minRender(); toast("Feito"); } });
 $("minFiltro").addEventListener("click", e => { const b = e.target.closest("button[data-f]"); if (!b) return; minFiltro = b.dataset.f; LS.set("n34_minFiltro", minFiltro); minQtd = MIN_PAG; minRender(); });
 const minFavPintar = it => { $("minVFav").textContent = it.fav ? "★ Favorito" : "☆ Favoritar"; $("minVFav").classList.toggle("on", !!it.fav); const st = $("minVStar"); st.dataset.fid = it.id; st.textContent = it.fav ? "★" : "☆"; st.classList.toggle("on", !!it.fav); st.setAttribute("aria-pressed", String(!!it.fav)); st.setAttribute("aria-label", it.fav ? "Tirar dos favoritos" : "Favoritar"); const lf = $("lbFav"); lf.classList.toggle("on", !!it.fav); lf.setAttribute("aria-pressed", String(!!it.fav)); lf.title = lf.ariaLabel = it.fav ? "Tirar dos favoritos" : "Favoritar"; };
 /* ---------- Sincronizar os favoritos de Minhas imagens entre aparelhos ----------
@@ -6027,7 +6062,6 @@ $("minGrid").addEventListener("click", async e => {
     minSelAtualiza(); return;
   }
   if (e.target.closest(".gfav")) { await minFavAlternar(it); return; }
-  if (e.target.closest(".gopen")) { minAbrirNavegador(it); return; }
   if (e.target.closest(".gx")) {
     if (!await confirmar("Remover imagem", "Esta imagem será apagada deste aparelho.", "Remover", true)) return;
     try { await minApagar([it.id]); } catch { toast("Não consegui remover"); return; }
@@ -6196,7 +6230,6 @@ $("dcLista").addEventListener("click", async e => {
   const box = e.target.closest(".dcm-img"); if (!box) return;
   const it = minItens.find(x => x.id === box.dataset.id); if (!it) return;
   if (e.target.closest(".gfav")) { await minFavAlternar(it); return; }
-  if (e.target.closest(".gopen")) { minAbrirNavegador(it); return; }
   if (e.target.closest(".gx")) {
     if (!await confirmar("Remover imagem", "Esta imagem será apagada deste aparelho.", "Remover", true)) return;
     try { await minApagar([it.id]); } catch { toast("Não consegui remover"); return; }
@@ -6227,8 +6260,12 @@ async function minPxVersao() {                              // que versão é o 
   try { const r = await fetch(minDc.px + "/versao"); if (r.ok) { const j = await r.json(); minPxV = +j.v || 1; } else minPxV = 1; } catch { minPxV = null; }
   minPxChecando = false; minCompAtualiza(); minReyAtualiza();
 }
+function minDcDet(j) {                                     // detalhe de "Invalid Form Body": acha a primeira mensagem de erro do campo
+  const ach = o => { if (!o || typeof o !== "object") return ""; if (Array.isArray(o._errors) && o._errors[0] && o._errors[0].message) return o._errors[0].message; for (const k in o) { const r = ach(o[k]); if (r) return r; } return ""; };
+  const d = ach(j && j.errors); return d ? " (" + d + ")" : "";
+}
 function minDcErroApi(status, j) {
-  const c = j && j.code, tab = { 50001: "O bot não enxerga esse canal.", 50013: "O bot não tem permissão para isso (confira Enviar mensagens, Gerenciar mensagens ou Gerenciar canais).", 10003: "Esse canal não existe.", 10008: "Essa mensagem não existe mais.", 40005: "Arquivo grande demais para o Discord (10 MB por arquivo, mais em servidores com boost).", 50006: "O Discord não aceitou uma mensagem vazia.", 50035: "O Discord não aceitou o pedido" + (j && j.message ? ": " + j.message : ".") };
+  const c = j && j.code, tab = { 50001: "O bot não enxerga esse canal.", 50013: "O bot não tem permissão para isso (confira Enviar mensagens, Gerenciar mensagens ou Gerenciar canais).", 10003: "Esse canal não existe.", 10008: "Essa mensagem não existe mais.", 40005: "Arquivo grande demais para o Discord (10 MB por arquivo, mais em servidores com boost).", 50006: "O Discord não aceitou uma mensagem vazia.", 50035: "O Discord não aceitou o pedido" + (j && j.message ? ": " + j.message : ".") + minDcDet(j) };
   return tab[c] || (status === 401 ? "Token do bot inválido." : "O Discord respondeu com erro " + status + (j && j.message ? ": " + j.message : "."));
 }
 async function minDcEnvia(metodo, caminho, corpo) {         // pedidos que mudam coisas (mandar, apagar, criar): sempre pelo proxy do usuário
@@ -6241,7 +6278,7 @@ async function minDcEnvia(metodo, caminho, corpo) {         // pedidos que mudam
     if (r.status === 204) return null;
     if (r.status === 413) throw new Error("Arquivo grande demais. O Discord aceita até 10 MB por arquivo (e o proxy até 25 MB no total).");
     const tx = await r.text(); let j = null; try { j = JSON.parse(tx); } catch {}
-    if ((r.status === 404 || r.status === 405) && !j) throw Object.assign(new Error("Seu proxy é de uma versão antiga e não aceita isso. Atualize o worker com o arquivo extras/discord-proxy.js (versão 5)."), { proxyAntigo: true });
+    if ((r.status === 404 || r.status === 405) && !j) throw Object.assign(new Error("Seu proxy é de uma versão antiga e não aceita isso. Atualize o worker com o arquivo extras/discord-proxy.js (versão 6)."), { proxyAntigo: true });
     if (!r.ok) throw new Error(minDcErroApi(r.status, j));
     return j;
   }
@@ -6313,7 +6350,22 @@ async function minCriarCanal(nome, privado) {
   if (minServ && c && c.id) minServ.canais.push({ id: c.id, nome: c.name, tipo: 0, pai: null, pos: 999 });
   return c;
 }
+const REY_PERMS = 1024 + 65536 + 2048 + 16384 + 32768 + 8192 + 16 + 67108864;   // ver canais, histórico, enviar, links, arquivos, gerenciar mensagens, gerenciar canais, mudar apelido
+function reyConvitePinta() {
+  const li = $("reyConviteLi"), a = $("reyConvite"); if (!li || !a) return;
+  li.hidden = !(minBot && minBot.id);
+  if (minBot && minBot.id) a.href = "https://discord.com/oauth2/authorize?client_id=" + minBot.id + "&scope=bot&permissions=" + REY_PERMS;
+}
+function reyPermDica(txt) {
+  const c = String(txt || "").trim().toLowerCase();
+  const falta = /^\/limpar/.test(c) ? "Gerenciar mensagens e Ver histórico de mensagens" : /^\/logs/.test(c) ? "Gerenciar canais e Enviar mensagens" : /^\/canal/.test(c) ? "Gerenciar canais" : "Enviar mensagens";
+  return "O bot não tem permissão para isso: falta " + falta + ". Em Minhas imagens > Discord > Como criar o bot, use o link “Dar as permissões que faltam”.";
+}
 async function minCmd(txt) {
+  try { return await minCmd0(txt); }
+  catch (e) { if (e && /não tem permissão/.test(e.message || "")) e.message = reyPermDica(txt); throw e; }
+}
+async function minCmd0(txt) {
   const p = txt.trim().split(/\s+/), c0 = p[0].toLowerCase(), c1 = (p[1] || "").toLowerCase();
   if (c0 === "/ajuda" || c0 === "/help") { minCompSaida("Comandos da Reyna:\n" + MIN_CMDS.map(c => c[0] + (c[1] ? " " + c[1] : "") + " — " + c[2]).join("\n"), "ok"); return; }
   if (c0 === "/logs") {
@@ -6388,7 +6440,7 @@ $("dcTexto").addEventListener("keydown", e => {
   if (!cm.hidden) {
     const its = [...cm.querySelectorAll("button")]; let i = its.findIndex(b => b.classList.contains("on"));
     if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); i = (i + (e.key === "ArrowDown" ? 1 : -1) + its.length) % its.length; its.forEach((b, k) => b.classList.toggle("on", k === i)); return; }
-    const completo = MIN_CMDS.some(c => v === c[0] || v.startsWith(c[0] + " "));
+    const completo = MIN_CMDS.some(c => v === c[0] || v.startsWith(c[0] + " ")) || v.trim() === "/logs" || v.trim() === "/canal";
     if (e.key === "Tab" || (e.key === "Enter" && !completo)) { e.preventDefault(); $("dcTexto").value = its[Math.max(0, i)].dataset.c + " "; minCmdsMenu(); return; }
     if (e.key === "Escape") { cm.hidden = true; return; }
   }
@@ -6512,15 +6564,85 @@ function minReyAtualiza() {
   const cfg = minLogCfg(), nome = (minBot && minBot.nome) || "Bot";
   $("reyNome").textContent = nome;
   $("reyAv").innerHTML = `<span>${esc((nome[0] || "R").toUpperCase())}</span>` + (minBot && minBot.av ? `<img src="${esc(minBot.av)}" alt="" onerror="this.remove()">` : "");
-  $("reyInfo").textContent = (minServ ? minServ.nome + " · " : "") + (minDc.px ? (minPxV === null ? "proxy: verificando…" : "proxy v" + minPxV) : "sem proxy");
+  $("reyInfo").textContent = (minServ ? minServ.nome : "");
   $("reyLogCriar").disabled = !minDc.px || (minPxV !== null && minPxV < 3); $("reyLogToggle").disabled = !cfg.canal; $("reyLogToggle").textContent = cfg.on ? "Desligar logs" : "Ligar logs";
   $("reyDica").textContent = !minDc.px ? "Para a Reyna falar e apagar mensagens, configure o proxy (campo Proxy para as imagens antigas)."
     : minPxV !== null && minPxV < 2 ? "Seu proxy é antigo. Atualize o worker com o arquivo extras/discord-proxy.js."
     : minPxV === 2 ? "Falar e apagar funcionam. Para criar canais, atualize o worker para a versão 3 (extras/discord-proxy.js)."
     : cfg.canal ? "Logs " + (cfg.on ? "ligados" : "desligados") + " em #" + minCanalNome(cfg.canal) + ". Só registram enquanto o N34 estiver aberto."
     : "Sem canal de logs ainda: toque em Criar canal de logs, ou use /logs canal no formato Discord. Os logs só registram enquanto o N34 estiver aberto.";
+  try { reyCustPinta(); } catch {}
+  try { reyConvitePinta(); } catch {}
 }
 async function minRey(txt) { try { await minCmd(txt); const s = $("dcSaida"); if (s.textContent) toast(s.textContent.split("\n")[0]); } catch (e) { toast((e && e.message) || "Não deu certo."); } }
+/* ---------- Personalizar a Reyna: nome, foto e apelido (precisa do proxy versão 6) ---------- */
+const REY_CUST = ["reyFotoBtn", "reyFotoDel", "reyNomeSalva", "reyNickSalva", "reyNickTira"];
+function reyCustPinta() {
+  if (!$("reyCust")) return;
+  const nome = (minBot && minBot.nome) || "Bot";
+  $("reyFotoPrev").innerHTML = `<span>${esc((nome[0] || "R").toUpperCase())}</span>` + (minBot && minBot.av ? `<img src="${esc(minBot.av)}" alt="" onerror="this.remove()">` : "");
+  if (document.activeElement !== $("reyNomeIn")) $("reyNomeIn").value = nome;
+  if (document.activeElement !== $("reyNickIn")) $("reyNickIn").value = minDc.nick || "";
+  const velho = minPxV !== null && minPxV < 6;
+  REY_CUST.forEach(id => { $(id).disabled = !minDc.px || velho || reyCustOcupado; });
+  $("reyCustDica").textContent = !minDc.px ? "Para personalizar, configure o proxy (campo Proxy para as imagens antigas)."
+    : velho ? "Seu proxy é a versão " + minPxV + ". Atualize o worker com o arquivo extras/discord-proxy.js (versão 6) para personalizar a Reyna."
+    : "Nome e foto valem em todos os servidores onde o bot está; o Discord só deixa trocar o nome 2 vezes por hora. O apelido vale só em " + ((minServ && minServ.nome) || "este servidor") + " e o bot precisa da permissão Mudar apelido.";
+}
+let reyCustOcupado = false;
+async function reyPatch(caminho, corpo) {
+  if (minPxV !== null && minPxV < 6) throw new Error("Atualize o worker do proxy para a versão 6 (extras/discord-proxy.js) para personalizar a Reyna.");
+  try { return await minDcEnvia("PATCH", caminho, corpo); }
+  catch (e) { if (e && e.rede) e.message += " Se o worker for antigo, atualize para a versão 6 (extras/discord-proxy.js)."; throw e; }
+}
+async function reyCust(fn) {
+  if (reyCustOcupado) return; reyCustOcupado = true; reyCustPinta();
+  try { await fn(); }
+  catch (e) { let m = (e && e.message) || "Não deu certo."; if (/too fast|rate limit/i.test(m)) m = "O Discord só deixa trocar o nome do bot 2 vezes por hora. Tente de novo mais tarde."; toast(m, 5200); }
+  finally { reyCustOcupado = false; reyCustPinta(); }
+}
+function reyBotNovo(d) {                                     // o Discord devolve o bot já alterado: atualiza o painel e a barra lateral
+  if (!d || !d.id) return;
+  minBot = { id: d.id, nome: d.global_name || d.username || "Bot", av: d.avatar ? "https://cdn.discordapp.com/avatars/" + d.id + "/" + d.avatar + ".png?size=64" : "" };
+  try { minCompAtualiza(); } catch {} try { minSideRender(); } catch {} try { minReyAtualiza(); } catch {}
+}
+async function reyFotoUri(f) {                               // recorta no centro e reduz para 256×256 (o Discord usa avatares quadrados)
+  let bmp; try { bmp = await createImageBitmap(f); } catch { throw new Error("Não consegui ler essa imagem. Tente um JPG, PNG ou WebP."); }
+  const t = 256, c = document.createElement("canvas"); c.width = c.height = t;
+  const l = Math.min(bmp.width, bmp.height);
+  c.getContext("2d").drawImage(bmp, (bmp.width - l) / 2, (bmp.height - l) / 2, l, l, 0, 0, t, t);
+  if (bmp.close) bmp.close();
+  return c.toDataURL("image/png");
+}
+$("reyFotoBtn").onclick = () => $("reyFotoIn").click();
+$("reyFotoIn").onchange = e => {
+  const f = e.target.files && e.target.files[0]; e.target.value = ""; if (!f) return;
+  if (!/^image\//.test(f.type)) return toast("Escolha uma imagem.");
+  reyCust(async () => { const d = await reyPatch("/users/@me", { avatar: await reyFotoUri(f) }); reyBotNovo(d); toast("Foto da Reyna trocada"); });
+};
+$("reyFotoDel").onclick = async () => {
+  if (!await confirmar("Remover a foto da Reyna?", "Ela volta a usar a imagem padrão do Discord, em todos os servidores.", "Remover", true)) return;
+  reyCust(async () => { const d = await reyPatch("/users/@me", { avatar: null }); reyBotNovo(d); toast("Foto removida"); });
+};
+$("reyNomeSalva").onclick = () => {
+  const n = $("reyNomeIn").value.trim();
+  if (n.length < 2 || n.length > 32) return toast("O nome precisa ter de 2 a 32 caracteres.");
+  if (minBot && n === minBot.nome) return toast("Esse já é o nome atual.");
+  reyCust(async () => { const d = await reyPatch("/users/@me", { username: n }); reyBotNovo(d); toast("Nome alterado para " + (d.username || n)); });
+};
+async function reyApelido(v) {
+  const g = (minServ && minServ.id) || minDc.guild;
+  if (!g) throw new Error("Ainda não sei em qual servidor a Reyna está. Espere o N34 conectar ao Discord.");
+  await reyPatch("/guilds/" + g + "/members/@me", { nick: v || null });
+  minDc.nick = v || ""; minDcSalva();
+}
+$("reyNickSalva").onclick = () => {
+  const v = $("reyNickIn").value.trim();
+  if (!v) return toast("Escreva o apelido, ou toque em Tirar apelido.");
+  reyCust(async () => { await reyApelido(v); toast("Apelido da Reyna: " + v); });
+};
+$("reyNickTira").onclick = () => reyCust(async () => { await reyApelido(""); $("reyNickIn").value = ""; toast("Apelido removido"); });
+
 $("reyLogCriar").onclick = () => minRey("/logs criar");
 $("reyLogToggle").onclick = () => minRey(minLogCfg().on ? "/logs desligar" : "/logs ligar");
 
@@ -6891,7 +7013,7 @@ function minDcStatus() {
   $("minDcLiga").hidden = lig; $("minDcDesl").hidden = !(lig || minDc.tok);
   const st = $("minDcSt"); st.className = "mdc-msg" + (minDcErro ? " err" : "");
   const base = !lig ? (conectando ? "Conectando ao Discord…" : "") : minDcRecon ? "Conexão caiu, reconectando…" : !minDcModo ? "Conectando ao Discord…"
-    : minDcModo === "ws" ? "Recebendo ao vivo as imagens postadas " + (minDc.ids.length === 1 ? "no canal" : "nos " + minDc.ids.length + " canais") + "."
+    : minDcModo === "ws" ? ""
     : "Conectado (consulta a cada " + (MIN_DC_MS / 1000) + " s enquanto o N34 está aberto).";
   st.textContent = minDcErro ? minDcErro + (lig && minDcModo === "rest" ? " Tentando de novo em alguns segundos." : "")
     : base + (minDcInfo ? " " + minDcInfo : "") + (minDcMsg ? " Aviso: " + minDcMsg : "");

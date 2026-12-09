@@ -271,3 +271,31 @@ ATUALIZAÇÃO (títulos, histórico e sincronização)
 - O histórico de pesquisas é limpo sozinho depois de 15 pesquisas: a 16ª pesquisa apaga a lista toda e começa uma nova. Repetir uma pesquisa que já está na lista não conta.
 - Saiu a faixa "Sincronizar favoritos" de Minhas imagens. Tudo fica em ⚙ > Sincronização, e os favoritos de Minhas imagens já sincronizam sozinhos, como o resto.
 - Atualize também o sw.js (agora v74) para a nova versão aparecer.
+
+
+PERSONALIZAR A REYNA PELO N34 (sw.js v75, proxy versão 6)
+- Em Minhas imagens > Discord, o painel da Reyna ganhou "Personalizar a Reyna" com:
+  * Foto: "Trocar foto" (a imagem é recortada no centro e reduzida para 256×256 antes de enviar) e "Remover foto" (volta à imagem padrão do Discord).
+  * Nome do bot: vale no Discord inteiro. O Discord só deixa trocar o nome 2 vezes por hora.
+  * Apelido neste servidor: vale só no servidor da Reyna e precisa da permissão "Mudar apelido". "Tirar apelido" remove.
+- Depois de salvar, o painel e a barra lateral do formato Discord já mostram o novo nome e a nova foto.
+- PRECISA ATUALIZAR O PROXY (uma vez): extras/discord-proxy.js agora é a VERSÃO 6 (aceita PATCH só em /users/@me e /guilds/ID/members/@me).
+  Cloudflare > Workers & Pages > seu worker > Edit code > apague tudo > cole o novo arquivo > Deploy. Sem isso, os botões ficam desligados e o painel avisa.
+- O token do bot continua só neste aparelho e passa direto pelo proxy em cada pedido, sem ficar guardado lá.
+
+
+AJUSTES DE COR, TEXTOS E BOTÕES (sw.js v76)
+- Bolinha do canal monitorado (barra lateral do Discord), bolinha de sincronização e setinha de "Tudo atualizado" agora são roxas.
+- Configurações > Sincronização mostra "Sincronizado - 13:17" ao lado da bolinha. O texto explicativo de baixo foi removido.
+- Configurações > Dados: o botão agora é só "Liberar Espaço".
+- Minhas imagens > Discord: saíram o texto "Recebendo ao vivo...", o "proxy v6" e a frase sobre o canal de logs.
+- Listas suspensas (Links e demais) agora usam as cores escuras do site.
+- Toda ação de embaralhar mostra apenas "Feito".
+- Celular: saiu a estrela do canto do visualizador de Minhas imagens.
+- Saiu o botão ↗ (abrir no navegador) das miniaturas de Minhas imagens, no celular e no PC.
+- Reyna: os comandos (/logs, /limpar, /canal criar) dependem de permissões do bot no Discord. O guia agora lista todas e há o link "Dar as permissões que faltam"; quando falta permissão, o aviso diz qual. "/logs" sozinho agora mostra o status em vez de só completar.
+
+
+LINKS: LISTA DE GRUPOS NA COR DO SITE (sw.js v77)
+- No modo Editar de Meus links, a lista "Sem grupo / grupos" agora é o menu roxo do site, no lugar da lista azul do navegador.
+- Os nomes dos grupos nas abas de Links também aparecem em Title Case.
