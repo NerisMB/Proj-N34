@@ -1533,15 +1533,42 @@
   .mdc-gear svg { width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
   .mdc-gear:hover, .mdc-gear[aria-expanded="true"] { color:#fff; background:rgba(124,58,237,.7); border-color:var(--accent); }
   .mdc-gear[aria-expanded="true"] svg { transform:rotate(60deg); }
-  .mdc-cfg { display:flex; flex-direction:column; gap:2px; padding:12px; border:1px solid var(--line); border-radius:12px; background:rgba(168,85,247,.07); }
+  .mdc-cfg { display:flex; flex-direction:column; gap:16px; padding:16px; border:1px solid var(--line); border-radius:14px; background:rgba(168,85,247,.07); }
   .mdc-cfg[hidden] { display:none; }
-  .mdc-cfg-t { font-weight:700; color:#f1e7ff; margin-bottom:6px; }
-  .mdc-opt { position:relative; display:flex; align-items:center; justify-content:space-between; gap:14px; padding:10px 2px; border-top:1px solid var(--line); cursor:pointer; }
-  .mdc-cfg-t + .mdc-opt { border-top:0; }
-  .mdc-opt b { display:block; font-weight:600; font-size:.92rem; color:#f1e7ff; }
+  .mdc-cfg-t { font-weight:800; font-size:1.05rem; color:#f1e7ff; }
+  .mdc-sec { display:flex; flex-direction:column; gap:8px; }
+  .mdc-sec-t { display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin:0; font-size:.72rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+  .mdc-chip { display:inline-block; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; padding:2px 10px; border-radius:99px; background:rgba(168,85,247,.22); border:1px solid rgba(168,85,247,.45); color:#f1e7ff; font-size:.8rem; font-weight:700; letter-spacing:0; text-transform:none; }
+  .mdc-grupo { display:flex; flex-direction:column; border:1px solid var(--line); border-radius:12px; background:rgba(0,0,0,.2); overflow:hidden; }
+  .mdc-grupo > .mdc-opt:first-child { border-top:0; }
+  .mdc-grupo > .mdc-cfg-nota { margin:0; padding:12px 14px; }
+  .mdc-opt { position:relative; display:flex; align-items:center; justify-content:space-between; gap:14px; padding:12px 14px; border-top:1px solid var(--line); cursor:pointer; transition:background .15s; }
+  .mdc-opt:hover { background:rgba(168,85,247,.08); }
+  .mdc-opt > span { min-width:0; }
+  .mdc-opt b { display:block; font-weight:600; font-size:.92rem; color:#f1e7ff; overflow-wrap:anywhere; }
   .mdc-opt small { display:block; margin-top:2px; font-size:.76rem; line-height:1.4; color:var(--muted); }
-  .mdc-acao { cursor:default; }
-  .mdc-acao .ghost { flex:none; text-transform:none; }
+  .mdc-cfg-nota { margin:0; font-size:.78rem; line-height:1.45; color:var(--muted); }
+  .mdc-mais { font-size:.76rem; color:var(--muted); }
+  .mdc-mais summary { cursor:pointer; width:max-content; color:var(--accent2); font-weight:600; list-style:none; }
+  .mdc-mais summary::-webkit-details-marker { display:none; }
+  .mdc-mais p { margin:6px 0 0; line-height:1.45; }
+  .mdc-acoes { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .mdc-card-acao { display:flex; flex-direction:column; gap:4px; padding:14px; border:1px solid var(--line); border-radius:12px; background:rgba(0,0,0,.2); }
+  .mdc-card-acao b { font-size:.92rem; font-weight:700; color:#f1e7ff; }
+  .mdc-card-acao small { flex:1; font-size:.76rem; line-height:1.4; color:var(--muted); }
+  .mdc-card-acao .ghost { width:100%; margin-top:10px; text-transform:none; justify-content:center; }
+  .mdc-card-acao .ghost:disabled { opacity:.45; cursor:not-allowed; }
+  .mdc-card-acao.mdc-perigo { border-color:rgba(255,120,120,.3); background:rgba(244,63,94,.07); }
+  .mdc-card-acao.mdc-perigo b { color:#fda4af; }
+  .mdc-card-acao .ghost.danger { color:#ff9a9a; border-color:rgba(255,120,120,.4); }
+  .mdc-card-acao .ghost.danger:hover:not(:disabled) { background:rgba(255,80,80,.16); border-color:#ff8a8a; color:#fff; }
+  .mdc-res { display:flex; flex-wrap:wrap; gap:8px; }
+  .mdc-res[hidden] { display:none; }
+  .mdc-res > span { display:flex; flex-direction:column; min-width:84px; padding:8px 12px; border:1px solid var(--line); border-radius:10px; background:rgba(0,0,0,.2); font-size:.7rem; color:var(--muted); }
+  .mdc-res > span b { font-size:1.05rem; color:#f1e7ff; }
+  .mdc-res > span.alerta b { color:#fda4af; }
+  .mdc-res > .mdc-res-t { flex-basis:100%; min-width:0; padding:0; border:0; background:none; font-weight:600; }
+  @media (max-width:640px) { .mdc-acoes { grid-template-columns:1fr; } .mdc-cfg { padding:12px; } }
   .mdc-opt input { position:absolute; opacity:0; width:1px; height:1px; }
   .mdc-sw { flex:none; position:relative; width:42px; height:24px; border-radius:99px; background:rgba(120,100,160,.45); transition:background .18s; }
   .mdc-sw::after { content:""; position:absolute; top:3px; left:3px; width:18px; height:18px; border-radius:50%; background:#fff; transition:transform .18s; }
@@ -1565,6 +1592,12 @@
   .dcm-gif > img:not([src]) { visibility:hidden; width:220px; height:150px; }
   .gcell .gth img.ok:not([src]) { visibility:hidden; }
   /* vídeo que chegou só como link no canal */
+  .dcm-lv { position:relative; }
+  .dcm-lv .dcm-lvd { position:absolute; top:8px; right:8px; z-index:3; width:34px; height:34px; display:grid; place-items:center; padding:0; border:0; border-radius:50%; background:rgba(5,2,9,.72); color:#fff; cursor:pointer; opacity:.9; backdrop-filter:blur(4px); }
+  .dcm-lv .dcm-lvd:hover { background:rgba(124,58,237,.9); opacity:1; }
+  .dcm-lv .dcm-lvd svg { width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  .dcm-lv .dcm-lvd.baixando { pointer-events:none; opacity:.6; }
+  .dcm-lv.erro .dcm-lvd { display:none; }
   .dcm-lv .dcm-lva { display:none; }
   .dcm-lv.erro > video { display:none; }
   .dcm-lv.erro { background:rgba(40,20,70,.55); }
@@ -2161,10 +2194,38 @@
       <div class="mdc-corpo">
         <div id="minCfgPainel" class="mdc-cfg" hidden>
           <div class="mdc-cfg-t">Configurações</div>
-          <label class="mdc-opt"><span><b>GIF só toca ao apertar ▶</b><small>Na Galeria, no chat e no visualizador o GIF fica parado, igual aos vídeos. Desligado, tocam sozinhos.</small></span><input type="checkbox" id="optGif"><i class="mdc-sw" aria-hidden="true"></i></label>
-          <label class="mdc-opt"><span><b>Tocar links de vídeo no chat</b><small>Mensagem que é só um link .mp4 vira um player, sem baixar o vídeo.</small></span><input type="checkbox" id="optLinks"><i class="mdc-sw" aria-hidden="true"></i></label>
-          <label class="mdc-opt"><span><b>Ignorar repetidas de outros canais</b><small>Pula, sem baixar, arquivo com mesmo nome e tamanho de um já guardado, e mostra o link de vídeo só na mensagem mais antiga.</small></span><input type="checkbox" id="optDup"><i class="mdc-sw" aria-hidden="true"></i></label>
-          <div class="mdc-opt mdc-acao"><span><b>Ressincronizar o canal selecionado</b><small id="optResyncTxt">Lê o histórico do canal de novo, do começo, e traz o que faltar. O que já está guardado não é baixado outra vez.</small></span><button type="button" id="optResync" class="ghost">Ressincronizar</button></div>
+
+          <section class="mdc-sec">
+            <h4 class="mdc-sec-t">Exibição</h4>
+            <div class="mdc-grupo">
+              <label class="mdc-opt"><span><b>GIF só toca ao apertar ▶</b><small>Na Galeria, no chat e no visualizador o GIF fica parado. Desligado, tocam sozinhos.</small></span><input type="checkbox" id="optGif"><i class="mdc-sw" aria-hidden="true"></i></label>
+              <label class="mdc-opt"><span><b>Tocar links de vídeo no chat</b><small>Mensagem que é só um link .mp4 vira um player, sem baixar o vídeo.</small></span><input type="checkbox" id="optLinks"><i class="mdc-sw" aria-hidden="true"></i></label>
+            </div>
+          </section>
+
+          <section class="mdc-sec">
+            <h4 class="mdc-sec-t">Ignorar repetidas</h4>
+            <p class="mdc-cfg-nota">Escolha por canal. Ligado: repetidas não são baixadas e fica só a mais antiga. Desligado: tudo entra.</p>
+            <details class="mdc-mais"><summary>Saiba mais</summary><p>Só vale para os canais escolhidos na barra lateral (área do Discord). Com a opção ligada, o link de vídeo também só aparece na mensagem mais antiga. A Galeria nunca perde repetidas.</p></details>
+            <div id="optDupLista" class="mdc-grupo"></div>
+          </section>
+
+          <section class="mdc-sec">
+            <h4 class="mdc-sec-t">Canal selecionado <span id="optCanalNome" class="mdc-chip">–</span></h4>
+            <div class="mdc-acoes">
+              <div class="mdc-card-acao">
+                <b>Ressincronizar</b>
+                <small id="optResyncTxt">Lê o histórico de novo, do começo, e traz o que faltar. O que já está guardado não é baixado outra vez.</small>
+                <button type="button" id="optResync" class="ghost">Ressincronizar</button>
+              </div>
+              <div class="mdc-card-acao mdc-perigo">
+                <b>Apagar e refazer</b>
+                <small id="optResetTxt">Apaga as imagens e vídeos guardados só deste canal e traz tudo de novo, ignorando as repetidas. Outros canais e a Galeria não mudam.</small>
+                <button type="button" id="optReset" class="ghost danger">Apagar e refazer</button>
+              </div>
+            </div>
+            <div id="optResetRes" class="mdc-res" hidden></div>
+          </section>
         </div>
         <div id="minDcStats" class="mdc-stats" hidden>
           <div><b id="minDcSImg">0</b><span>imagens guardadas</span></div>
@@ -3441,7 +3502,10 @@ $("vBaixar").onclick = async () => {
     const b = await (await fetch(p.file_url)).blob();
     const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = nome; a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 5000);
-  } catch { open(p.file_url, "_blank"); }
+  } catch {
+    try { await baixarDireto(p.file_url, nome); }
+    catch { toast("Não consegui baixar direto"); }
+  }
 };
 /* Blacklist (fica no Explorar) */
 const listaBlack = txt => [...new Set(String(txt || "").toLowerCase().split(/[\s,]+/).filter(Boolean).map(t => t.replace(/^-/, "")))];
@@ -3754,7 +3818,10 @@ $("galBaixar").onclick = async () => {
     const b = await blobItem({ f: it.full, s: it.sample });
     const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = nome; a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 5000);
-  } catch { open(it.full, "_blank"); }
+  } catch {
+    try { await baixarDireto(it.full, nome); }
+    catch { toast("Não consegui baixar direto"); }
+  }
 };
 $("galDel").onclick = async () => {
   const it = galItens[galI]; if (!it) return;
@@ -4878,7 +4945,7 @@ async function sincronizar(manual) {
     if (remoto && remoto.v && remoto.v < vSalvo()) remoto = null;   // o serviço perdeu o último envio: o que está neste aparelho vale e é enviado de novo (antes isso virava um erro que não saía mais)
     if (remoto && remoto.v) _si.call(localStorage, "n34_sync_v", String(Math.max(vSalvo(), remoto.v)));
     const base = baseLer(), final = {}, nova = {}, pre = {};
-    let mudou = false, push = !remoto;
+    let mudou = false, push = !remoto || !!manual;   // manual (Sincronizar agora): grava de novo mesmo que já esteja em dia
     aplicandoRemoto = true;
     for (const k of SYNC_KEYS) {   // base = o que os dois lados tinham na última sincronização
       const lv = LS.get(k, null), rv = remoto && remoto.d ? remoto.d[k] : null;
@@ -5822,11 +5889,25 @@ async function minApagar(ids) {
   minItens = minItens.filter(it => !set.has(it.id));
   minRefazDids();
 }
+/* Ignorar repetidas: só vale para os canais escolhidos na barra lateral (área do Discord) e que estiverem com a opção ligada (⚙ > "Ignorar repetidas, por canal").
+   Canais da Galeria nunca perdem repetidas. As comparações abaixo só enxergam arquivos de canais com a opção ligada. */
+const minDupAtivo = ch => !!ch && (minDc.soDc || []).includes(ch) && !(minDc.dupCh && minDc.dupCh[ch] === false);
+const minChDe = it => (it && it.ch) || (minDc.ids && minDc.ids[0]) || "";
+const minDupMap = new Map();   /* impressão digital -> id do item (ou "?" enquanto baixa), só de canais com a opção ligada */
+let minDupSet = new Set(minDupDids);
+const minJaVisto = (id, ch) => minDids.has(id) || (minDupAtivo(ch) && minDupSet.has(id));   /* já guardado, ou ignorado antes por ser repetida (só conta se a opção do canal estiver ligada) */
+function minRefazHashes() {
+  minHashes.clear(); minDupMap.clear();
+  for (const it of minItens) {
+    const ativo = minDupAtivo(minChDe(it));
+    for (const k of [it.hf, it.h]) if (k) { minHashes.set(k, it.id); if (ativo) minDupMap.set(k, it.id); }
+  }
+}
 const minArqs = new Map();   /* "nome|tamanho original" dos anexos já guardados (de qualquer canal): repetida é pulada ANTES de baixar */
 const minArqChave = (nome, tam) => nome && tam > 0 ? String(nome).toLowerCase() + "|" + tam : "";
 function minRefazDids() {
-  minDids = new Set(minItens.map(i => i.did).filter(Boolean).concat(minDupDids)); minPorDid = new Map(minItens.filter(i => i.did).map(i => [i.did, i]));
-  minArqs.clear(); for (const it of minItens) { const k = minArqChave(it.on || it.name, it.orig); if (k) minArqs.set(k, it.id); }
+  minDids = new Set(minItens.map(i => i.did).filter(Boolean)); minPorDid = new Map(minItens.filter(i => i.did).map(i => [i.did, i])); minDupSet = new Set(minDupDids);
+  minArqs.clear(); for (const it of minItens) { if (!minDupAtivo(minChDe(it))) continue; const k = minArqChave(it.on || it.name, it.orig); if (k) minArqs.set(k, it.id); }
 }
 async function minCarregar() {
   if (minCarregado) return;
@@ -5835,7 +5916,7 @@ async function minCarregar() {
   try { minMsgs = (await minTxM("readonly", s => s.getAll())) || []; } catch { minMsgs = []; }
   minMsgIds = new Set(minMsgs.map(x => x.mid));
   minRefazDids();
-  minHashes.clear(); for (const it of minItens) { if (it.hf) minHashes.set(it.hf, it.id); if (it.h) minHashes.set(it.h, it.id); }
+  minRefazHashes();
   minCarregado = true;
   minFavAplicar(true).catch(() => {});
   if (!minLegadoFeito) { minLegadoFeito = true; setTimeout(minHashLegado, 1200); }
@@ -5854,12 +5935,12 @@ async function minHash(blob) {
   } catch { return null; }
 }
 const minDupSalva = () => { try { if (minDupDids.length > 30000) minDupDids = minDupDids.slice(-30000); localStorage.setItem("n34_min_dups", JSON.stringify(minDupDids)); } catch {} };
-function minDcRepetida(did) { minDids.add(did); if (did && !minDupDids.includes(did)) minDupDids.push(did); minDcP.dup++; }
+function minDcRepetida(did) { if (did) { minDupSet.add(did); if (!minDupDids.includes(did)) minDupDids.push(did); } minDcP.dup++; }
 async function minHashLegado() {                           // imagens guardadas antes desta função: calcula a impressão digital e tira as repetidas
   try {
     const falta = minItens.filter(it => !it.hf && minTipo(it) !== "video");
     let i = 0, ok = true;
-    const trab = async () => { while (i < falta.length && ok) { const it = falta[i++]; const hf = await minHash(it.blob); if (!hf) { ok = false; return; } it.hf = hf; minHashes.set(hf, it.id); try { await minTx("readwrite", s => s.put(it)); } catch {} } };
+    const trab = async () => { while (i < falta.length && ok) { const it = falta[i++]; const hf = await minHash(it.blob); if (!hf) { ok = false; return; } it.hf = hf; minHashes.set(hf, it.id); if (minDupAtivo(minChDe(it))) minDupMap.set(hf, it.id); try { await minTx("readwrite", s => s.put(it)); } catch {} } };
     await Promise.all([trab(), trab(), trab(), trab()]);
     if (ok) await minDedupExistentes();
   } catch {}
@@ -5867,6 +5948,7 @@ async function minHashLegado() {                           // imagens guardadas 
 async function minDedupExistentes() {
   const dono = new Map(), tirar = [], favs = [];
   for (const it of minItens.slice().sort(minCmpData)) {
+    if (!minDupAtivo(minChDe(it))) continue;                 // Galeria e canais com a opção desligada: nada é removido
     const ks = [it.hf, it.h].filter(Boolean); let ficou = null;
     for (const k of ks) if (dono.has(k)) { ficou = dono.get(k); break; }
     if (!ficou) { for (const k of ks) dono.set(k, it); continue; }
@@ -5877,7 +5959,7 @@ async function minDedupExistentes() {
   for (const f of favs) { try { await minTx("readwrite", s => s.put(f)); } catch {} minFavRegistra(f); }
   tirar.forEach(it => { if (it.did && !minDupDids.includes(it.did)) minDupDids.push(it.did); }); minDupSalva();
   try { await minApagar(tirar.map(i => i.id)); } catch { return; }
-  minHashes.clear(); for (const it of minItens) { if (it.hf) minHashes.set(it.hf, it.id); if (it.h) minHashes.set(it.h, it.id); }
+  minRefazHashes();
   toast(tirar.length + (tirar.length === 1 ? " imagem repetida removida" : " imagens repetidas removidas"));
   if (minVisivel()) minRender();
 }
@@ -6234,8 +6316,7 @@ function minGifSet(v) {
 }
 (function () {
   const cb = { optGif: [() => minGifManual, v => minGifSet(v), "GIFs só tocam ao apertar ▶", "GIFs tocam sozinhos"],
-    optLinks: [() => minOpt.links, v => { minOpt.links = v; minOptAplicar(); }, "Links de vídeo tocam no chat", "Links de vídeo ficam como texto"],
-    optDup: [() => minOpt.dup, v => { minOpt.dup = v; minOptAplicar(); }, "Repetidas de outros canais são ignoradas", "Repetidas de outros canais voltam a aparecer"] };
+    optLinks: [() => minOpt.links, v => { minOpt.links = v; minOptAplicar(); }, "Links de vídeo tocam no chat", "Links de vídeo ficam como texto"] };
   for (const id in cb) {
     const el = $(id), [ler, aplicar, on, off] = cb[id]; el.checked = !!ler();
     el.addEventListener("change", () => { aplicar(el.checked); try { localStorage.setItem("n34_min_opt", JSON.stringify(minOpt)); } catch {} toast(el.checked ? on : off); });
@@ -6246,24 +6327,95 @@ function minGifSet(v) {
     const { ch, nome } = nomeCanalSel();
     if (!minDc.tok) { toast("Conecte o Discord primeiro"); return; }
     if (!ch || !(minDc.ids || []).includes(ch)) { toast("O N34 não importa este canal"); return; }
-    if (minDcSincAndando) { toast("Já está sincronizando. Espere terminar."); return; }
-    if (!await confirmar("Ressincronizar #" + nome, "O N34 vai ler o histórico deste canal de novo, do começo, e importar o que estiver faltando. O que já está guardado não é baixado outra vez, mas itens que você removeu podem voltar.", "Ressincronizar")) return;
+    if (!await confirmar("Ressincronizar #" + nome, "O N34 vai ler o histórico deste canal de novo, do começo, mesmo que já esteja em dia, e importar o que estiver faltando. O que já está guardado não é baixado outra vez, mas itens que você removeu podem voltar.", "Ressincronizar")) return;
     rs.disabled = true; rs.textContent = "Sincronizando…";
     try {
-      minDc.cur[ch] = "0"; minDcOk.delete(ch); minDcFalhou.clear(); minDcSalva();
+      if (minDcSincAndando) { toast("Terminando a sincronização em andamento…"); for (let k = 0; k < 240 && minDcSincAndando; k++) await minDcEspera(500); }   // espera a atual acabar e roda a ressincronização em seguida
+      if (minDcSincAndando) { toast("A sincronização anterior ainda não terminou. Tente de novo em instantes."); return; }
+      minDc.cur[ch] = "0"; minDcOk.delete(ch); minDcFalhou.clear(); minDcSalva();                                                    // volta ao começo do canal
+      for (const a of (minPend || []).filter(x => x.ch === ch)) a.n = 0;                                                             // vídeos que desistiram de tentar voltam a ter tentativas
       const r = await minDcSincroniza(ch);
       if (r && r.erro) toast("Não deu para terminar: " + ((r.erro && r.erro.message) || "erro ao consultar o Discord"));
-      else toast(r && r.novos ? r.novos + (r.novos === 1 ? " item novo em #" : " itens novos em #") + nome : "#" + nome + " já estava em dia");
+      else toast(r && r.novos ? r.novos + (r.novos === 1 ? " item novo em #" : " itens novos em #") + nome : "#" + nome + " ressincronizado: nada novo para trazer");
       minChatSig = ""; if (minVisivel()) minRender();
     } catch (e) { toast("Não consegui ressincronizar"); }
     finally { rs.disabled = false; rs.textContent = "Ressincronizar"; }
   });
-  const atualizaResync = () => { const { ch, nome } = nomeCanalSel(); $("optResyncTxt").textContent = ch ? "Canal atual: #" + nome + ". Lê o histórico dele de novo, do começo, e traz o que faltar. O que já está guardado não é baixado outra vez." : "Conecte o Discord para escolher um canal."; };
+  let resetRes = null;
+  const rx = $("optReset");
+  rx.addEventListener("click", async () => {                 // apaga SÓ as imagens do canal selecionado e importa de novo, ignorando repetidas
+    const { ch, nome } = nomeCanalSel();
+    if (!minDc.tok) { toast("Conecte o Discord primeiro"); return; }
+    if (!ch || !(minDc.ids || []).includes(ch)) { toast("O N34 não importa este canal"); return; }
+    try { await minCarregar(); } catch { toast("Não consegui acessar as imagens guardadas"); return; }
+    const meus = minItens.filter(it => minChDe(it) === ch);
+    if (!await confirmar("Apagar e ressincronizar #" + nome, "Vai apagar as " + meus.length + " imagens e vídeos guardados de #" + nome + " (só deste canal; os outros canais e a Galeria não mudam) e depois ler o histórico do Discord de novo, do começo, trazendo tudo outra vez. Repetidas são ignoradas na importação (fica a mais antiga). Seus favoritos são lembrados e voltam marcados. Antes de apagar, o N34 confere se consegue ler o canal.", "Apagar e ressincronizar", true, 3)) return;
+    rx.disabled = rs.disabled = true; rx.textContent = "Apagando…";
+    let forcou = false;
+    try {
+      if (minDcSincAndando) { toast("Terminando a sincronização em andamento…"); for (let k = 0; k < 240 && minDcSincAndando; k++) await minDcEspera(500); }
+      if (minDcSincAndando) { toast("A sincronização anterior ainda não terminou. Nada foi apagado. Tente de novo em instantes."); return; }
+      try { await minDcApi("/channels/" + ch + "/messages?limit=1"); }          // só apaga se der para ler o canal agora (senão ficaria sem nada)
+      catch (e) { toast("Nada foi apagado. Não consegui ler #" + nome + ": " + ((e && e.message) || "erro ao consultar o Discord")); return; }
+      if ((minDc.soDc || []).includes(ch) && minDc.dupCh && minDc.dupCh[ch] === false) { delete minDc.dupCh[ch]; forcou = true; }   // repetidas ignoradas nesta importação, mesmo com a opção do canal desligada
+      await minApagar(meus.map(i => i.id));
+      minDupDids = []; minDupSalva();                                              // esquece as "ignoradas" de antes: cada imagem é avaliada de novo, do zero
+      minRefazDids(); minRefazHashes();
+      minDc.cur[ch] = "0"; minDcOk.delete(ch); minDcFalhou.clear(); minDcSalva();
+      for (const a of (minPend || []).filter(x => x.ch === ch)) a.n = 0;
+      minChatSig = ""; minLvSig = ""; if (minVisivel()) minRender();
+      rx.textContent = "Importando…";
+      const r = await minDcSincroniza(ch);
+      const dup = (minDcP && minDcP.dup) || 0, dn = (minDcP && minDcP.dupNome) || 0, lidas = (minDcP && minDcP.lidas) || 0;
+      const fila = (minPend || []).filter(x => x.ch === ch).length;
+      resetRes = { lidas, novos: (r && r.novos) || 0, dup, dn, falhas: minDcFalhou.size, fila };
+      atualizaReset();
+      if (r && r.erro) toast("Apaguei, mas não deu para terminar a importação: " + ((r.erro && r.erro.message) || "erro ao consultar o Discord") + ". Use Ressincronizar para continuar.");
+      else toast("#" + nome + " refeito: " + (r && r.novos ? r.novos : 0) + (r && r.novos === 1 ? " item" : " itens") + (dup ? " (" + dup + (dup === 1 ? " repetida ignorada)" : " repetidas ignoradas)") : ""));
+    } catch (e) { toast("Não consegui terminar. Use Ressincronizar para continuar a importação."); }
+    finally {
+      if (forcou) { minDc.dupCh = minDc.dupCh || {}; minDc.dupCh[ch] = false; minDcSalva(); minRefazDids(); minRefazHashes(); }   // devolve a opção do canal como estava
+      rx.disabled = rs.disabled = false; rx.textContent = "Apagar e refazer";
+      minChatSig = ""; if (minVisivel()) minRender();
+    }
+  });
+  const dupLista = $("optDupLista");
+  const dupRender = window.minDupListaRender = () => {                 // um interruptor por canal escolhido na barra lateral
+    const ids = (minDc.soDc || []).filter(id => (minDc.ids || []).includes(id));
+    dupLista.innerHTML = ids.length ? ids.map(id => { const on = minDupAtivo(id); return `<label class="mdc-opt"><span><b>#${esc(minCanalNome(id) || id)}</b><small>${on ? "Ligado: repetidas são ignoradas." : "Desligado: repetidas entram. Para trazer as ignoradas, use Ressincronizar."}</small></span><input type="checkbox" data-ch="${esc(id)}"${on ? " checked" : ""}><i class="mdc-sw" aria-hidden="true"></i></label>`; }).join("")
+      : '<div class="mdc-cfg-nota">Nenhum canal escolhido ainda. Use o botão de sincronizar ao lado de um canal na barra lateral para ele aparecer aqui.</div>';
+  };
+  dupLista.addEventListener("change", async e => {
+    const el = e.target.closest("input[data-ch]"); if (!el) return;
+    const ch = el.dataset.ch, quer = el.checked, nome = minCanalNome(ch) || ch;
+    if (quer && !await confirmar("Ignorar repetidas em #" + nome, "As imagens e vídeos repetidos já guardados nos canais com esta opção ligada serão removidos (fica a cópia mais antiga). Daqui para frente, repetidas deste canal não serão baixadas.", "Ligar")) { el.checked = false; return; }
+    minDc.dupCh = minDc.dupCh || {};
+    if (quer) delete minDc.dupCh[ch]; else minDc.dupCh[ch] = false;
+    minDcSalva(); try { await minCarregar(); } catch {}
+    minRefazDids(); minRefazHashes(); minLvSig = "";
+    if (quer) { try { await minDedupExistentes(); } catch {} }
+    dupRender(); minOptAplicar();
+    toast(quer ? "Repetidas ignoradas em #" + nome : "Repetidas voltam a entrar em #" + nome);
+  });
+  const atualizaResync = () => {                            // nome do canal e estado dos botões
+    const { ch, nome } = nomeCanalSel();
+    $("optCanalNome").textContent = ch ? "#" + nome : "nenhum canal";
+    rs.disabled = rx.disabled = !ch || !minDc.tok;
+  };
+  const atualizaReset = () => {                             // último resultado de "Apagar e refazer", em cartões
+    const el = $("optResetRes"), r = resetRes;
+    if (!r) { el.hidden = true; el.innerHTML = ""; return; }
+    const c = (n, t, alerta) => '<span' + (alerta && n ? ' class="alerta"' : '') + '><b>' + Number(n) + '</b>' + t + '</span>';
+    el.innerHTML = '<span class="mdc-res-t">Último resultado</span>' + c(r.lidas, "mensagens lidas") + c(r.novos, "itens guardados") + c(r.dup, "repetidas ignoradas")
+      + c(r.falhas, "falharam", true) + (r.fila ? c(r.fila, "vídeos na fila") : "");
+    el.title = r.dup ? r.dn + " por mesmo nome e tamanho de um arquivo já guardado, " + (r.dup - r.dn) + " por conteúdo igual" : "";
+    el.hidden = false;
+  };
   const g = $("minCfgBtn"), painel = $("minCfgPainel");
   g.addEventListener("click", e => {                         // a engrenagem fica dentro do <summary>: não deixa o cartão abrir/fechar por causa dela
     e.preventDefault(); e.stopPropagation();
     const abrir = painel.hidden; painel.hidden = !abrir; g.setAttribute("aria-expanded", String(abrir));
-    if (abrir) { $("minDcBox").open = true; atualizaResync(); }
+    if (abrir) { $("minDcBox").open = true; atualizaResync(); atualizaReset(); dupRender(); }
   });
 })();
 $("minVGif").innerHTML = MIN_PLAY_SVG;
@@ -6356,6 +6508,35 @@ function minChatTexto(t) {                                  // texto seguro, com
   h = h.replace(/&lt;a?:(\w+):\d+&gt;/g, ":$1:").replace(/&lt;@!?\d+&gt;/g, "@usuário").replace(/&lt;#\d+&gt;/g, "#canal").replace(/&lt;@&amp;\d+&gt;/g, "@cargo");
   return h.replace(/(https?:\/\/[^\s<]+)/g, u => `<a href="${u}" target="_blank" rel="noopener noreferrer">${u}</a>`);
 }
+/* ---- baixar direto (sem abrir outra aba): busca o arquivo, monta um blob e salva. Se o servidor bloquear (CORS), tenta pelo proxy do Discord (versão 7+) ---- */
+async function baixarDireto(u, nome, aoProgresso) {
+  const rotas = [u];
+  if (minDc && minDc.px) rotas.push(String(minDc.px).replace(/\/+$/, "") + "/img?u=" + encodeURIComponent(u));
+  let erro;
+  for (const url of rotas) {
+    const ac = new AbortController(); let parada;
+    const vigia = () => { clearTimeout(parada); parada = setTimeout(() => ac.abort(), 30000); };   // desiste só se ficar parado por 30 s
+    try {
+      vigia();
+      const r = await fetch(url, { referrerPolicy: "no-referrer", signal: ac.signal });
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      const total = +r.headers.get("content-length") || 0, partes = []; let lido = 0;
+      if (r.body && r.body.getReader) {
+        const rd = r.body.getReader();
+        for (;;) { const { done, value } = await rd.read(); if (done) break; partes.push(value); lido += value.length; vigia(); if (aoProgresso && total) aoProgresso(lido / total); }
+      } else partes.push(new Uint8Array(await r.arrayBuffer()));
+      const blob = new Blob(partes, { type: r.headers.get("content-type") || "application/octet-stream" });
+      if (!blob.size) throw new Error("arquivo vazio");
+      const a = document.createElement("a"), bu = URL.createObjectURL(blob);
+      a.href = bu; a.download = nome; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(bu), 30000);
+      return true;
+    } catch (e) { erro = e; }
+    finally { clearTimeout(parada); }
+  }
+  throw erro || new Error("falha ao baixar");
+}
+function nomeDoLink(u) { try { return decodeURIComponent(new URL(u).pathname.split("/").pop() || "") || "video.mp4"; } catch { return "video.mp4"; } }
 /* ---- vídeos que chegam só como LINK no canal (ex.: .mp4 do Rule 34 colado numa mensagem): tocam direto no chat, sem baixar ---- */
 const MIN_LINK_RE = /https?:\/\/[^\s<>"'`]+/g, MIN_VID_EXT = /\.(mp4|webm|mov|m4v|ogv)$/i;
 function minLinkChave(u) {                                 // identidade do vídeo: o Rule 34 usa o MD5 do arquivo como nome, então o mesmo vídeo em outra pasta/servidor tem o mesmo nome
@@ -6378,18 +6559,18 @@ function minLinksVideo(txt) {
 }
 let minLvSig = "", minLvMapa = new Map();
 function minLvDonos() {                                    // vídeo repetido em vários canais: só a mensagem MAIS ANTIGA (de qualquer canal) mostra o player
-  const sig = minMsgs.length + ":" + minItens.length;
+  const sig = minMsgs.length + ":" + minItens.length + ":" + (minDc.soDc || []).join(",") + JSON.stringify(minDc.dupCh || {});
   if (sig === minLvSig) return minLvMapa;
-  const mapa = new Map(), reg = (mid, t, txt) => {
-    if (!mid || !txt) return;
+  const mapa = new Map(), reg = (mid, t, txt, ch) => {
+    if (!mid || !txt || !minDupAtivo(ch || (minDc.ids && minDc.ids[0]) || "")) return;   // só mensagens de canais com "ignorar repetidas" ligado entram na comparação
     for (const l of minLinksVideo(txt)) { const d = mapa.get(l.k); if (!d || t < d.t || (t === d.t && minDcCmp(mid, d.mid) < 0)) mapa.set(l.k, { mid, t }); }
   };
-  for (const x of minMsgs) reg(x.mid, x.t, x.txt);
-  for (const it of minItens) reg(it.mid, it.t, it.txt);
+  for (const x of minMsgs) reg(x.mid, x.t, x.txt, x.ch);
+  for (const it of minItens) reg(it.mid, it.t, it.txt, it.ch);
   minLvSig = sig; minLvMapa = mapa; return mapa;
 }
 function minMsgSoRepetida(m) {                             // mensagem que é só link(s) de vídeo já visto em outra mensagem/canal: some do chat
-  if (!minOpt.links || !minOpt.dup || m.itens.length || !m.txt || !/^\d+$/.test(m.k)) return false;
+  if (!minOpt.links || !minDupAtivo(m.ch || (minDc.ids && minDc.ids[0]) || "") || m.itens.length || !m.txt || !/^\d+$/.test(m.k)) return false;
   const ls = minLinksVideo(m.txt); if (!ls.length) return false;
   if (m.txt.replace(MIN_LINK_RE, "").trim()) return false;
   const d = minLvDonos();
@@ -6423,8 +6604,8 @@ function minChatMsgHtml(m, compacto) {
     ? `<div class="dcm-img dcm-vid" data-id="${esc(it.id)}"><video src="${minChatUrl(it)}"${it.th ? ` poster="${minChatPoster(it)}"` : ""} preload="metadata" controls playsinline></video><button class="dcm-exp" type="button" aria-label="Ampliar vídeo" title="Ampliar">⤢</button></div>`
     : minGifParado(it) ? minGifHtmlChat(it)
     : `<div class="dcm-img" data-id="${esc(it.id)}"><img src="${minChatUrl(it)}" alt="" decoding="async">${minTipo(it) === "gif" ? '<span class="gbadge">GIF</span>' : ""}</div>`).join("");
-  const dono = minLvDonos(), lv = !minOpt.links ? [] : minLinksVideo(m.txt).filter(l => { const d = dono.get(l.k); return !minOpt.dup || !d || d.mid === m.k; });
-  const lvH = lv.map(l => `<div class="dcm-img dcm-vid dcm-lv"><video data-lv="1" src="${esc(l.u)}#t=0.1" preload="metadata" controls playsinline referrerpolicy="no-referrer"></video><a class="dcm-lva" href="${esc(l.u)}" target="_blank" rel="noopener noreferrer">Não consegui carregar o vídeo.<br>Abrir o link ↗</a></div>`).join("");
+  const dono = minLvDonos(), lv = !minOpt.links ? [] : minLinksVideo(m.txt).filter(l => { const d = dono.get(l.k); return !minDupAtivo(m.ch || (minDc.ids && minDc.ids[0]) || "") || !d || d.mid === m.k; });
+  const lvH = lv.map(l => `<div class="dcm-img dcm-vid dcm-lv"><video data-lv="1" src="${esc(l.u)}#t=0.1" preload="metadata" controls controlsList="nodownload" playsinline referrerpolicy="no-referrer"></video><button type="button" class="dcm-lvd" data-u="${esc(l.u)}" title="Baixar o vídeo" aria-label="Baixar o vídeo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg></button><a class="dcm-lva" href="${esc(l.u)}" target="_blank" rel="noopener noreferrer">Não consegui carregar o vídeo.<br>Abrir o link ↗</a></div>`).join("");
   const imgsH = imgs || lvH ? `<div class="dcm-imgs">${imgs}${lvH}</div>` : "", tem = imgs || lvH ? " dcm-tem" : "";
   const txt = m.txt ? `<div class="dcm-txt">${minChatTexto(m.txt)}</div>` : "";
   const resp = /^\d+$/.test(m.k) ? '<div class="dcm-acoes"><button class="dcm-resp" type="button" title="Responder" aria-label="Responder">↩ Responder</button></div>' : "";
@@ -6504,6 +6685,15 @@ $("dcLista").addEventListener("click", async e => {
   }
   if (box.classList.contains("dcm-gif") && !e.target.closest(".dcm-exp")) { minGifAlternar(box); return; }   // GIF parado: o clique toca/para; só o ⤢ abre ampliado
   const i = minLista.findIndex(x => x.id === it.id); if (i >= 0) minAbrir(i);
+});
+$("dcLista").addEventListener("click", async ev => {      // botão de baixar dos vídeos que são só link: salva direto, sem abrir outra aba
+  const b = ev.target.closest && ev.target.closest(".dcm-lvd"); if (!b) return;
+  ev.preventDefault(); ev.stopPropagation();
+  if (b.classList.contains("baixando")) return;
+  const u = b.dataset.u; b.classList.add("baixando"); toast("Baixando o vídeo…");
+  try { await baixarDireto(u, nomeDoLink(u)); toast("Vídeo baixado"); }
+  catch { toast("Não consegui baixar direto. O servidor do vídeo bloqueou; atualize o proxy (versão 7) ou use Abrir ↗."); }
+  finally { b.classList.remove("baixando"); }
 });
 $("dcLista").addEventListener("error", ev => { const v = ev.target; if (v && v.tagName === "VIDEO" && v.dataset.lv) { const b = v.closest(".dcm-lv"); if (b) b.classList.add("erro"); } }, true);   // link de vídeo que não carrega: mostra o link para abrir
 /* "Só importar de" (por exemplo, só as imagens da Reyna) */
@@ -6783,6 +6973,7 @@ async function minCanalSync(id) {
       await minDcSincroniza(); if (minVisivel()) minRender();
     })().catch(() => {});
   } else return;                                              // canal da Galeria: a escolha dele fica no formulário de conexão
+  try { minRefazDids(); minRefazHashes(); minLvSig = ""; if (window.minDupListaRender) window.minDupListaRender(); } catch {}
   minSideRender(); try { minDcStatus(); } catch {} if (minVisivel()) minRender();
 }
 $("dcChs").addEventListener("click", e => {
@@ -7058,6 +7249,7 @@ function minDcAutorOk(m) {                                   // "Só importar de
 /* msgs em ordem cronológica crescente. dir "novo": entram no fim; "antigo": entram antes das que já existem. */
 async function minDcImportar(msgs, ch) {
   await minCarregar();
+  const act = minDupAtivo(ch);                               // este canal ignora repetidas?
   const alvo = [], remendar = [], textos = []; let novosVid = 0, dupAntes = false;
   const TIPOS_MSG = [0, 19, 20, 23];                       // mensagem normal, resposta e comandos (avisos de sistema ficam de fora)
   for (const m of msgs) {
@@ -7066,8 +7258,8 @@ async function minDcImportar(msgs, ch) {
       if (!minDcAutorOk(m)) return;
       const eImg = minDcEhImg(a), eVid = !eImg && minDcEhVid(a);
       if (eImg || eVid) importavel = true;
-      if ((eImg || eVid) && !minDids.has(a.id) && !a.emb && minOpt.dup && minArqs.has(minArqChave(a.filename, a.size))) { minDcRepetida(a.id); dupAntes = true; return; }   // mesmo nome e tamanho de um arquivo já guardado (em qualquer canal): nem baixa
-      if (minDids.has(a.id)) { const ex = minPorDid.get(a.id); if (ex && !ex.au && m.author) { Object.assign(ex, minMeta(m)); remendar.push(ex); } return; }   // já guardada: só completa quem enviou
+      if ((eImg || eVid) && !minJaVisto(a.id, ch) && !a.emb && act && minArqs.has(minArqChave(a.filename, a.size))) { minDcRepetida(a.id); minDcP.dupNome = (minDcP.dupNome || 0) + 1; dupAntes = true; return; }   // mesmo nome e tamanho de um arquivo já guardado (em qualquer canal): nem baixa
+      if (minJaVisto(a.id, ch)) { const ex = minPorDid.get(a.id); if (ex && !ex.au && m.author) { Object.assign(ex, minMeta(m)); remendar.push(ex); } return; }   // já guardada: só completa quem enviou
       if (eImg && !minDcFalhou.has(a.id)) alvo.push({ m, a, ai });
       else if (eVid && !minPend.some(x => x.did === a.id)) { minPend.push({ ch, mid: m.id, did: a.id, n: 0, ts: Date.now(), m }); novosVid++; }
     });
@@ -7099,13 +7291,13 @@ async function minDcImportar(msgs, ch) {
           {
             const blob = await minDcBaixar(a);
             const h = await minHash(blob);
-            if (h && minHashes.has(h)) minDcRepetida(a.id);                         // mesma imagem já guardada (ou sendo guardada agora)
+            if (act && h && minDupMap.has(h)) minDcRepetida(a.id);                  // mesma imagem já guardada (ou sendo guardada agora)
             else {
-              if (h) { minHashes.set(h, "?"); rsv = h; }
+              if (act && h) { minDupMap.set(h, "?"); rsv = h; }
               const file = new File([blob], a.filename || "imagem", { type: blob.type || a.content_type || "image/jpeg" });
               let r = await minComprimir(file);
               const hf = r.blob === file ? h : await minHash(r.blob);
-              if (hf && hf !== h && minHashes.has(hf)) { minDcRepetida(a.id); if (h) minHashes.set(h, minHashes.get(hf)); }
+              if (act && hf && hf !== h && minDupMap.has(hf)) { minDcRepetida(a.id); if (h) minDupMap.set(h, minDupMap.get(hf)); }
               else {
                 const it = { id: minId(), name: r.name, blob: r.blob, th: r.th || null, orig: file.size, size: r.blob.size, ord: ++ord, ai, t: Date.parse(m.timestamp) || Date.now(), did: a.id, on: a.filename || "", ch, h, hf, ...minMeta(m), ...(minFavQuer(a.id, h) ? { fav: true } : {}) };
                 try { await minTx("readwrite", s => s.put(it)); }
@@ -7116,14 +7308,14 @@ async function minDcImportar(msgs, ch) {
                   await minTx("readwrite", s => s.put(it));
                 }
                 minItens.push(it); minDids.add(a.id); novos++;
-                { const k = minArqChave(it.on || it.name, it.orig); if (k) minArqs.set(k, it.id); }
-                if (h) minHashes.set(h, it.id); if (it.hf) minHashes.set(it.hf, it.id);
+                if (act) { const k = minArqChave(it.on || it.name, it.orig); if (k) minArqs.set(k, it.id); }
+                for (const k of [h, it.hf]) if (k) { minHashes.set(k, it.id); if (act) minDupMap.set(k, it.id); }
               }
               rsv = null;
             }
           }
         } catch (e) {
-          if (rsv && minHashes.get(rsv) === "?") minHashes.delete(rsv);
+          if (rsv && minDupMap.get(rsv) === "?") minDupMap.delete(rsv);
           minDcFalhou.add(a.id);
           if (e && (e.name === "QuotaExceededError" || /quota/i.test(String(e.message)))) fatal = new Error("Sem espaço no navegador para guardar mais " + (vid ? "vídeos" : "imagens") + ".");
           else minDcMsg = (e && e.message) || (vid ? "Um vídeo falhou." : "Uma imagem falhou.");
@@ -7147,14 +7339,15 @@ async function minVidGuardar(m, a, ch) {
   const tipo = /^video\//.test(bruto.type) ? bruto.type : /^video\//.test(a.content_type || "") ? a.content_type : "video/mp4";
   const blob = bruto.type === tipo ? bruto : new Blob([bruto], { type: tipo });
   const h = blob.size <= 80 * 1048576 ? await minHash(blob) : await minHashAmostra(blob);
-  if (minDids.has(a.id)) return;
-  if (h && minHashes.has(h)) { minDcRepetida(a.id); minDupSalva(); return; }
+  const act = minDupAtivo(ch);
+  if (minJaVisto(a.id, ch)) return;
+  if (act && h && minDupMap.has(h)) { minDcRepetida(a.id); minDupSalva(); return; }
   const th = await minVidThumb(blob);
   const ord = minItens.reduce((x, i) => Math.max(x, i.ord), 0) + 1;
   const it = { id: minId(), kind: "video", name: a.filename || "video.mp4", blob, th: th || null, orig: blob.size, size: blob.size, ord, ai: 0, t: Date.parse(m.timestamp) || Date.now(), did: a.id, on: a.filename || "", ch, h, hf: h, ...minMeta(m), ...(minFavQuer(a.id, h) ? { fav: true } : {}) };
   await minTx("readwrite", s => s.put(it));
-  minItens.push(it); minDids.add(a.id); if (h) minHashes.set(h, it.id);
-  { const k = minArqChave(it.on || it.name, it.orig); if (k) minArqs.set(k, it.id); }
+  minItens.push(it); minDids.add(a.id); if (h) { minHashes.set(h, it.id); if (act) minDupMap.set(h, it.id); }
+  if (act) { const k = minArqChave(it.on || it.name, it.orig); if (k) minArqs.set(k, it.id); }
   minDcP.novos++; minVidNovos++; minChatSig = ""; if (minVisivel()) minRender();
 }
 async function minVidTrabalho() {                           // 2 vídeos por vez; falhou? tenta de novo depois (30 s, 2 min, 4,5 min... até 6 vezes)
@@ -7167,7 +7360,7 @@ async function minVidTrabalho() {                           // 2 vídeos por vez
       if (!j || !minDc.on) return;
       j.rod = true; let fim = false, parar = false;
       try {
-        if (minDids.has(j.did)) fim = true;
+        if (minJaVisto(j.did, j.ch)) fim = true;
         else {
           let m = j.m && Date.now() - (j.ts || 0) < 3600e3 ? j.m : null;   // links do Discord vencem: depois de 1 h busca a mensagem de novo
           if (!m) { const r = await minDcApi("/channels/" + j.ch + "/messages?around=" + j.mid + "&limit=1"); m = (r || []).find(x => x.id === j.mid) || null; }
@@ -7237,7 +7430,7 @@ async function minDcSincroniza(soCanal) {
   if (minDc.metaV !== 1) { if (minItens.some(i => !i.au)) { for (const ch of minDc.ids) minDc.cur[ch] = "0"; minDcMeta = true; } else { minDc.metaV = 1; minDcSalva(); } }
   if (minDc.vmV !== 1 && minDc.ids.length) { minDcVM = true; if (minDc.vmR !== 1) { for (const ch of minDc.ids) minDc.cur[ch] = "0"; minDc.vmR = 1; minDcSalva(); } }   // uma vez: relê o histórico para trazer os vídeos e as mensagens (imagens já guardadas não são baixadas de novo)
   let total = 0, lidas = 0, erro = null;
-  Object.assign(minDcP, { ativo: true, t0: Date.now(), imgs: 0, lidas: 0, canais: {}, alvo: 0, feitas: 0, dup: 0, msgs: 0 }); setTimeout(minDcStatus, 1700);
+  Object.assign(minDcP, { ativo: true, t0: Date.now(), imgs: 0, lidas: 0, canais: {}, alvo: 0, feitas: 0, dup: 0, dupNome: 0, msgs: 0 }); setTimeout(minDcStatus, 1700);
   const prog = (n, m) => { total += n; lidas += m; minDcP.imgs = total; minDcP.lidas = lidas; minDcStatus(); };
   try {
     let primeiro = null;
