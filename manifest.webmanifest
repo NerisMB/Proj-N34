@@ -2,8 +2,8 @@
   "id": "./",
   "name": "N34",
   "short_name": "N34",
-  "description": "Explore, pesquise e acompanhe seus artistas favoritos.",
-  "lang": "pt-BR",
+  "description": "Explore, search and follow your favorite artists.",
+  "lang": "en",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -32,7 +32,7 @@
   ],
   "shortcuts": [
     {
-      "name": "Explorar",
+      "name": "Explore",
       "url": "explore",
       "icons": [
         {
@@ -42,7 +42,7 @@
       ]
     },
     {
-      "name": "Favoritos",
+      "name": "Favorites",
       "url": "favorites",
       "icons": [
         {
