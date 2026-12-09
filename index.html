@@ -1507,10 +1507,23 @@
   .dcm-txt { font-size:1rem; line-height:1.375rem; color:#e4d8fb; white-space:pre-wrap; overflow-wrap:anywhere; }
   .dcm-txt a { color:#c084fc; text-decoration:none; }
   .dcm-txt a:hover { text-decoration:underline; }
-  .dcm-imgs { display:flex; flex-wrap:wrap; gap:4px; margin-top:4px; }
+  .dcm-imgs { display:flex; flex-wrap:wrap; gap:10px; margin-top:6px; }
   .dcm-img { position:relative; display:inline-block; max-width:min(100%,400px); border-radius:8px; overflow:hidden; line-height:0; background:rgba(40,20,70,.55); cursor:zoom-in; }
   .dcm-img > img { display:block; max-width:100%; max-height:350px; width:auto; height:auto; min-width:90px; min-height:60px; border-radius:8px; }
   .dcm-img .gfav, .dcm-img .gx, .dcm-img .gopen { line-height:1; }
+  /* imagens e vídeos nunca ficam grudados: nem dentro da mesma mensagem, nem entre mensagens seguidas */
+  .dcm.dcm-tem { padding-bottom:4px; }
+  .dcm.dcm-c.dcm-tem, .dcm-tem + .dcm.dcm-c { margin-top:12px; }
+  .dcm-imgs:empty { display:none; }
+  .dcm-vid { background:#000; }
+  .dcm-vid > video { display:block; max-width:100%; max-height:350px; min-width:200px; min-height:110px; width:auto; height:auto; border-radius:8px; background:#000; }
+  .dcm-vid .gbadge { pointer-events:none; }
+  .dcm-exp { position:absolute; top:6px; right:6px; z-index:2; width:30px; height:30px; padding:0; display:grid; place-items:center; border:0; border-radius:8px; background:rgba(20,8,36,.78); color:#fff; font-size:1rem; line-height:1; cursor:pointer; opacity:.9; }
+  .dcm-exp:hover { background:rgba(168,85,247,.85); }
+  .dcm-txt + .dcm-imgs { margin-top:8px; }
+  #minVBody video { position:absolute; inset:0; margin:auto; width:auto; height:auto; max-width:100%; max-height:100%; border-radius:8px; background:#000; }
+  #minView.dc #minVBody video { position:static; inset:auto; margin:auto; flex:none; max-width:100%; max-height:100%; width:auto; height:auto; border-radius:8px; }
+  #minGrid .gth video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
   .dc-fim { position:absolute; left:50%; bottom:14px; transform:translateX(-50%); z-index:5; padding:8px 16px; border:0; border-radius:999px; background:linear-gradient(135deg,var(--accent2),var(--accent)); color:#fff; font-weight:600; font-size:.82rem; white-space:nowrap; box-shadow:0 4px 16px rgba(0,0,0,.45); cursor:pointer; }
   .dc-fim[hidden] { display:none; }
 
@@ -1682,6 +1695,11 @@
   .dc-ch-ic { flex:none; width:20px; text-align:center; font-size:1.25rem; line-height:1; color:var(--muted); }
   .dc-ch.on .dc-ch-ic { color:var(--fg); }
   .dc-ch-n { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .dc-ch-sy { flex:none; position:relative; width:10px; height:10px; margin-left:auto; border-radius:50%; border:1.5px solid rgba(192,132,252,.6); opacity:.55; cursor:pointer; transition:opacity .15s, background .15s; }
+  .dc-ch-sy::before { content:""; position:absolute; inset:-10px; }
+  .dc-ch:hover .dc-ch-sy, .dc-ch.on .dc-ch-sy { opacity:1; }
+  .dc-ch-sy:hover { background:rgba(168,85,247,.35); }
+  .dc-ch-sy.on { background:#a855f7; border-color:#a855f7; box-shadow:0 0 6px rgba(168,85,247,.7); opacity:1; }
   .dc-ch-img { flex:none; width:7px; height:7px; border-radius:50%; background:#a855f7; box-shadow:0 0 6px rgba(168,85,247,.7); }
   .dc-user { display:flex; align-items:center; gap:8px; padding:0 8px; height:52px; border-top:1px solid var(--dcl); background:#080809; }
   .dc-user[hidden] { display:none; }
@@ -2082,7 +2100,7 @@
   </section>
 
   <section id="view-minhas" hidden>
-    <div class="phead"><h2>Minhas imagens</h2><p>Imagens do seu canal do Discord, reduzidas para ficar abaixo do limite do site e guardadas só neste navegador.</p></div>
+    <div class="phead"><h2>Minhas imagens</h2><p>Imagens, vídeos e mensagens do seu canal do Discord. As imagens são reduzidas para ficar abaixo do limite do site e tudo fica guardado neste navegador; cada aparelho importa o mesmo canal, então os dois ficam iguais.</p></div>
     <details class="mindc" id="minDcBox" open>
       <summary>
         <span class="mdc-top">
@@ -2335,7 +2353,7 @@
 <div id="minView" hidden role="dialog" aria-modal="true" aria-label="Visualizar imagem">
   <button class="ghost" id="minVX" type="button" aria-label="Fechar" style="position:absolute;top:calc(10px + env(safe-area-inset-top,0px));right:10px;min-height:44px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <button class="vnav" id="minVPrev" type="button" aria-label="Anterior" style="left:6px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-  <div id="minVBody"><img id="minVImg" alt=""></div>
+  <div id="minVBody"><img id="minVImg" alt=""><video id="minVVid" controls playsinline preload="metadata" hidden></video></div>
   <div class="lb-autor" id="lbAutor"><span class="lb-av" id="lbAv"></span><span class="lb-info"><b id="lbNome"></b><small id="lbHora"></small></span></div>
   <div class="lb-topo" id="lbTopo">
     <div class="lb-pilula" role="toolbar" aria-label="Ações da imagem">
@@ -5705,14 +5723,15 @@ let minPos = new Map();
 let minDupDids = []; try { minDupDids = JSON.parse(localStorage.getItem("n34_min_dups") || "[]") || []; } catch {}   /* anexos já vistos que eram repetidos (não baixar de novo) */
 const minHashes = new Map();   /* impressão digital (SHA-256) -> id da imagem guardada */
 let minLegadoFeito = false;
+let minMsgs = [], minMsgIds = new Set(), minDcVM = false;   /* mensagens só de texto, ids delas, e "reler o histórico para trazer vídeos e mensagens" */
 let minItens = [], minLista = [], minSel = null, minQtd = MIN_PAG, minUrls = [], minOcupado = false, minVId = null, minVUrl = null, minCarregado = false, minDBp = null, minDids = new Set();
 let minFiltro = LS.get("n34_minFiltro", "todos"), minOrdem = LS.get("n34_minOrdem", "antigo"), minOrdemChat = (v => v === "antigo" || v === "aleatorio" ? v : "novo")(LS.get("n34_minOrdemChat2", "novo")), minFavMudou = false;
-const minAleat = new Map(), MIN_TIPOS = [["todos", "Todos"], ["fav", "★ Favoritos"], ["imagem", "Imagens"], ["gif", "GIFs"]];
+const minAleat = new Map(), MIN_TIPOS = [["todos", "Todos"], ["fav", "★ Favoritos"], ["imagem", "Imagens"], ["gif", "GIFs"], ["video", "Vídeos"]];
 const minAutor = ""; try { localStorage.removeItem("n34_minAutor"); } catch {}
 let minAutorSig = "", minModo = LS.get("n34_minModo", "galeria") === "discord" ? "discord" : "galeria", minPorDid = new Map(), minDcMeta = false;
 let minChatQtd = 40, minChatSig = "", minChatUltChave = "", minChatForca = false, minChatGrudar = true, minChatTemMais = false, minChatCarregando = false;
 const minChatUrls = new Map();
-const minTipo = it => /gif/i.test((it.blob && it.blob.type) || it.name || "") ? "gif" : "imagem";
+const minTipo = it => it.kind === "video" || /^video\//i.test((it.blob && it.blob.type) || "") ? "video" : /gif/i.test((it.blob && it.blob.type) || it.name || "") ? "gif" : "imagem";
 const minCfg = { lim: 5, w: 1200, fmt: "image/webp", rev: false };   /* limite (MB), largura máx. (px), formato; rev: false = mais antigas primeiro (ordem de data) */
 try { localStorage.removeItem("n34_min_cfg"); } catch {}
 const minNat = new Intl.Collator("pt-BR", { numeric: true });
@@ -5722,8 +5741,8 @@ const minId = () => Date.now().toString(36) + Math.random().toString(36).slice(2
 function minDB() {
   if (!minDBp) minDBp = new Promise((ok, no) => {
     try {
-      const r = indexedDB.open("n34_minhas", 1);
-      r.onupgradeneeded = () => r.result.createObjectStore("imgs", { keyPath: "id" });
+      const r = indexedDB.open("n34_minhas", 2);
+      r.onupgradeneeded = () => { const d = r.result; if (!d.objectStoreNames.contains("imgs")) d.createObjectStore("imgs", { keyPath: "id" }); if (!d.objectStoreNames.contains("msgs")) d.createObjectStore("msgs", { keyPath: "id" }); };   // "msgs": mensagens só de texto do canal
       r.onsuccess = () => ok(r.result);
       r.onerror = () => no(r.error);
     } catch (e) { no(e); }
@@ -5734,6 +5753,14 @@ async function minTx(modo, fn) {
   const db = await minDB();
   return new Promise((ok, no) => {
     const t = db.transaction("imgs", modo), rq = fn(t.objectStore("imgs"));
+    t.oncomplete = () => ok(rq && rq.result);
+    t.onerror = t.onabort = () => no(t.error);
+  });
+}
+async function minTxM(modo, fn) {                           // mensagens só de texto (loja separada: não mistura com as imagens)
+  const db = await minDB();
+  return new Promise((ok, no) => {
+    const t = db.transaction("msgs", modo), rq = fn(t.objectStore("msgs"));
     t.oncomplete = () => ok(rq && rq.result);
     t.onerror = t.onabort = () => no(t.error);
   });
@@ -5749,6 +5776,8 @@ async function minCarregar() {
   if (minCarregado) return;
   minItens = (await minTx("readonly", s => s.getAll())) || [];
   minItens.sort(minCmpData);
+  try { minMsgs = (await minTxM("readonly", s => s.getAll())) || []; } catch { minMsgs = []; }
+  minMsgIds = new Set(minMsgs.map(x => x.mid));
   minRefazDids();
   minHashes.clear(); for (const it of minItens) { if (it.hf) minHashes.set(it.hf, it.id); if (it.h) minHashes.set(it.h, it.id); }
   minCarregado = true;
@@ -5768,7 +5797,7 @@ const minDupSalva = () => { try { if (minDupDids.length > 30000) minDupDids = mi
 function minDcRepetida(did) { minDids.add(did); if (did && !minDupDids.includes(did)) minDupDids.push(did); minDcP.dup++; }
 async function minHashLegado() {                           // imagens guardadas antes desta função: calcula a impressão digital e tira as repetidas
   try {
-    const falta = minItens.filter(it => !it.hf);
+    const falta = minItens.filter(it => !it.hf && minTipo(it) !== "video");
     let i = 0, ok = true;
     const trab = async () => { while (i < falta.length && ok) { const it = falta[i++]; const hf = await minHash(it.blob); if (!hf) { ok = false; return; } it.hf = hf; minHashes.set(hf, it.id); try { await minTx("readwrite", s => s.put(it)); } catch {} } };
     await Promise.all([trab(), trab(), trab(), trab()]);
@@ -5818,7 +5847,13 @@ async function minThumb(bmp) {                              // miniatura de 320 
     return await minBlob(c, "image/webp", 0.72);
   } catch { return null; }
 }
-async function minComprimir(file) {
+const MIN_IMG_GRANDE = 20 * 1048576, MIN_IMG_MAX = 50 * 1048576;   /* de 20 a 50 MB: a imagem entra do jeito que veio (original); se não der para guardar, é comprimida */
+async function minComprimir(file, forcar) {
+  if (!forcar && file.size > MIN_IMG_GRANDE && file.size <= MIN_IMG_MAX) {
+    let th = null;
+    try { const bmp = await minBitmap(file); try { th = await minThumb(bmp); } finally { if (bmp.close) bmp.close(); } } catch {}   // miniatura é opcional: sem ela a grade usa o próprio arquivo
+    return { blob: file, name: file.name, th, grande: true };
+  }
   const limite = Math.max(0.5, +minCfg.lim || 5) * 1048576 - 40000, maxW = +minCfg.w || 1200, tipo = minCfg.fmt;
   if (file.type === "image/gif") {
     if (file.size <= limite) return { blob: file, name: file.name };
@@ -5846,9 +5881,9 @@ async function minComprimir(file) {
 }
 
 function minCelula(it, i) {
-  const u = URL.createObjectURL(it.th || it.blob), m = !!(minSel && minSel.has(it.id));
+  const u = URL.createObjectURL(it.th || it.blob), m = !!(minSel && minSel.has(it.id)), vid = minTipo(it) === "video";
   minUrls.push(u);
-  return `<div class="gcell${m ? " sel" : ""}" data-id="${esc(it.id)}"><button class="gth" data-i="${i}" type="button" aria-label="${minSel ? (m ? "Desmarcar" : "Marcar") : "Abrir"} imagem ${minPos.get(it.id) || i + 1}"${minSel ? ` aria-pressed="${m}"` : ""}><img class="ok" src="${u}" alt="" decoding="async" loading="lazy">${minTipo(it) === "gif" ? '<span class="gbadge">GIF</span>' : ""}<span class="gmeta"><span></span><span>${esc(minDataCurta(it.t))}</span></span></button>${minSel ? `<span class="gchk" aria-hidden="true">${m ? "✓" : ""}</span>` : `<button class="gfav${it.fav ? " on" : ""}" data-fid="${esc(it.id)}" data-i="${i}" type="button" aria-pressed="${!!it.fav}" aria-label="${it.fav ? "Tirar dos favoritos" : "Favoritar"}">${it.fav ? "★" : "☆"}</button><button class="gx" data-i="${i}" type="button" aria-label="Remover imagem">✕</button>`}</div>`;
+  return `<div class="gcell${m ? " sel" : ""}" data-id="${esc(it.id)}"><button class="gth" data-i="${i}" type="button" aria-label="${minSel ? (m ? "Desmarcar" : "Marcar") : "Abrir"} ${vid ? "vídeo" : "imagem"} ${minPos.get(it.id) || i + 1}"${minSel ? ` aria-pressed="${m}"` : ""}>${vid && !it.th ? `<video src="${u}#t=0.1" preload="metadata" muted playsinline></video>` : `<img class="ok" src="${u}" alt="" decoding="async" loading="lazy">`}${minTipo(it) === "gif" ? '<span class="gbadge">GIF</span>' : ""}${vid ? '<span class="vidbadge"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z"/></svg>Vídeo</span>' : ""}<span class="gmeta"><span></span><span>${esc(minDataCurta(it.t))}</span></span></button>${minSel ? `<span class="gchk" aria-hidden="true">${m ? "✓" : ""}</span>` : `<button class="gfav${it.fav ? " on" : ""}" data-fid="${esc(it.id)}" data-i="${i}" type="button" aria-pressed="${!!it.fav}" aria-label="${it.fav ? "Tirar dos favoritos" : "Favoritar"}">${it.fav ? "★" : "☆"}</button><button class="gx" data-i="${i}" type="button" aria-label="Remover ${vid ? "vídeo" : "imagem"}">✕</button>`}</div>`;
 }
 function minMaisCards() {                                  // mostra mais miniaturas sem refazer a grade inteira
   const de = Math.min(minQtd, minLista.length); minQtd += MIN_PAG;
@@ -5864,8 +5899,9 @@ function minVerificaMais() {                               // rolagem infinita
 function minRender() {
   minUrls.forEach(u => URL.revokeObjectURL(u)); minUrls = [];
   minItens.sort(minCmpData);
-  const g = $("minGrid"), n = minItens.length, base = minAutor ? minItens.filter(i => i.au === minAutor) : minItens;
-  const cont = { todos: base.length, fav: 0, imagem: 0, gif: 0 }; for (const it of base) { cont[minTipo(it)]++; if (it.fav) cont.fav++; }
+  const g = $("minGrid"), so = new Set(minDc.soDc || []), pool = minModo === "discord" || !so.size ? minItens : minItens.filter(i => !(i.ch && so.has(i.ch))),   // canais "só Discord" ficam fora da Galeria
+  n = pool.length, base = minAutor ? pool.filter(i => i.au === minAutor) : pool;
+  const cont = { todos: base.length, fav: 0, imagem: 0, gif: 0, video: 0 }; for (const it of base) { cont[minTipo(it)]++; if (it.fav) cont.fav++; }
   if (minFiltro !== "todos" && minFiltro !== "fav" && !cont[minFiltro]) minFiltro = "todos";
   $("minFiltro").innerHTML = MIN_TIPOS.filter(([k]) => k === "todos" || k === "fav" || cont[k]).map(([k, nome]) => `<button type="button" data-f="${k}" class="${k === minFiltro ? "on" : ""}" aria-pressed="${k === minFiltro}">${nome}<b>${cont[k] || 0}</b></button>`).join("");
   let vista = minFiltro === "fav" ? base.filter(i => i.fav) : minFiltro === "todos" ? base.slice() : base.filter(i => minTipo(i) === minFiltro);
@@ -5873,15 +5909,15 @@ function minRender() {
   else if (minOrdem === "tamanho") vista.sort((a, b) => b.size - a.size || minCmpData(a, b));
   else if (minOrdem === "aleatorio") { const r = i => { if (!minAleat.has(i.id)) minAleat.set(i.id, Math.random()); return minAleat.get(i.id); }; vista.sort((a, b) => r(a) - r(b)); }
   minLista = vista;
-  minPos = new Map(minItens.map((it, i) => [it.id, i + 1]));
+  minPos = new Map(pool.map((it, i) => [it.id, i + 1]));
   const chat = minModo === "discord"; if (chat) minSel = null;
   $("view-minhas").classList.toggle("m-discord", chat); $("minChat").hidden = !chat; g.hidden = chat;
   try { minOrdemSync(); } catch {}
   $("minModo").querySelectorAll("button").forEach(b => { const on = b.dataset.m === minModo; b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); });
   g.className = minSel ? "selmode" : "";
   g.innerHTML = chat ? "" : !minLista.length ? (n ? '<div class="galvazio muted" style="grid-column:1/-1"><b>Nada por aqui</b><p>Nenhuma imagem neste filtro.</p></div>' : "") : minLista.slice(0, minQtd).map((it, i) => minCelula(it, i)).join("");
-  const total = minItens.reduce((s, it) => s + it.size, 0);
-  $("minMsg").textContent = n ? n + (n === 1 ? " imagem" : " imagens") + " · " + minTam(total) : "";
+  const total = pool.reduce((s, it) => s + it.size, 0);
+  { const nv = pool.filter(i => minTipo(i) === "video").length, ni = n - nv; $("minMsg").textContent = n ? [ni ? ni + (ni === 1 ? " imagem" : " imagens") : "", nv ? nv + (nv === 1 ? " vídeo" : " vídeos") : ""].filter(Boolean).join(" · ") + " · " + minTam(total) : ""; }
   if (n && navigator.storage && navigator.storage.estimate) navigator.storage.estimate().then(e => { if (e && e.quota) $("minDcSEspL").textContent = "espaço usado · de " + minTam(e.quota); }).catch(() => {});
   $("minSelBtn").hidden = !n || chat; $("minSelBtn").textContent = minSel ? "Concluir" : "Selecionar"; $("minTools").hidden = !n;
   $("minMais").hidden = chat || minQtd >= minLista.length;
@@ -6076,13 +6112,16 @@ function minAbrir(i) {
   minVId = it.id;
   if (minVUrl) URL.revokeObjectURL(minVUrl);
   minVUrl = URL.createObjectURL(it.blob);
-  $("minVImg").src = minVUrl;
+  const ehVid = minTipo(it) === "video", V = $("minVVid");
+  V.pause(); V.removeAttribute("src"); V.hidden = !ehVid; $("minVImg").hidden = ehVid;
+  if (ehVid) { $("minVImg").removeAttribute("src"); V.src = minVUrl; V.play().catch(() => {}); }
+  else $("minVImg").src = minVUrl;
   $("minVInfo").textContent = (i + 1) + "/" + minLista.length + " · " + minDataHora(it.t) + (it.au ? " · " + it.au : "");
   minLbPintar(it); minFavPintar(it); $("minView").hidden = false; $("minVBody").scrollTop = 0; document.body.style.overflow = "hidden";
 }
 function minFechar() {
   $("minView").classList.remove("dc", "zoom"); $("lbMenu").hidden = true;
-  $("minView").hidden = true; $("minVImg").removeAttribute("src");
+  $("minView").hidden = true; $("minVImg").removeAttribute("src"); { const V = $("minVVid"); V.pause(); V.removeAttribute("src"); V.hidden = true; $("minVImg").hidden = false; }
   if (minVUrl) { URL.revokeObjectURL(minVUrl); minVUrl = null; }
   document.body.style.overflow = ""; minVId = null;
   if (minFavMudou) { minFavMudou = false; minRender(); }       // atualiza a grade (favoritos e filtro) depois de fechar
@@ -6108,6 +6147,7 @@ $("minVDel").onclick = async () => {
 };
 $("minVCopiar").onclick = async () => {
   const it = minItens.find(x => x.id === minVId); if (!it) return;
+  if (minTipo(it) === "video") { toast("Vídeos não podem ser copiados. Use Salvar."); return; }
   try {
     let b = it.blob;
     if (b.type !== "image/png") { const bm = await createImageBitmap(b), c = document.createElement("canvas"); c.width = bm.width; c.height = bm.height; c.getContext("2d").drawImage(bm, 0, 0); b = await new Promise(r => c.toBlob(r, "image/png")); }
@@ -6143,12 +6183,17 @@ function minChatTexto(t) {                                  // texto seguro, com
   h = h.replace(/&lt;a?:(\w+):\d+&gt;/g, ":$1:").replace(/&lt;@!?\d+&gt;/g, "@usuário").replace(/&lt;#\d+&gt;/g, "#canal").replace(/&lt;@&amp;\d+&gt;/g, "@cargo");
   return h.replace(/(https?:\/\/[^\s<]+)/g, u => `<a href="${u}" target="_blank" rel="noopener noreferrer">${u}</a>`);
 }
-function minChatMsgs(lista, ordem) {                       // junta as imagens da mesma mensagem e ordena como o filtro pede
+function minChatMsgs(lista, ordem, extras) {                       // junta as imagens da mesma mensagem e ordena como o filtro pede
   const mapa = new Map();
   for (const it of lista) {
     const k = it.mid || ("i" + it.id); let m = mapa.get(k);
     if (!m) { m = { k, t: it.t, au: it.au || "", aid: it.aid || "", av: it.av || "", bot: !!it.bot, txt: it.txt || "", ch: it.ch || "", itens: [] }; mapa.set(k, m); }
     m.itens.push(it); if (it.t < m.t) m.t = it.t;
+  }
+  for (const x of extras || []) {                             // mensagens só de texto (sem imagem nem vídeo)
+    const m = mapa.get(x.mid);
+    if (m) { if (!m.txt) m.txt = x.txt || ""; continue; }
+    mapa.set(x.mid, { k: x.mid, t: x.t, au: x.au || "", aid: x.aid || "", av: x.av || "", bot: !!x.bot, txt: x.txt || "", ch: x.ch || "", itens: [] });
   }
   const ms = [...mapa.values()]; ms.forEach(m => m.itens.sort((a, b) => (a.ai || 0) - (b.ai || 0)));
   const asc = (a, b) => a.t - b.t || (a.k.length - b.k.length) || (a.k < b.k ? -1 : a.k > b.k ? 1 : 0);
@@ -6159,14 +6204,18 @@ function minChatMsgs(lista, ordem) {                       // junta as imagens d
   return ms;
 }
 function minChatUrl(it) { let u = minChatUrls.get(it.id); if (!u) { u = URL.createObjectURL(it.blob); minChatUrls.set(it.id, u); } return u; }
+function minChatPoster(it) { if (!it.th) return ""; const k = it.id + ":p"; let u = minChatUrls.get(k); if (!u) { u = URL.createObjectURL(it.th); minChatUrls.set(k, u); } return u; }
 function minChatMsgHtml(m, compacto) {
   const nome = m.au || "Imagem importada", hm = new Date(m.t).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
-  const imgs = m.itens.map(it => `<div class="dcm-img" data-id="${esc(it.id)}"><img src="${minChatUrl(it)}" alt="" decoding="async">${minTipo(it) === "gif" ? '<span class="gbadge">GIF</span>' : ""}</div>`).join("");
+  const imgs = m.itens.map(it => minTipo(it) === "video"
+    ? `<div class="dcm-img dcm-vid" data-id="${esc(it.id)}"><video src="${minChatUrl(it)}"${it.th ? ` poster="${minChatPoster(it)}"` : ""} preload="metadata" controls playsinline></video><button class="dcm-exp" type="button" aria-label="Ampliar vídeo" title="Ampliar">⤢</button></div>`
+    : `<div class="dcm-img" data-id="${esc(it.id)}"><img src="${minChatUrl(it)}" alt="" decoding="async">${minTipo(it) === "gif" ? '<span class="gbadge">GIF</span>' : ""}</div>`).join("");
+  const imgsH = imgs ? `<div class="dcm-imgs">${imgs}</div>` : "", tem = imgs ? " dcm-tem" : "";
   const txt = m.txt ? `<div class="dcm-txt">${minChatTexto(m.txt)}</div>` : "";
   const resp = /^\d+$/.test(m.k) ? '<div class="dcm-acoes"><button class="dcm-resp" type="button" title="Responder" aria-label="Responder">↩ Responder</button></div>' : "";
-  if (compacto) return `<div class="dcm dcm-c" data-k="${esc(m.k)}">${resp}<time class="dcm-hc" title="${esc(minChatHora(m.t))}">${hm}</time>${txt}<div class="dcm-imgs">${imgs}</div></div>`;
+  if (compacto) return `<div class="dcm dcm-c${tem}" data-k="${esc(m.k)}">${resp}<time class="dcm-hc" title="${esc(minChatHora(m.t))}">${hm}</time>${txt}${imgsH}</div>`;
   const av = m.av ? `<img src="${esc(m.av)}" alt="" onerror="this.remove()">` : "";
-  return `<div class="dcm" data-k="${esc(m.k)}">${resp}<div class="dcm-av"><span>${esc((nome.trim()[0] || "?").toUpperCase())}</span>${av}</div><div class="dcm-cab"><span class="dcm-nome">${esc(nome)}</span>${m.bot ? '<span class="dcm-app">APP</span>' : ""}<time class="dcm-hora">${esc(minChatHora(m.t))}</time></div>${txt}<div class="dcm-imgs">${imgs}</div></div>`;
+  return `<div class="dcm${tem}" data-k="${esc(m.k)}">${resp}<div class="dcm-av"><span>${esc((nome.trim()[0] || "?").toUpperCase())}</span>${av}</div><div class="dcm-cab"><span class="dcm-nome">${esc(nome)}</span>${m.bot ? '<span class="dcm-app">APP</span>' : ""}<time class="dcm-hora">${esc(minChatHora(m.t))}</time></div>${txt}${imgsH}</div>`;
 }
 let minChatPin = false, minChatPinId = 0;
 function minChatFixar() { minChatPin = true; const t = ++minChatPinId; setTimeout(() => { if (t === minChatPinId) minChatPin = false; }, 3000); }
@@ -6175,13 +6224,15 @@ function minChatRender(modo) {
   if (chave !== minChatUltChave) { minChatUltChave = chave; minChatQtd = 40; minChatSig = ""; modo = "fim"; }
   if (minChatForca) { modo = "fim"; minChatForca = false; }
   const selCh = minComp.canal || (minDc.ids && minDc.ids[0]) || "", doCanal = selCh ? minLista.filter(it => (it.ch || (minDc.ids && minDc.ids[0]) || "") === selCh) : minLista;
-  const ms = minChatMsgs(doCanal, minOrdemChat === "aleatorio" ? "aleatorio" : asc ? "antigo" : "novo"), total = ms.length, outroCanal = !total && minLista.length > 0;
+  const padrao = (minDc.ids && minDc.ids[0]) || "", extras = minFiltro === "todos" ? minMsgs.filter(x => !selCh || (x.ch || padrao) === selCh) : [];   // mensagens só de texto aparecem no filtro "Todos"
+  const ms = minChatMsgs(doCanal, minOrdemChat === "aleatorio" ? "aleatorio" : asc ? "antigo" : "novo", extras), total = ms.length, outroCanal = !total && minLista.length > 0;
   minLista = ms.flatMap(m => m.itens);                       // a ordem do visualizador (anterior/próxima) acompanha a conversa
   const vis = cres ? ms.slice(Math.max(0, total - minChatQtd)) : ms.slice(0, minChatQtd);
   minChatTemMais = vis.length < total;
   const nomeCanal = minCanalNome(selCh) || "canal";
   $("dcCanal").textContent = nomeCanal;
-  $("dcSub").textContent = minLista.length + (minLista.length === 1 ? " imagem" : " imagens") + " · " + total + (total === 1 ? " mensagem" : " mensagens");
+  { const nv = minLista.filter(i => minTipo(i) === "video").length, ni = minLista.length - nv;
+    $("dcSub").textContent = [ni || !nv ? ni + (ni === 1 ? " imagem" : " imagens") : "", nv ? nv + (nv === 1 ? " vídeo" : " vídeos") : "", total + (total === 1 ? " mensagem" : " mensagens")].filter(Boolean).join(" · "); }
   const sig = minOrdemChat + "#" + total + "#" + vis.map(m => m.k + ":" + m.itens.length).join("|");
   if (sig === minChatSig && !modo) return;
   minChatSig = sig;
@@ -6198,7 +6249,7 @@ function minChatRender(modo) {
     }
     if (!cres) html += minChatTemMais ? `<button type="button" class="dc-maisbtn" data-mais>Mostrar mais mensagens (${total - vis.length})</button>` : '<div class="dc-mais">Fim das mensagens</div>';
   }
-  const vivos = new Set(); vis.forEach(m => m.itens.forEach(i => vivos.add(i.id)));
+  const vivos = new Set(); vis.forEach(m => m.itens.forEach(i => { vivos.add(i.id); vivos.add(i.id + ":p"); }));
   L.innerHTML = html;
   for (const [id, u] of minChatUrls) if (!vivos.has(id)) { URL.revokeObjectURL(u); minChatUrls.delete(id); }
   if (modo === "fim") { L.scrollTop = cres ? L.scrollHeight : 0; minChatGrudar = cres; minChatFixar(); }
@@ -6229,6 +6280,7 @@ $("dcLista").addEventListener("click", async e => {
   const rb = e.target.closest(".dcm-resp"); if (rb) { minRespDe(rb.closest(".dcm")); return; }
   const box = e.target.closest(".dcm-img"); if (!box) return;
   const it = minItens.find(x => x.id === box.dataset.id); if (!it) return;
+  if (box.classList.contains("dcm-vid") && !e.target.closest(".dcm-exp")) return;   // vídeo: o clique é dos controles do player; só o botão ⤢ abre ampliado
   if (e.target.closest(".gfav")) { await minFavAlternar(it); return; }
   if (e.target.closest(".gx")) {
     if (!await confirmar("Remover imagem", "Esta imagem será apagada deste aparelho.", "Remover", true)) return;
@@ -6491,13 +6543,33 @@ function minSideRender() {
   const voz = c => c.tipo === 2 || c.tipo === 13;
   const filhos = id => todos.filter(c => c.tipo !== 4 && (c.pai || "") === id && [0, 5, 2, 13, 15].includes(c.tipo)).sort((a, b) => (voz(a) - voz(b)) || a.pos - b.pos);
   const cod = c => voz(c) ? "🔊" : c.tipo === 15 ? "▤" : "#";
-  const item = c => { const txt = c.tipo === 0 || c.tipo === 5, mon = (minDc.ids || []).includes(c.id); return `<button type="button" class="dc-ch${c.id === minComp.canal ? " on" : ""}${txt ? "" : " mudo"}" data-id="${esc(c.id)}"${txt ? "" : " disabled"}><span class="dc-ch-ic">${cod(c)}</span><span class="dc-ch-n">${esc(c.nome)}</span>${mon ? '<i class="dc-ch-img" title="O N34 importa as imagens deste canal"></i>' : ""}</button>`; };
+  const item = c => { const txt = c.tipo === 0 || c.tipo === 5, mon = (minDc.ids || []).includes(c.id); return `<button type="button" class="dc-ch${c.id === minComp.canal ? " on" : ""}${txt ? "" : " mudo"}" data-id="${esc(c.id)}"${txt ? "" : " disabled"}><span class="dc-ch-ic">${cod(c)}</span><span class="dc-ch-n">${esc(c.nome)}</span>${!txt ? "" : !mon ? `<span class="dc-ch-sy" data-sync="${esc(c.id)}" role="switch" aria-checked="false" title="Sincronizar este canal (só na área do Discord, sem ir para a Galeria)"></span>` : (minDc.soDc || []).includes(c.id) ? `<span class="dc-ch-sy on" data-sync="${esc(c.id)}" role="switch" aria-checked="true" title="Sincronizado só na área do Discord. Toque para parar"></span>` : '<i class="dc-ch-img" title="O N34 importa as imagens deste canal para a Galeria e para o Discord"></i>'}</button>`; };
   const catIds = new Set(cats.map(c => c.id)), soltos = todos.filter(c => c.tipo !== 4 && (!c.pai || !catIds.has(c.pai)) && [0, 5, 2, 13, 15].includes(c.tipo)).sort((a, b) => a.pos - b.pos);
   box.innerHTML = soltos.map(item).join("") + cats.map(k => { const f = filhos(k.id); if (!f.length) return ""; const fe = minComp.fechadas.has(k.id); return `<div class="dc-cat-h${fe ? " fe" : ""}" data-cat="${esc(k.id)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>${esc(k.nome)}</span></div>` + (fe ? f.filter(c => c.id === minComp.canal) : f).map(item).join(""); }).join("");
   const u = $("dcUser"); u.hidden = !minBot;
   if (minBot) { $("dcUserNome").textContent = minBot.nome; $("dcUserAv").innerHTML = (minBot.av ? `<img src="${esc(minBot.av)}" alt="" onerror="this.remove()">` : "") + `<span>${esc((minBot.nome[0] || "B").toUpperCase())}</span>`; }
 }
+/* escolher canais para sincronizar: as imagens ficam só na área do Discord (não entram na Galeria) */
+async function minCanalSync(id) {
+  if (!minDc.tok || !/^\d+$/.test(String(id))) return;
+  minDc.soDc = minDc.soDc || [];
+  const nome = minCanalNome(id) || "canal";
+  if (minDc.soDc.includes(id)) {                              // parar de sincronizar (o que já foi guardado continua no Discord)
+    minDc.soDc = minDc.soDc.filter(x => x !== id); minDc.ids = minDc.ids.filter(x => x !== id); minDcSalva();
+    toast("Parou de sincronizar #" + nome);
+  } else if (!minDc.ids.includes(id)) {
+    minDc.ids.push(id); minDc.soDc.push(id); minDcSalva();
+    toast("Sincronizando #" + nome + " só na área do Discord");
+    (async () => {
+      for (let k = 0; k < 40 && minDcSincAndando; k++) await minDcEspera(500);
+      if (!minDc.ids.includes(id)) return;
+      await minDcSincroniza(); if (minVisivel()) minRender();
+    })().catch(() => {});
+  } else return;                                              // canal da Galeria: a escolha dele fica no formulário de conexão
+  minSideRender(); try { minDcStatus(); } catch {} if (minVisivel()) minRender();
+}
 $("dcChs").addEventListener("click", e => {
+  const sy = e.target.closest(".dc-ch-sy"); if (sy) { e.stopPropagation(); minCanalSync(sy.dataset.sync); return; }
   const k = e.target.closest(".dc-cat-h"); if (k) { const id = k.dataset.cat; minComp.fechadas.has(id) ? minComp.fechadas.delete(id) : minComp.fechadas.add(id); minSideRender(); return; }
   const b = e.target.closest(".dc-ch"); if (!b || b.disabled) return;
   minComp.canal = b.dataset.id; minDc.compCanal = b.dataset.id; minDcSalva();
@@ -6650,17 +6722,44 @@ $("reyLogToggle").onclick = () => minRey(minLogCfg().on ? "/logs desligar" : "/l
 const MIN_DC_MS = 4000, MIN_GW = "wss://gateway.discord.gg/?v=10&encoding=json", MIN_INTENTS = 33281;   /* servidores + mensagens + conteúdo das mensagens */
 const minDc = { tok: "", ids: [], on: false, cur: {}, ant: {}, fim: {} };
 try { Object.assign(minDc, JSON.parse(localStorage.getItem("n34_min_dc") || "{}")); } catch {}
+let minDcUltSync = 0, minDcRetT = null, minDcTentS = 0;   /* última sincronização sem erro, nova tentativa agendada, nº de tentativas seguidas */
 let minDcT = null, minDcFila = Promise.resolve(), minDcErro = "", minDcUlt = 0, minDcHist = false, minDcMsg = "", minDcInfo = "", minDcModo = "", minDcRecon = false;
 const minDcFalhou = new Set();
+/* fila de vídeos (guardada no aparelho): o vídeo só sai dela depois de guardado, então uma falha, uma queda de internet ou fechar a página não perdem mais o vídeo */
+let minPend = []; try { minPend = JSON.parse(localStorage.getItem("n34_min_pend") || "[]") || []; } catch {}
+const minPendSalva = () => { try { if (minPend.length > 5000) minPend = minPend.filter(x => x.rod).concat(minPend.filter(x => !x.rod).slice(-4900)); localStorage.setItem("n34_min_pend", JSON.stringify(minPend.map(x => ({ ch: x.ch, mid: x.mid, did: x.did, n: x.n || 0 })))); } catch {} };
+let minVidRoda = 0, minVidNovos = 0;
 const minDcP = { ativo: false, t0: 0, imgs: 0, lidas: 0, novos: 0, canais: {}, alvo: 0, feitas: 0, ult: 0, dup: 0 };     /* andamento da importação, para o cartão */
 let minDcTentando = false, minDcPxT = null;
 const minSnowTs = id => Number(BigInt(id) >> 22n) + 1420070400000;                      /* id de mensagem -> data (ms) */
 const minGw = { ws: null, hb: null, hbT: null, ack: true, seq: null, sid: null, url: null, parar: false, tent: 0, retT: null, tmo: null, avalT: null, espera: null, vistos: new Set(), guildas: 0, esperados: 0 };
 const minDcSalva = () => { try { localStorage.setItem("n34_min_dc", JSON.stringify(minDc)); } catch {} };
 const minDcCmp = (a, b) => { const x = BigInt(a), y = BigInt(b); return x < y ? -1 : x > y ? 1 : 0; };
+const minDcEhVid = a => !a.emb && (/^video\//.test(a.content_type || "") || /\.(mp4|webm|mov|m4v)$/i.test(a.filename || ""));
+const MIN_VID_MAX = 200 * 1048576;                         // vídeos acima disso não são guardados (o navegador teria que segurar tudo na memória)
+function minVidThumb(blob) {                               // quadro do vídeo (miniatura para a grade e o poster do chat)
+  return new Promise(ok => {
+    const v = document.createElement("video"), u = URL.createObjectURL(blob); let fim = false, t = null;
+    const fecha = r => { if (fim) return; fim = true; clearTimeout(t); try { v.removeAttribute("src"); v.load(); } catch {} URL.revokeObjectURL(u); ok(r); };
+    t = setTimeout(() => fecha(null), 8000);
+    v.muted = true; v.preload = "metadata"; v.playsInline = true;
+    v.onerror = () => fecha(null);
+    v.onloadedmetadata = () => { try { v.currentTime = Math.min(0.5, (v.duration || 1) / 4); } catch { fecha(null); } };
+    v.onseeked = async () => {
+      try {
+        const vw = v.videoWidth, vh = v.videoHeight; if (!vw || !vh) return fecha(null);
+        const e = Math.min(1, 320 / vw, 480 / vh), c = document.createElement("canvas"); c.width = Math.max(1, Math.round(vw * e)); c.height = Math.max(1, Math.round(vh * e));
+        c.getContext("2d").drawImage(v, 0, 0, c.width, c.height);
+        fecha(await minBlob(c, "image/webp", 0.72));
+      } catch { fecha(null); }
+    };
+    v.src = u;
+  });
+}
 const minDcEhImg = a => a.emb || /^image\//.test(a.content_type || "") || /\.(jpe?g|png|webp|gif|avif|bmp)$/i.test(a.filename || "");
 const minDcEnfileirar = fn => { const p = minDcFila.then(fn); minDcFila = p.catch(() => {}); return p; };
 const minDcEspera = ms => new Promise(ok => setTimeout(ok, ms));
+const minSinalTempo = ms => (window.AbortSignal && AbortSignal.timeout) ? AbortSignal.timeout(ms) : undefined;   /* corta pedidos que travam: a fila das mensagens é uma só e um pedido parado seguraria todas as outras */
 
 /* Tudo que pode virar imagem numa mensagem: anexos, mensagens ENCAMINHADAS (snapshots) e imagens que chegam como embed
    (link colado, preview de site/rede social). Cada item ganha um id estável para não importar duas vezes. */
@@ -6685,7 +6784,7 @@ function minDcAnexos(m) {
 async function minDcApi(caminho) {
   for (let t = 0; t < 8; t++) {
     let r;
-    try { r = await fetch((minDc.px || "https://discord.com") + "/api/v10" + caminho, { headers: { Authorization: "Bot " + minDc.tok } }); }
+    try { r = await fetch((minDc.px || "https://discord.com") + "/api/v10" + caminho, { headers: { Authorization: "Bot " + minDc.tok }, signal: minSinalTempo(45000) }); }
     catch { throw Object.assign(new Error("Sem conexão com o Discord (internet, VPN ou bloqueador de anúncios)."), { rede: true }); }
     if (r.status === 429) {
       let w = 2, json = true; try { w = (await r.json()).retry_after || 2; } catch { json = false; }
@@ -6701,11 +6800,26 @@ async function minDcApi(caminho) {
   }
   throw new Error("O Discord limitou as consultas. Tente de novo em instantes.");
 }
+async function minBaixarU(u, parada, teto) {              // baixa lendo aos poucos: só desiste se ficar PARADO por "parada" ms (ou passar do teto)
+  const ac = new AbortController(); let tm = null;
+  const arma = () => { clearTimeout(tm); tm = setTimeout(() => ac.abort(), parada); };
+  const fim = setTimeout(() => ac.abort(), teto);
+  arma();
+  try {
+    const r = await fetch(u, { signal: ac.signal });
+    if (!r.ok) return null;
+    if (!r.body || !r.body.getReader) return await r.blob();
+    const rd = r.body.getReader(), partes = [];
+    for (;;) { const { done, value } = await rd.read(); if (done) break; partes.push(value); arma(); }
+    return new Blob(partes, { type: r.headers.get("Content-Type") || "" });
+  } catch { return null; } finally { clearTimeout(tm); clearTimeout(fim); }
+}
 async function minDcBaixar(a) {
-  const rotas = [a.url, a.proxy_url]; if (minDc.px && !a.emb && a.url) rotas.push(minDc.px + "/img?u=" + encodeURIComponent(a.url));   // último recurso: pelo proxy do usuário
+  const vid = minDcEhVid(a), rotas = [a.url, a.proxy_url]; if (minDc.px && !a.emb && a.url) rotas.push(minDc.px + "/img?u=" + encodeURIComponent(a.url));   // último recurso: pelo proxy do usuário
   for (const u of rotas) {
     if (!u) continue;
-    try { const r = await fetch(u); if (r.ok) return await r.blob(); } catch {}
+    const b = await minBaixarU(u, 30000, vid ? 900000 : 120000);   // parado 30 s = desiste desta rota; teto de 15 min (vídeo) ou 2 min (imagem)
+    if (b) return b;
   }
   throw new Error("Não consegui baixar " + (a.filename || "a imagem") + " (o navegador bloqueou o download do Discord).");
 }
@@ -6727,57 +6841,141 @@ function minDcAutorOk(m) {                                   // "Só importar de
 /* msgs em ordem cronológica crescente. dir "novo": entram no fim; "antigo": entram antes das que já existem. */
 async function minDcImportar(msgs, ch) {
   await minCarregar();
-  const alvo = [], remendar = [];
-  for (const m of msgs) minDcAnexos(m).forEach((a, ai) => {
-    if (!minDcAutorOk(m)) return;
-    if (minDids.has(a.id)) { const ex = minPorDid.get(a.id); if (ex && !ex.au && m.author) { Object.assign(ex, minMeta(m)); remendar.push(ex); } return; }   // já guardada: só completa quem enviou
-    if (minDcEhImg(a) && !minDcFalhou.has(a.id)) alvo.push({ m, a, ai });
-  });
+  const alvo = [], remendar = [], textos = []; let novosVid = 0;
+  const TIPOS_MSG = [0, 19, 20, 23];                       // mensagem normal, resposta e comandos (avisos de sistema ficam de fora)
+  for (const m of msgs) {
+    const anx = minDcAnexos(m); let importavel = false;
+    anx.forEach((a, ai) => {
+      if (!minDcAutorOk(m)) return;
+      const eImg = minDcEhImg(a), eVid = !eImg && minDcEhVid(a);
+      if (eImg || eVid) importavel = true;
+      if (minDids.has(a.id)) { const ex = minPorDid.get(a.id); if (ex && !ex.au && m.author) { Object.assign(ex, minMeta(m)); remendar.push(ex); } return; }   // já guardada: só completa quem enviou
+      if (eImg && !minDcFalhou.has(a.id)) alvo.push({ m, a, ai });
+      else if (eVid && !minPend.some(x => x.did === a.id)) { minPend.push({ ch, mid: m.id, did: a.id, n: 0, ts: Date.now(), m }); novosVid++; }
+    });
+    if (importavel || !minDcAutorOk(m) || minMsgIds.has(m.id) || (m.type !== undefined && !TIPOS_MSG.includes(m.type))) continue;
+    let txt = (m.content || "").trim();                                   // mensagem sem imagem nem vídeo: guarda o texto para aparecer no chat
+    if (!txt && m.embeds && m.embeds[0]) txt = [m.embeds[0].title, m.embeds[0].description].filter(Boolean).join(" — ");
+    if (!txt && m.message_snapshots) txt = m.message_snapshots.map(sn => ((sn && sn.message && sn.message.content) || "").trim()).filter(Boolean).join("\n");
+    if (!txt) continue;
+    textos.push({ id: "m" + m.id, kind: "msg", t: Date.parse(m.timestamp) || Date.now(), ch, ...minMeta(m), txt: txt.slice(0, 2000) });
+  }
   if (remendar.length) { try { await minTx("readwrite", st => remendar.forEach(it => st.put(it))); } catch {} if (minVisivel()) minRender(); }
+  if (textos.length) {
+    try { await minTxM("readwrite", st => textos.forEach(x => st.put(x))); } catch (e) { textos.length = 0; }
+    for (const x of textos) { minMsgs.push(x); minMsgIds.add(x.mid); }
+    minDcP.msgs = (minDcP.msgs || 0) + textos.length;
+    if (textos.length) { minChatSig = ""; if (minVisivel()) minRender(); }
+  }
+  if (novosVid) { minPendSalva(); setTimeout(minVidTrabalho, 50); }       // vídeos: baixam em segundo plano, sem segurar as mensagens
   if (!alvo.length) return 0;
   minDcP.alvo += alvo.length;
-  let ord = minItens.reduce((x, i) => Math.max(x, i.ord), 0), novos = 0, prox = 0, fatal = null;
-  const trabalha = async () => {                          // 3 imagens ao mesmo tempo (baixar + reduzir); a ordem final vem da data da mensagem
-    while (prox < alvo.length && !fatal) {
-      const { m, a, ai } = alvo[prox++]; let rsv = null;
-      try {
-        const blob = await minDcBaixar(a);
-        const h = await minHash(blob);
-        if (h && minHashes.has(h)) minDcRepetida(a.id);                         // mesma imagem já guardada (ou sendo guardada agora)
-        else {
-          if (h) { minHashes.set(h, "?"); rsv = h; }
-          const file = new File([blob], a.filename || "imagem", { type: blob.type || a.content_type || "image/jpeg" });
-          const r = await minComprimir(file);
-          const hf = r.blob === file ? h : await minHash(r.blob);
-          if (hf && hf !== h && minHashes.has(hf)) { minDcRepetida(a.id); if (h) minHashes.set(h, minHashes.get(hf)); }
-          else {
-            const it = { id: minId(), name: r.name, blob: r.blob, th: r.th || null, orig: file.size, size: r.blob.size, ord: ++ord, ai, t: Date.parse(m.timestamp) || Date.now(), did: a.id, ch, h, hf, ...minMeta(m), ...(minFavQuer(a.id, h) ? { fav: true } : {}) };
-            await minTx("readwrite", s => s.put(it));
-            minItens.push(it); minDids.add(a.id); novos++;
-            if (h) minHashes.set(h, it.id); if (hf) minHashes.set(hf, it.id);
+  let ord = minItens.reduce((x, i) => Math.max(x, i.ord), 0), novos = 0, fatal = null;
+  const roda = async (lista, n) => {                      // imagens: 3 ao mesmo tempo. Vídeos: 1 por vez (são pesados). A ordem final vem da data da mensagem
+    let prox = 0;
+    const trabalha = async () => {
+      while (prox < lista.length && !fatal) {
+        const { m, a, ai } = lista[prox++]; let rsv = null, vid = false;
+        try {
+          {
+            const blob = await minDcBaixar(a);
+            const h = await minHash(blob);
+            if (h && minHashes.has(h)) minDcRepetida(a.id);                         // mesma imagem já guardada (ou sendo guardada agora)
+            else {
+              if (h) { minHashes.set(h, "?"); rsv = h; }
+              const file = new File([blob], a.filename || "imagem", { type: blob.type || a.content_type || "image/jpeg" });
+              let r = await minComprimir(file);
+              const hf = r.blob === file ? h : await minHash(r.blob);
+              if (hf && hf !== h && minHashes.has(hf)) { minDcRepetida(a.id); if (h) minHashes.set(h, minHashes.get(hf)); }
+              else {
+                const it = { id: minId(), name: r.name, blob: r.blob, th: r.th || null, orig: file.size, size: r.blob.size, ord: ++ord, ai, t: Date.parse(m.timestamp) || Date.now(), did: a.id, ch, h, hf, ...minMeta(m), ...(minFavQuer(a.id, h) ? { fav: true } : {}) };
+                try { await minTx("readwrite", s => s.put(it)); }
+                catch (er) {                                                      // original grande não coube: guarda uma versão comprimida
+                  if (!r.grande) throw er;
+                  r = await minComprimir(file, true);
+                  Object.assign(it, { name: r.name, blob: r.blob, th: r.th || null, size: r.blob.size, hf: r.blob === file ? h : await minHash(r.blob) });
+                  await minTx("readwrite", s => s.put(it));
+                }
+                minItens.push(it); minDids.add(a.id); novos++;
+                if (h) minHashes.set(h, it.id); if (it.hf) minHashes.set(it.hf, it.id);
+              }
+              rsv = null;
+            }
           }
-          rsv = null;
+        } catch (e) {
+          if (rsv && minHashes.get(rsv) === "?") minHashes.delete(rsv);
+          minDcFalhou.add(a.id);
+          if (e && (e.name === "QuotaExceededError" || /quota/i.test(String(e.message)))) fatal = new Error("Sem espaço no navegador para guardar mais " + (vid ? "vídeos" : "imagens") + ".");
+          else minDcMsg = (e && e.message) || (vid ? "Um vídeo falhou." : "Uma imagem falhou.");
         }
-      } catch (e) {
-        if (rsv && minHashes.get(rsv) === "?") minHashes.delete(rsv);
-        minDcFalhou.add(a.id);
-        if (e && (e.name === "QuotaExceededError" || /quota/i.test(String(e.message)))) fatal = new Error("Sem espaço no navegador para guardar mais imagens.");
-        else minDcMsg = (e && e.message) || "Uma imagem falhou.";
+        minDcP.feitas++; if (Date.now() - minDcP.ult > 500) { minDcP.ult = Date.now(); minDcStatus(); }   // andamento ao vivo no cartão
       }
-      minDcP.feitas++; if (Date.now() - minDcP.ult > 500) { minDcP.ult = Date.now(); minDcStatus(); }   // andamento ao vivo no cartão
-    }
+    };
+    await Promise.all(Array.from({ length: Math.min(n, lista.length) }, trabalha));
   };
-  await Promise.all(Array.from({ length: Math.min(3, alvo.length) }, trabalha));
+  await roda(alvo, 3);
   if (fatal) throw fatal;
   minDcP.novos += novos; minDupSalva();
   if (novos && minVisivel()) minRender();
   return novos;
 }
+async function minVidGuardar(m, a, ch) {
+  const grande = () => Object.assign(new Error((a.filename || "Vídeo") + " passa de " + minTam(MIN_VID_MAX) + " e não foi guardado."), { def: true });
+  if ((a.size || 0) > MIN_VID_MAX) throw grande();
+  const bruto = await minDcBaixar(a);
+  if (bruto.size > MIN_VID_MAX) throw grande();
+  const tipo = /^video\//.test(bruto.type) ? bruto.type : /^video\//.test(a.content_type || "") ? a.content_type : "video/mp4";
+  const blob = bruto.type === tipo ? bruto : new Blob([bruto], { type: tipo });
+  const h = blob.size <= 80 * 1048576 ? await minHash(blob) : null;
+  if (minDids.has(a.id)) return;
+  if (h && minHashes.has(h)) { minDcRepetida(a.id); minDupSalva(); return; }
+  const th = await minVidThumb(blob);
+  const ord = minItens.reduce((x, i) => Math.max(x, i.ord), 0) + 1;
+  const it = { id: minId(), kind: "video", name: a.filename || "video.mp4", blob, th: th || null, orig: blob.size, size: blob.size, ord, ai: 0, t: Date.parse(m.timestamp) || Date.now(), did: a.id, ch, h, hf: h, ...minMeta(m), ...(minFavQuer(a.id, h) ? { fav: true } : {}) };
+  await minTx("readwrite", s => s.put(it));
+  minItens.push(it); minDids.add(a.id); if (h) minHashes.set(h, it.id);
+  minDcP.novos++; minVidNovos++; minChatSig = ""; if (minVisivel()) minRender();
+}
+async function minVidTrabalho() {                           // 2 vídeos por vez; falhou? tenta de novo depois (30 s, 2 min, 4,5 min... até 6 vezes)
+  if (minVidRoda || !minDc.tok || !minDc.on || !minPend.length) return;
+  minVidRoda = 2;
+  try { await minCarregar(); } catch { minVidRoda = 0; return; }
+  const lace = async () => {
+    for (;;) {
+      const j = minPend.find(x => !x.rod && (!x.ate || x.ate <= Date.now()));
+      if (!j || !minDc.on) return;
+      j.rod = true; let fim = false, parar = false;
+      try {
+        if (minDids.has(j.did)) fim = true;
+        else {
+          let m = j.m && Date.now() - (j.ts || 0) < 3600e3 ? j.m : null;   // links do Discord vencem: depois de 1 h busca a mensagem de novo
+          if (!m) { const r = await minDcApi("/channels/" + j.ch + "/messages?around=" + j.mid + "&limit=1"); m = (r || []).find(x => x.id === j.mid) || null; }
+          const a = m && minDcAnexos(m).find(x => x.id === j.did);
+          if (!a) fim = true;                                              // mensagem ou vídeo apagado no Discord
+          else { await minVidGuardar(m, a, j.ch); fim = true; }
+        }
+      } catch (e) {
+        if (e && (e.name === "QuotaExceededError" || /quota/i.test(String(e.message)))) { minDcMsg = "Sem espaço no navegador para guardar mais vídeos."; j.ate = Date.now() + 300000; parar = true; }
+        else { j.n = (j.n || 0) + 1; j.m = null; j.ate = Date.now() + Math.min(900000, 30000 * j.n * j.n); minDcMsg = (e && e.message) || "Um vídeo falhou."; if ((e && e.def) || j.n >= 6) fim = true; }
+      } finally {
+        j.rod = false; delete j.m; if (fim) { const k = minPend.indexOf(j); if (k >= 0) minPend.splice(k, 1); } minPendSalva();
+        try { minDcStatus(); } catch {}
+      }
+      if (parar) return;
+    }
+  };
+  try { await Promise.all([lace(), lace()]); }
+  finally {
+    minVidRoda = 0;
+    if (minVidNovos) { toast(minVidNovos + (minVidNovos === 1 ? " vídeo importado do Discord" : " vídeos importados do Discord")); minVidNovos = 0; }
+    try { minDcStatus(); } catch {}
+  }
+}
 async function minDcNovaMsg(d) {
   const n = await minDcImportar([d], d.channel_id);
   if (!minDcSync.has(d.channel_id) && minDcOk.has(d.channel_id) && minDc.cur[d.channel_id] && minDcCmp(d.id, minDc.cur[d.channel_id]) > 0) { minDc.cur[d.channel_id] = d.id; minDcSalva(); }   // só avança o marcador quando o canal já está em dia
   minDcUlt = Date.now(); minDcStatus();
-  if (n) toast(n + (n === 1 ? " imagem nova do Discord" : " imagens novas do Discord"));
+  if (n) toast(n + (n === 1 ? " item novo do Discord" : " itens novos do Discord"));
 }
 
 /* percorre o canal pela API, da mensagem mais antiga ainda não lida até a mais nova (retoma de onde parou) */
@@ -6816,19 +7014,31 @@ async function minDcSincroniza() {
   minDcSincAndando = true;
   try { await minCarregar(); } catch {}
   if (minDc.metaV !== 1) { if (minItens.some(i => !i.au)) { for (const ch of minDc.ids) minDc.cur[ch] = "0"; minDcMeta = true; } else { minDc.metaV = 1; minDcSalva(); } }
+  if (minDc.vmV !== 1 && minDc.ids.length) { minDcVM = true; if (minDc.vmR !== 1) { for (const ch of minDc.ids) minDc.cur[ch] = "0"; minDc.vmR = 1; minDcSalva(); } }   // uma vez: relê o histórico para trazer os vídeos e as mensagens (imagens já guardadas não são baixadas de novo)
   let total = 0, lidas = 0, erro = null;
-  Object.assign(minDcP, { ativo: true, t0: Date.now(), imgs: 0, lidas: 0, canais: {}, alvo: 0, feitas: 0, dup: 0 }); setTimeout(minDcStatus, 1700);
+  Object.assign(minDcP, { ativo: true, t0: Date.now(), imgs: 0, lidas: 0, canais: {}, alvo: 0, feitas: 0, dup: 0, msgs: 0 }); setTimeout(minDcStatus, 1700);
   const prog = (n, m) => { total += n; lidas += m; minDcP.imgs = total; minDcP.lidas = lidas; minDcStatus(); };
   try {
-    for (const ch of minDc.ids) await minDcCanal(ch, prog);
-    minDcInfo = total || minDcP.dup ? "Pronto: " + total + (total === 1 ? " imagem importada" : " imagens importadas") + " do canal, em ordem de data" + (minDcP.dup ? " (" + minDcP.dup + (minDcP.dup === 1 ? " repetida ignorada" : " repetidas ignoradas") + ")" : "") + "." : "";
-    if (total) toast(total + (total === 1 ? " imagem importada do Discord" : " imagens importadas do Discord"));
+    let primeiro = null;
+    for (const ch of minDc.ids) {
+      try { await minDcCanal(ch, prog); }
+      catch (e) { if (!primeiro) primeiro = e || new Error("Erro ao consultar o Discord."); if (e && (e.rede || /Token do bot inválido/.test(e.message || ""))) break; }   // erro em um canal: segue para os outros
+    }
+    if (primeiro) throw primeiro;
+    minDcUltSync = Date.now(); minDcTentS = 0;
+    minDcInfo = total || minDcP.dup || minDcP.msgs ? "Pronto: " + total + (total === 1 ? " imagem ou vídeo importado" : " imagens e vídeos importados") + (minDcP.msgs ? " e " + minDcP.msgs + (minDcP.msgs === 1 ? " mensagem" : " mensagens") : "") + " do canal, em ordem de data" + (minDcP.dup ? " (" + minDcP.dup + (minDcP.dup === 1 ? " repetida ignorada" : " repetidas ignoradas") + ")" : "") + "." : "";
+    if (total || minDcP.msgs) toast([total ? total + (total === 1 ? " item" : " itens") : "", minDcP.msgs ? minDcP.msgs + (minDcP.msgs === 1 ? " mensagem" : " mensagens") : ""].filter(Boolean).join(" e ") + " do Discord");
   } catch (e) {
     erro = e || new Error("Erro ao consultar o Discord.");
     minDcInfo = minDcModo === "rest" ? "" : (e && e.rede ? (minDc.px ? "O proxy não respondeu. Confira o endereço e se o worker está publicado. As novas continuam entrando ao vivo." : "O navegador não consegue ler o histórico direto no Discord, por isso as imagens antigas não vieram. As novas continuam entrando ao vivo. Para trazer as antigas, use o proxy gratuito logo abaixo.") : ((e && e.message) || ""));
   }
+  if (!erro && minDcVM) { minDc.vmV = 1; minDcSalva(); minDcVM = false; if (minVisivel()) { minChatSig = ""; minRender(); } }
   if (!erro && minDcMeta) { minDc.metaV = 1; minDcSalva(); minDcMeta = false; if (minVisivel()) minRender(); }
   minDcSincAndando = false; minDcP.ativo = false; minDcUlt = Date.now(); minDcStatus();
+  setTimeout(minVidTrabalho, 100);                                                                                                     // vídeos que ficaram na fila (falha anterior, página fechada)
+  if (erro && minDc.on && minDcModo === "ws" && !minDcRetT && !(erro.message && /Token do bot inválido/.test(erro.message))) {   // ao vivo continua; o histórico tenta de novo sozinho (30 s, 1 min, 2 min... até 5 min)
+    minDcTentS++; minDcRetT = setTimeout(() => { minDcRetT = null; if (minDc.on && minDcModo === "ws") minDcSincroniza(); }, Math.min(300000, 30000 * Math.pow(2, Math.min(4, minDcTentS - 1))));
+  }
   if (!erro && minDcInfo) setTimeout(() => { if (!minDcSincAndando && !minDcErro) { minDcInfo = ""; minDcStatus(); } }, 20000);
   return { novos: total, erro };
 }
@@ -6892,8 +7102,8 @@ function minGwEvento(t, d) {
   else if (t === "GUILD_CREATE") {
     (d.channels || []).concat(d.threads || []).forEach(c => { minGw.vistos.add(c.id); if (c.name && minDc.ids.includes(c.id)) { minDc.nomes = minDc.nomes || {}; if (minDc.nomes[c.id] !== c.name) { minDc.nomes[c.id] = c.name; minDcSalva(); } } }); minGw.guildas++; minServCapta(d);
     if (minGw.espera && minGw.guildas >= minGw.esperados) minGwAvalia();
-  } else if ((t === "MESSAGE_CREATE" || t === "MESSAGE_UPDATE") && minDc.ids.includes(d.channel_id) && minDcAnexos(d).length) {
-    minDcEnfileirar(() => minDcNovaMsg(d)).catch(e => { minDcErro = (e && e.message) || "Erro ao guardar a imagem."; minDcStatus(); });
+  } else if ((t === "MESSAGE_CREATE" || t === "MESSAGE_UPDATE") && minDc.ids.includes(d.channel_id) && (minDcAnexos(d).length || (d.content || "").trim() || (d.embeds && d.embeds.length) || (d.message_snapshots && d.message_snapshots.length))) {
+    minDcEnfileirar(() => minDcNovaMsg(d)).catch(e => { minDcErro = (e && e.message) || "Erro ao guardar a mensagem."; minDcStatus(); });
   }
 }
 function minGwQueda(code, abriu) {
@@ -6909,13 +7119,14 @@ function minGwAbrir(retomar) {
   clearTimeout(minGw.retT); minGwLimpa();
   if (minGw.ws) { const o = minGw.ws; minGw.ws = null; try { o.close(); } catch {} }
   const resume = !!(retomar && minGw.sid && minGw.url);
-  let ws, abriu = false;
+  let ws, abriu = false; minGw.ult = minGw.abertoEm = Date.now();
   try { ws = new WebSocket(resume ? minGw.url : MIN_GW); } catch { minGwQueda(1006, false); return; }
   minGw.ws = ws;
   const identificar = () => { minGw.vistos = new Set(); minGw.guildas = 0; ws.send(minGwIdent()); };
   ws.onopen = () => { abriu = true; };
   ws.onmessage = ev => {
     let m; try { m = JSON.parse(ev.data); } catch { return; }
+    minGw.ult = Date.now();
     if (m.s != null) minGw.seq = m.s;
     if (m.op === 10) {
       minGwBatidas(m.d.heartbeat_interval);
@@ -7009,20 +7220,21 @@ function minDcStatus() {
   const tag = $("minDcPxTag"); tag.hidden = !minDc.px && !minDcPxT; tag.title = minDc.px || "";
   tag.className = "mdc-pxtag" + (minDcPxT ? (minDcPxT.estado === "err" ? " err" : minDcPxT.estado === "wait" ? " wait" : "") : "");
   tag.innerHTML = (minDcPxT && minDcPxT.estado === "err" ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>') + (minDcPxT ? minDcPxT.txt : "Configurado");
-  $("minDcForm").hidden = lig; $("minDcConn").hidden = !lig; $("minDcConnIds").textContent = minDc.ids.join(", ");
+  $("minDcForm").hidden = lig; $("minDcConn").hidden = !lig; { const so = (minDc.soDc || []).length; $("minDcConnIds").textContent = minDc.ids.filter(x => !(minDc.soDc || []).includes(x)).join(", ") + (so ? (minDc.ids.length > so ? " · " : "") + "+" + so + (so === 1 ? " canal só no Discord" : " canais só no Discord") : ""); }
   $("minDcLiga").hidden = lig; $("minDcDesl").hidden = !(lig || minDc.tok);
   const st = $("minDcSt"); st.className = "mdc-msg" + (minDcErro ? " err" : "");
   const base = !lig ? (conectando ? "Conectando ao Discord…" : "") : minDcRecon ? "Conexão caiu, reconectando…" : !minDcModo ? "Conectando ao Discord…"
     : minDcModo === "ws" ? ""
     : "Conectado (consulta a cada " + (MIN_DC_MS / 1000) + " s enquanto o N34 está aberto).";
   st.textContent = minDcErro ? minDcErro + (lig && minDcModo === "rest" ? " Tentando de novo em alguns segundos." : "")
-    : base + (minDcInfo ? " " + minDcInfo : "") + (minDcMsg ? " Aviso: " + minDcMsg : "");
+    : base + (minDcInfo ? " " + minDcInfo : "") + (minPend.length ? " Vídeos na fila: " + minPend.length + "." : "") + (minDcMsg ? " Aviso: " + minDcMsg : "");
 }
 
 $("minDcLiga").onclick = async () => {
   const tok = $("minDcTok").value.trim().replace(/^Bot\s+/i, ""), ids = [...new Set($("minDcCanal").value.split(/[\s,;]+/).filter(x => /^\d{15,25}$/.test(x)))];
   if (!tok || !ids.length) { minDcErro = "Preencha o token do bot e pelo menos um ID de canal (só números)."; minDcStatus(); return; }
-  Object.assign(minDc, { tok, ids, on: false });                       // mantém o marcador: reconectar só lê o que for novo
+  const so = (minDc.soDc || []).filter(x => !ids.includes(x));   // canais escolhidos na barra lateral continuam sincronizando
+  Object.assign(minDc, { tok, ids: ids.concat(so), soDc: so, on: false });                       // mantém o marcador: reconectar só lê o que for novo
   minDcErro = ""; minDcMsg = ""; minDcInfo = ""; $("minDcLiga").disabled = true;
   minDcTentando = true; minDcStatus();
   try { await minDcIniciar(); }
@@ -7054,21 +7266,31 @@ $("minDcPxTesta").onclick = async () => {                 // testa se o proxy re
 $("minDcDesl").onclick = async () => {
   if (!await confirmar("Desconectar do Discord", "O N34 para de buscar imagens novas e esquece o token deste aparelho. As imagens já guardadas continuam aqui.", "Desconectar")) return;
   clearTimeout(minDcT); minDcT = null; minGwFecha();
-  Object.assign(minDc, { tok: "", ids: [], cur: {}, ant: {}, fim: {}, on: false }); minDcSalva();
+  Object.assign(minDc, { tok: "", ids: [], soDc: [], cur: {}, ant: {}, fim: {}, on: false }); minDcSalva();
   minDcModo = ""; $("minDcTok").value = ""; minDcErro = ""; minDcMsg = ""; minDcInfo = ""; minDcStatus();
 };
 const minDcRetoma = () => {
   if (!minDc.on || !minDc.tok || document.hidden) return;
   if (minDcModo === "rest") { if (!minDcT) minDcCiclo(); }
-  else if (minDcModo === "ws" && (!minGw.ws || minGw.ws.readyState > 1)) { minGw.parar = false; minGwAbrir(true); }
+  else if (minDcModo === "ws") {
+    if (!minGw.ws || minGw.ws.readyState > 1 || Date.now() - (minGw.ult || 0) > 90000) { minGw.parar = false; minGwAbrir(true); }   // caiu, ou ficou "zumbi" enquanto o aparelho dormia: reconecta
+    if (!minDcSincAndando && Date.now() - minDcUltSync > 60000) minDcSincroniza();                                                    // pega o que chegou enquanto estava parado
+  }
 };
+setInterval(() => {                                                                                                                  // vigia: a cada 1 min confere a conexão; a cada 5 min confere o histórico
+  minVidTrabalho();
+  if (!minDc.on || !minDc.tok || minDcModo !== "ws" || minGw.parar || minGw.espera) return;
+  const ws = minGw.ws, agora = Date.now();
+  if (!ws || ws.readyState > 1 || (ws.readyState === 0 && agora - (minGw.abertoEm || 0) > 30000) || (ws.readyState === 1 && agora - (minGw.ult || 0) > 120000)) { minGwAbrir(true); return; }
+  if (!minDcSincAndando && !minDcRetT && agora - minDcUltSync > 300000) minDcSincroniza();
+}, 60000);
 document.addEventListener("visibilitychange", minDcRetoma);
 addEventListener("online", minDcRetoma);
 if (minDc.on && minDc.tok && !minDc.feito) { minDc.feito = true; minDcSalva(); }
 if (minDc.px) $("minDcPx").value = minDc.px;
 $("minDcPxBox").open = !minDc.px && !minDc.ocultaPx;                                      // aberto só enquanto falta configurar
 $("minDcPxNao").onclick = () => { minDc.ocultaPx = true; minDcSalva(); minDcStatus(); toast("Dicas escondidas"); };
-if (minDc.tok) { $("minDcTok").value = minDc.tok; $("minDcCanal").value = minDc.ids.join(" "); }
+if (minDc.tok) { $("minDcTok").value = minDc.tok; $("minDcCanal").value = minDc.ids.filter(x => !(minDc.soDc || []).includes(x)).join(" "); }
 minDcStatus();
 if (minDc.on && minDc.tok) { $("minDcBox").open = false; minDcArranque(); }
 if (minVisivel()) minAbrirAba();
