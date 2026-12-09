@@ -1527,6 +1527,48 @@
   .dc-fim { position:absolute; left:50%; bottom:14px; transform:translateX(-50%); z-index:5; padding:8px 16px; border:0; border-radius:999px; background:linear-gradient(135deg,var(--accent2),var(--accent)); color:#fff; font-weight:600; font-size:.82rem; white-space:nowrap; box-shadow:0 4px 16px rgba(0,0,0,.45); cursor:pointer; }
   .dc-fim[hidden] { display:none; }
 
+  /* --- engrenagem e painel de configurações do cartão do Discord --- */
+  .mdc-gear { flex:none; display:grid; place-items:center; width:32px; height:32px; margin-left:auto; padding:0; border:1px solid var(--line); border-radius:50%; background:rgba(168,85,247,.10); color:var(--muted); cursor:pointer; transition:background .15s, color .15s, transform .25s; }
+  .mdc-gear + .mdc-seta { margin-left:4px; }
+  .mdc-gear svg { width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+  .mdc-gear:hover, .mdc-gear[aria-expanded="true"] { color:#fff; background:rgba(124,58,237,.7); border-color:var(--accent); }
+  .mdc-gear[aria-expanded="true"] svg { transform:rotate(60deg); }
+  .mdc-cfg { display:flex; flex-direction:column; gap:2px; padding:12px; border:1px solid var(--line); border-radius:12px; background:rgba(168,85,247,.07); }
+  .mdc-cfg[hidden] { display:none; }
+  .mdc-cfg-t { font-weight:700; color:#f1e7ff; margin-bottom:6px; }
+  .mdc-opt { position:relative; display:flex; align-items:center; justify-content:space-between; gap:14px; padding:10px 2px; border-top:1px solid var(--line); cursor:pointer; }
+  .mdc-cfg-t + .mdc-opt { border-top:0; }
+  .mdc-opt b { display:block; font-weight:600; font-size:.92rem; color:#f1e7ff; }
+  .mdc-opt small { display:block; margin-top:2px; font-size:.76rem; line-height:1.4; color:var(--muted); }
+  .mdc-acao { cursor:default; }
+  .mdc-acao .ghost { flex:none; text-transform:none; }
+  .mdc-opt input { position:absolute; opacity:0; width:1px; height:1px; }
+  .mdc-sw { flex:none; position:relative; width:42px; height:24px; border-radius:99px; background:rgba(120,100,160,.45); transition:background .18s; }
+  .mdc-sw::after { content:""; position:absolute; top:3px; left:3px; width:18px; height:18px; border-radius:50%; background:#fff; transition:transform .18s; }
+  .mdc-opt input:checked + .mdc-sw { background:linear-gradient(135deg,var(--accent2),var(--accent)); }
+  .mdc-opt input:checked + .mdc-sw::after { transform:translateX(18px); }
+  .mdc-opt input:focus-visible + .mdc-sw { outline:2px solid var(--accent); outline-offset:2px; }
+  /* --- GIF só se move quando aperta ▶ (igual aos vídeos) --- */
+  .gifchip { display:inline-flex; align-items:center; gap:6px; flex:none; min-height:36px; padding:0 12px; border:1px solid var(--line); border-radius:999px; background:rgba(40,20,70,.55); color:var(--muted); font-size:.8rem; font-weight:600; cursor:pointer; }
+  .gifchip svg { width:11px; height:11px; fill:currentColor; flex:none; }
+  .gifchip[aria-pressed="true"] { color:#fff; border-color:rgba(192,132,252,.6); background:linear-gradient(135deg,rgba(124,58,237,.75),rgba(168,85,247,.6)); }
+  .gif-play { position:absolute; left:50%; top:50%; z-index:3; transform:translate(-50%,-50%); display:grid; place-items:center; width:56px; height:56px; padding:0; border:0; border-radius:50%; background:rgba(20,8,36,.72); color:#fff; cursor:pointer; -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px); transition:background .15s; }
+  .gif-play[hidden] { display:none; }
+  .gif-play svg { width:22px; height:22px; fill:#fff; }
+  .gif-play .p2 { display:none; }
+  .gif-play:hover { background:rgba(124,58,237,.9); }
+  .tocando > .gif-play, .gif-play.tocando { left:10px; top:auto; bottom:10px; transform:none; width:34px; height:34px; opacity:.85; }
+  .tocando > .gif-play svg, .gif-play.tocando svg { width:14px; height:14px; }
+  .tocando > .gif-play .p1, .gif-play.tocando .p1 { display:none; }
+  .tocando > .gif-play .p2, .gif-play.tocando .p2 { display:block; }
+  .dcm-gif { cursor:pointer; }
+  .dcm-gif > img:not([src]) { visibility:hidden; width:220px; height:150px; }
+  .gcell .gth img.ok:not([src]) { visibility:hidden; }
+  /* vídeo que chegou só como link no canal */
+  .dcm-lv .dcm-lva { display:none; }
+  .dcm-lv.erro > video { display:none; }
+  .dcm-lv.erro { background:rgba(40,20,70,.55); }
+  .dcm-lv.erro .dcm-lva { display:grid; place-items:center; min-width:220px; min-height:80px; padding:14px; color:#c084fc; font-size:.9rem; line-height:1.4; text-decoration:none; text-align:center; }
   /* ===== Visualizador no estilo do Discord: SÓ quando aberto pelo formato Discord (classe .dc no #minView) ===== */
   .lb-autor, .lb-topo { display:none; }
   #minView.dc { padding:0; background:rgba(6,2,12,.93); }
@@ -2107,6 +2149,7 @@
           <span id="minDcPonto" class="mdc-dot" aria-hidden="true"></span>
           <span class="mdc-nome">Discord</span>
           <span id="minDcResumo" class="mdc-chip">desconectado</span>
+          <button type="button" id="minCfgBtn" class="mdc-gear" aria-label="Configurações do Discord" title="Configurações" aria-expanded="false" aria-controls="minCfgPainel"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
           <span class="mdc-seta" aria-hidden="true"></span>
         </span>
         <span id="minDcProg" class="mdc-prog" hidden>
@@ -2116,6 +2159,13 @@
         <span id="minDcFaixaErro" class="mdc-faixaerro" hidden></span>
       </summary>
       <div class="mdc-corpo">
+        <div id="minCfgPainel" class="mdc-cfg" hidden>
+          <div class="mdc-cfg-t">Configurações</div>
+          <label class="mdc-opt"><span><b>GIF só toca ao apertar ▶</b><small>Na Galeria, no chat e no visualizador o GIF fica parado, igual aos vídeos. Desligado, tocam sozinhos.</small></span><input type="checkbox" id="optGif"><i class="mdc-sw" aria-hidden="true"></i></label>
+          <label class="mdc-opt"><span><b>Tocar links de vídeo no chat</b><small>Mensagem que é só um link .mp4 vira um player, sem baixar o vídeo.</small></span><input type="checkbox" id="optLinks"><i class="mdc-sw" aria-hidden="true"></i></label>
+          <label class="mdc-opt"><span><b>Ignorar repetidas de outros canais</b><small>Pula, sem baixar, arquivo com mesmo nome e tamanho de um já guardado, e mostra o link de vídeo só na mensagem mais antiga.</small></span><input type="checkbox" id="optDup"><i class="mdc-sw" aria-hidden="true"></i></label>
+          <div class="mdc-opt mdc-acao"><span><b>Ressincronizar o canal selecionado</b><small id="optResyncTxt">Lê o histórico do canal de novo, do começo, e traz o que faltar. O que já está guardado não é baixado outra vez.</small></span><button type="button" id="optResync" class="ghost">Ressincronizar</button></div>
+        </div>
         <div id="minDcStats" class="mdc-stats" hidden>
           <div><b id="minDcSImg">0</b><span>imagens guardadas</span></div>
           <div><b id="minDcSNov">0</b><span>importadas agora</span></div>
@@ -2353,7 +2403,7 @@
 <div id="minView" hidden role="dialog" aria-modal="true" aria-label="Visualizar imagem">
   <button class="ghost" id="minVX" type="button" aria-label="Fechar" style="position:absolute;top:calc(10px + env(safe-area-inset-top,0px));right:10px;min-height:44px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <button class="vnav" id="minVPrev" type="button" aria-label="Anterior" style="left:6px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-  <div id="minVBody"><img id="minVImg" alt=""><video id="minVVid" controls playsinline preload="metadata" hidden></video></div>
+  <div id="minVBody"><img id="minVImg" alt=""><video id="minVVid" controls playsinline preload="metadata" hidden></video><button type="button" id="minVGif" class="gif-play" aria-label="Reproduzir GIF" hidden></button></div>
   <div class="lb-autor" id="lbAutor"><span class="lb-av" id="lbAv"></span><span class="lb-info"><b id="lbNome"></b><small id="lbHora"></small></span></div>
   <div class="lb-topo" id="lbTopo">
     <div class="lb-pilula" role="toolbar" aria-label="Ações da imagem">
@@ -5768,10 +5818,16 @@ async function minTxM(modo, fn) {                           // mensagens só de 
 async function minApagar(ids) {
   await minTx("readwrite", s => { ids.forEach(id => s.delete(id)); });
   const set = new Set(ids);
+  minGifLimpa(ids);
   minItens = minItens.filter(it => !set.has(it.id));
   minRefazDids();
 }
-function minRefazDids() { minDids = new Set(minItens.map(i => i.did).filter(Boolean).concat(minDupDids)); minPorDid = new Map(minItens.filter(i => i.did).map(i => [i.did, i])); }
+const minArqs = new Map();   /* "nome|tamanho original" dos anexos já guardados (de qualquer canal): repetida é pulada ANTES de baixar */
+const minArqChave = (nome, tam) => nome && tam > 0 ? String(nome).toLowerCase() + "|" + tam : "";
+function minRefazDids() {
+  minDids = new Set(minItens.map(i => i.did).filter(Boolean).concat(minDupDids)); minPorDid = new Map(minItens.filter(i => i.did).map(i => [i.did, i]));
+  minArqs.clear(); for (const it of minItens) { const k = minArqChave(it.on || it.name, it.orig); if (k) minArqs.set(k, it.id); }
+}
 async function minCarregar() {
   if (minCarregado) return;
   minItens = (await minTx("readonly", s => s.getAll())) || [];
@@ -5785,6 +5841,10 @@ async function minCarregar() {
   if (!minLegadoFeito) { minLegadoFeito = true; setTimeout(minHashLegado, 1200); }
 }
 /* ---- imagens repetidas: só entra uma cópia de cada imagem (mesmo conteúdo = mesma imagem) ---- */
+async function minHashAmostra(blob) {                      // vídeos grandes: tamanho + início, meio e fim (ler 200 MB inteiros pesaria demais)
+  const T = 3 * 1048576, n = blob.size, m = Math.floor(n / 2), h = await minHash(new Blob([n + ":", blob.slice(0, T), blob.slice(Math.max(0, m - T / 2), m + T / 2), blob.slice(Math.max(0, n - T))]));
+  return h ? "s" + h : null;
+}
 async function minHash(blob) {
   try {
     if (!(window.crypto && crypto.subtle)) return null;
@@ -5881,14 +5941,14 @@ async function minComprimir(file, forcar) {
 }
 
 function minCelula(it, i) {
-  const u = URL.createObjectURL(it.th || it.blob), m = !!(minSel && minSel.has(it.id)), vid = minTipo(it) === "video";
-  minUrls.push(u);
-  return `<div class="gcell${m ? " sel" : ""}" data-id="${esc(it.id)}"><button class="gth" data-i="${i}" type="button" aria-label="${minSel ? (m ? "Desmarcar" : "Marcar") : "Abrir"} ${vid ? "vídeo" : "imagem"} ${minPos.get(it.id) || i + 1}"${minSel ? ` aria-pressed="${m}"` : ""}>${vid && !it.th ? `<video src="${u}#t=0.1" preload="metadata" muted playsinline></video>` : `<img class="ok" src="${u}" alt="" decoding="async" loading="lazy">`}${minTipo(it) === "gif" ? '<span class="gbadge">GIF</span>' : ""}${vid ? '<span class="vidbadge"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z"/></svg>Vídeo</span>' : ""}<span class="gmeta"><span></span><span>${esc(minDataCurta(it.t))}</span></span></button>${minSel ? `<span class="gchk" aria-hidden="true">${m ? "✓" : ""}</span>` : `<button class="gfav${it.fav ? " on" : ""}" data-fid="${esc(it.id)}" data-i="${i}" type="button" aria-pressed="${!!it.fav}" aria-label="${it.fav ? "Tirar dos favoritos" : "Favoritar"}">${it.fav ? "★" : "☆"}</button><button class="gx" data-i="${i}" type="button" aria-label="Remover ${vid ? "vídeo" : "imagem"}">✕</button>`}</div>`;
+  const par = minGifParado(it), pr = par ? minGifPronto.get(it.id) : null, u = par ? (pr ? pr.u : "") : URL.createObjectURL(it.th || it.blob), m = !!(minSel && minSel.has(it.id)), vid = minTipo(it) === "video";
+  if (!par) minUrls.push(u);
+  return `<div class="gcell${m ? " sel" : ""}" data-id="${esc(it.id)}"><button class="gth" data-i="${i}" type="button" aria-label="${minSel ? (m ? "Desmarcar" : "Marcar") : "Abrir"} ${vid ? "vídeo" : "imagem"} ${minPos.get(it.id) || i + 1}"${minSel ? ` aria-pressed="${m}"` : ""}>${vid && !it.th ? `<video src="${u}#t=0.1" preload="metadata" muted playsinline></video>` : `<img class="ok"${u ? ` src="${u}"` : ` data-gifq="${esc(it.id)}"`} alt="" decoding="async" loading="lazy">`}${minTipo(it) === "gif" ? '<span class="gbadge">GIF</span>' : ""}${par ? '<span class="vidbadge"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z"/></svg></span>' : ""}${vid ? '<span class="vidbadge"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z"/></svg>Vídeo</span>' : ""}<span class="gmeta"><span></span><span>${esc(minDataCurta(it.t))}</span></span></button>${minSel ? `<span class="gchk" aria-hidden="true">${m ? "✓" : ""}</span>` : `<button class="gfav${it.fav ? " on" : ""}" data-fid="${esc(it.id)}" data-i="${i}" type="button" aria-pressed="${!!it.fav}" aria-label="${it.fav ? "Tirar dos favoritos" : "Favoritar"}">${it.fav ? "★" : "☆"}</button><button class="gx" data-i="${i}" type="button" aria-label="Remover ${vid ? "vídeo" : "imagem"}">✕</button>`}</div>`;
 }
 function minMaisCards() {                                  // mostra mais miniaturas sem refazer a grade inteira
   const de = Math.min(minQtd, minLista.length); minQtd += MIN_PAG;
   const novos = minLista.slice(de, minQtd);
-  if (novos.length) $("minGrid").insertAdjacentHTML("beforeend", novos.map((it, k) => minCelula(it, de + k)).join(""));
+  if (novos.length) { $("minGrid").insertAdjacentHTML("beforeend", novos.map((it, k) => minCelula(it, de + k)).join("")); minGifPreencher($("minGrid")); }
   $("minMais").hidden = minQtd >= minLista.length;
 }
 function minVerificaMais() {                               // rolagem infinita
@@ -5916,6 +5976,7 @@ function minRender() {
   $("minModo").querySelectorAll("button").forEach(b => { const on = b.dataset.m === minModo; b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); });
   g.className = minSel ? "selmode" : "";
   g.innerHTML = chat ? "" : !minLista.length ? (n ? '<div class="galvazio muted" style="grid-column:1/-1"><b>Nada por aqui</b><p>Nenhuma imagem neste filtro.</p></div>' : "") : minLista.slice(0, minQtd).map((it, i) => minCelula(it, i)).join("");
+  if (!chat) minGifPreencher(g);
   const total = pool.reduce((s, it) => s + it.size, 0);
   { const nv = pool.filter(i => minTipo(i) === "video").length, ni = n - nv; $("minMsg").textContent = n ? [ni ? ni + (ni === 1 ? " imagem" : " imagens") : "", nv ? nv + (nv === 1 ? " vídeo" : " vídeos") : ""].filter(Boolean).join(" · ") + " · " + minTam(total) : ""; }
   if (n && navigator.storage && navigator.storage.estimate) navigator.storage.estimate().then(e => { if (e && e.quota) $("minDcSEspL").textContent = "espaço usado · de " + minTam(e.quota); }).catch(() => {});
@@ -6106,6 +6167,113 @@ $("minGrid").addEventListener("click", async e => {
   const b = e.target.closest(".gth"); if (b) minAbrir(+b.dataset.i);
 });
 
+/* ---------- GIFs: só se movem quando você aperta ▶ (igual aos vídeos). Dá para desligar no botão "GIF só no ▶" ---------- */
+let minGifManual = LS.get("n34_minGifPlay", "1") !== "0";
+const minOpt = { links: true, dup: true }; try { Object.assign(minOpt, JSON.parse(LS.get("n34_min_opt", "{}")) || {}); } catch {}   /* opções do ⚙ do cartão do Discord */
+const minGifPronto = new Map(), minGifPromessa = new Map(), minGifFila = [], minGifTocando = new Set();
+let minGifAtivos = 0;
+const MIN_PLAY_SVG = '<svg class="p1" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 .6 9 5 2 9.4z"/></svg><svg class="p2" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1h2.2v8H2zM5.8 1H8v8H5.8z"/></svg>';
+const minGifParado = it => minGifManual && minTipo(it) === "gif";
+async function minGifFazQuadro(it) {                       // primeiro quadro do GIF, parado (fica só na memória; nada é regravado no banco)
+  try {
+    const bmp = await minBitmap(it.blob);
+    try {
+      const W = bmp.width || bmp.naturalWidth, H = bmp.height || bmp.naturalHeight; if (!W || !H) return null;
+      const w = Math.min(W, 720), h = Math.max(1, Math.round(H * w / W)), c = document.createElement("canvas"); c.width = w; c.height = h;
+      c.getContext("2d").drawImage(bmp, 0, 0, w, h);
+      const b = await minBlob(c, "image/webp", 0.8); if (!b) return null;
+      return { u: URL.createObjectURL(b), w, h };
+    } finally { if (bmp.close) bmp.close(); }
+  } catch { return null; }
+}
+function minGifBombear() {
+  while (minGifAtivos < 2 && minGifFila.length) {
+    const j = minGifFila.shift(); minGifAtivos++;
+    minGifFazQuadro(j.it).then(r => { if (r) minGifPronto.set(j.it.id, r); j.ok(r); }).finally(() => { minGifAtivos--; minGifBombear(); });
+  }
+}
+function minGifQuadro(it) {
+  const r = minGifPronto.get(it.id); if (r) return Promise.resolve(r);
+  let p = minGifPromessa.get(it.id);
+  if (!p) { p = new Promise(ok => { minGifFila.push({ it, ok }); minGifBombear(); }); minGifPromessa.set(it.id, p); }
+  return p;
+}
+function minGifLimpa(ids) { for (const id of ids) { const r = minGifPronto.get(id); if (r) URL.revokeObjectURL(r.u); minGifPronto.delete(id); minGifPromessa.delete(id); minGifTocando.delete(id); } }
+function minGifPreencher(raiz) {                           // coloca o quadro parado nas imagens que ainda estão sem foto
+  if (!raiz) return;
+  const imgs = raiz.querySelectorAll("img[data-gifq]:not([src])"); if (!imgs.length) return;
+  const mapa = new Map(minItens.map(i => [i.id, i]));
+  imgs.forEach(img => {
+    const it = mapa.get(img.dataset.gifq); if (!it) return;
+    minGifQuadro(it).then(r => {
+      if (!img.isConnected || img.getAttribute("src")) return;
+      if (r) { img.src = r.u; return; }
+      const box = img.closest(".dcm-gif");                 // não deu para tirar o quadro parado: mostra o GIF como era antes
+      if (box) { box.classList.remove("dcm-gif", "tocando"); const b = box.querySelector(".gif-play"); if (b) b.remove(); img.src = minChatUrl(it); }
+      else { const u = URL.createObjectURL(it.blob); minUrls.push(u); img.src = u; const pb = img.parentNode && img.parentNode.querySelector(".vidbadge"); if (pb) pb.remove(); }
+    });
+  });
+}
+function minGifHtmlChat(it) {
+  const tocando = minGifTocando.has(it.id), r = minGifPronto.get(it.id), src = tocando ? minChatUrl(it) : (r ? r.u : "");
+  return `<div class="dcm-img dcm-gif${tocando ? " tocando" : ""}" data-id="${esc(it.id)}"><img${src ? ` src="${src}"` : ` data-gifq="${esc(it.id)}"`} alt="" decoding="async"><button class="gif-play" type="button" aria-label="${tocando ? "Parar GIF" : "Reproduzir GIF"}">${MIN_PLAY_SVG}</button><span class="gbadge">GIF</span><button class="dcm-exp" type="button" aria-label="Ampliar" title="Ampliar">⤢</button></div>`;
+}
+function minGifAlternar(box) {                             // no chat: ▶ toca, ❚❚ volta ao quadro parado
+  const it = minItens.find(x => x.id === box.dataset.id), img = box.querySelector("img"); if (!it || !img) return;
+  const tocar = !minGifTocando.has(it.id);
+  if (tocar) { minGifTocando.add(it.id); img.src = minChatUrl(it); }
+  else { minGifTocando.delete(it.id); const r = minGifPronto.get(it.id); if (r) img.src = r.u; }
+  box.classList.toggle("tocando", tocar);
+  const b = box.querySelector(".gif-play"); if (b) b.setAttribute("aria-label", tocar ? "Parar GIF" : "Reproduzir GIF");
+}
+function minOptAplicar() { minChatSig = ""; minLvSig = ""; if (minVisivel()) minRender(); }
+function minGifSet(v) {
+  minGifManual = v; LS.set("n34_minGifPlay", v ? "1" : "0"); minGifTocando.clear();
+  minOptAplicar();
+  if (!$("minView").hidden) { const i = minLista.findIndex(x => x.id === minVId); if (i >= 0) minAbrir(i); }
+}
+(function () {
+  const cb = { optGif: [() => minGifManual, v => minGifSet(v), "GIFs só tocam ao apertar ▶", "GIFs tocam sozinhos"],
+    optLinks: [() => minOpt.links, v => { minOpt.links = v; minOptAplicar(); }, "Links de vídeo tocam no chat", "Links de vídeo ficam como texto"],
+    optDup: [() => minOpt.dup, v => { minOpt.dup = v; minOptAplicar(); }, "Repetidas de outros canais são ignoradas", "Repetidas de outros canais voltam a aparecer"] };
+  for (const id in cb) {
+    const el = $(id), [ler, aplicar, on, off] = cb[id]; el.checked = !!ler();
+    el.addEventListener("change", () => { aplicar(el.checked); try { localStorage.setItem("n34_min_opt", JSON.stringify(minOpt)); } catch {} toast(el.checked ? on : off); });
+  }
+  const nomeCanalSel = () => { const ch = minComp.canal || (minDc.ids && minDc.ids[0]) || ""; return { ch, nome: ch ? (minCanalNome(ch) || ch) : "" }; };
+  const rs = $("optResync");
+  rs.addEventListener("click", async () => {
+    const { ch, nome } = nomeCanalSel();
+    if (!minDc.tok) { toast("Conecte o Discord primeiro"); return; }
+    if (!ch || !(minDc.ids || []).includes(ch)) { toast("O N34 não importa este canal"); return; }
+    if (minDcSincAndando) { toast("Já está sincronizando. Espere terminar."); return; }
+    if (!await confirmar("Ressincronizar #" + nome, "O N34 vai ler o histórico deste canal de novo, do começo, e importar o que estiver faltando. O que já está guardado não é baixado outra vez, mas itens que você removeu podem voltar.", "Ressincronizar")) return;
+    rs.disabled = true; rs.textContent = "Sincronizando…";
+    try {
+      minDc.cur[ch] = "0"; minDcOk.delete(ch); minDcFalhou.clear(); minDcSalva();
+      const r = await minDcSincroniza(ch);
+      if (r && r.erro) toast("Não deu para terminar: " + ((r.erro && r.erro.message) || "erro ao consultar o Discord"));
+      else toast(r && r.novos ? r.novos + (r.novos === 1 ? " item novo em #" : " itens novos em #") + nome : "#" + nome + " já estava em dia");
+      minChatSig = ""; if (minVisivel()) minRender();
+    } catch (e) { toast("Não consegui ressincronizar"); }
+    finally { rs.disabled = false; rs.textContent = "Ressincronizar"; }
+  });
+  const atualizaResync = () => { const { ch, nome } = nomeCanalSel(); $("optResyncTxt").textContent = ch ? "Canal atual: #" + nome + ". Lê o histórico dele de novo, do começo, e traz o que faltar. O que já está guardado não é baixado outra vez." : "Conecte o Discord para escolher um canal."; };
+  const g = $("minCfgBtn"), painel = $("minCfgPainel");
+  g.addEventListener("click", e => {                         // a engrenagem fica dentro do <summary>: não deixa o cartão abrir/fechar por causa dela
+    e.preventDefault(); e.stopPropagation();
+    const abrir = painel.hidden; painel.hidden = !abrir; g.setAttribute("aria-expanded", String(abrir));
+    if (abrir) { $("minDcBox").open = true; atualizaResync(); }
+  });
+})();
+$("minVGif").innerHTML = MIN_PLAY_SVG;
+$("minVGif").onclick = () => {                              // visualizador: ▶ toca, ❚❚ volta ao quadro parado
+  const it = minItens.find(x => x.id === minVId); if (!it) return;
+  const b = $("minVGif"), tocar = !b.classList.contains("tocando");
+  b.classList.toggle("tocando", tocar); b.setAttribute("aria-label", tocar ? "Parar GIF" : "Reproduzir GIF");
+  if (tocar) $("minVImg").src = minVUrl; else { const r = minGifPronto.get(it.id); if (r) $("minVImg").src = r.u; }
+};
+
 /* visualizador */
 function minAbrir(i) {
   const it = minLista[i]; if (!it) return;
@@ -6114,14 +6282,19 @@ function minAbrir(i) {
   minVUrl = URL.createObjectURL(it.blob);
   const ehVid = minTipo(it) === "video", V = $("minVVid");
   V.pause(); V.removeAttribute("src"); V.hidden = !ehVid; $("minVImg").hidden = ehVid;
+  const gb = $("minVGif"); gb.hidden = true; gb.classList.remove("tocando"); gb.setAttribute("aria-label", "Reproduzir GIF");
   if (ehVid) { $("minVImg").removeAttribute("src"); V.src = minVUrl; V.play().catch(() => {}); }
+  else if (minGifParado(it)) {                              // GIF: abre parado, com ▶ no meio
+    const id = it.id; $("minVImg").removeAttribute("src"); gb.hidden = false;
+    minGifQuadro(it).then(r => { if (minVId !== id || gb.classList.contains("tocando")) return; if (r) $("minVImg").src = r.u; else { gb.hidden = true; $("minVImg").src = minVUrl; } });
+  }
   else $("minVImg").src = minVUrl;
   $("minVInfo").textContent = (i + 1) + "/" + minLista.length + " · " + minDataHora(it.t) + (it.au ? " · " + it.au : "");
   minLbPintar(it); minFavPintar(it); $("minView").hidden = false; $("minVBody").scrollTop = 0; document.body.style.overflow = "hidden";
 }
 function minFechar() {
   $("minView").classList.remove("dc", "zoom"); $("lbMenu").hidden = true;
-  $("minView").hidden = true; $("minVImg").removeAttribute("src"); { const V = $("minVVid"); V.pause(); V.removeAttribute("src"); V.hidden = true; $("minVImg").hidden = false; }
+  $("minView").hidden = true; $("minVImg").removeAttribute("src"); $("minVGif").hidden = true; $("minVGif").classList.remove("tocando"); { const V = $("minVVid"); V.pause(); V.removeAttribute("src"); V.hidden = true; $("minVImg").hidden = false; }
   if (minVUrl) { URL.revokeObjectURL(minVUrl); minVUrl = null; }
   document.body.style.overflow = ""; minVId = null;
   if (minFavMudou) { minFavMudou = false; minRender(); }       // atualiza a grade (favoritos e filtro) depois de fechar
@@ -6183,6 +6356,45 @@ function minChatTexto(t) {                                  // texto seguro, com
   h = h.replace(/&lt;a?:(\w+):\d+&gt;/g, ":$1:").replace(/&lt;@!?\d+&gt;/g, "@usuário").replace(/&lt;#\d+&gt;/g, "#canal").replace(/&lt;@&amp;\d+&gt;/g, "@cargo");
   return h.replace(/(https?:\/\/[^\s<]+)/g, u => `<a href="${u}" target="_blank" rel="noopener noreferrer">${u}</a>`);
 }
+/* ---- vídeos que chegam só como LINK no canal (ex.: .mp4 do Rule 34 colado numa mensagem): tocam direto no chat, sem baixar ---- */
+const MIN_LINK_RE = /https?:\/\/[^\s<>"'`]+/g, MIN_VID_EXT = /\.(mp4|webm|mov|m4v|ogv)$/i;
+function minLinkChave(u) {                                 // identidade do vídeo: o Rule 34 usa o MD5 do arquivo como nome, então o mesmo vídeo em outra pasta/servidor tem o mesmo nome
+  try {
+    const x = new URL(u), nome = decodeURIComponent(x.pathname.split("/").pop() || "").toLowerCase(), base = nome.replace(/\.[a-z0-9]+$/, "");
+    if (/^[0-9a-f]{32}$/.test(base)) return "md5:" + base;
+    return x.hostname.toLowerCase() + x.pathname.replace(/\/{2,}/g, "/");
+  } catch { return u; }
+}
+function minLinksVideo(txt) {
+  const out = [], vistos = new Set();
+  for (let u of String(txt || "").match(MIN_LINK_RE) || []) {
+    u = u.replace(/[.,;:!?)\]}]+$/, "");
+    let p; try { p = new URL(u); } catch { continue; }
+    if (!MIN_VID_EXT.test(p.pathname)) continue;
+    const k = minLinkChave(u); if (vistos.has(k)) continue;
+    vistos.add(k); out.push({ u, k });
+  }
+  return out;
+}
+let minLvSig = "", minLvMapa = new Map();
+function minLvDonos() {                                    // vídeo repetido em vários canais: só a mensagem MAIS ANTIGA (de qualquer canal) mostra o player
+  const sig = minMsgs.length + ":" + minItens.length;
+  if (sig === minLvSig) return minLvMapa;
+  const mapa = new Map(), reg = (mid, t, txt) => {
+    if (!mid || !txt) return;
+    for (const l of minLinksVideo(txt)) { const d = mapa.get(l.k); if (!d || t < d.t || (t === d.t && minDcCmp(mid, d.mid) < 0)) mapa.set(l.k, { mid, t }); }
+  };
+  for (const x of minMsgs) reg(x.mid, x.t, x.txt);
+  for (const it of minItens) reg(it.mid, it.t, it.txt);
+  minLvSig = sig; minLvMapa = mapa; return mapa;
+}
+function minMsgSoRepetida(m) {                             // mensagem que é só link(s) de vídeo já visto em outra mensagem/canal: some do chat
+  if (!minOpt.links || !minOpt.dup || m.itens.length || !m.txt || !/^\d+$/.test(m.k)) return false;
+  const ls = minLinksVideo(m.txt); if (!ls.length) return false;
+  if (m.txt.replace(MIN_LINK_RE, "").trim()) return false;
+  const d = minLvDonos();
+  return ls.every(l => { const o = d.get(l.k); return o && o.mid !== m.k; });
+}
 function minChatMsgs(lista, ordem, extras) {                       // junta as imagens da mesma mensagem e ordena como o filtro pede
   const mapa = new Map();
   for (const it of lista) {
@@ -6209,8 +6421,11 @@ function minChatMsgHtml(m, compacto) {
   const nome = m.au || "Imagem importada", hm = new Date(m.t).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
   const imgs = m.itens.map(it => minTipo(it) === "video"
     ? `<div class="dcm-img dcm-vid" data-id="${esc(it.id)}"><video src="${minChatUrl(it)}"${it.th ? ` poster="${minChatPoster(it)}"` : ""} preload="metadata" controls playsinline></video><button class="dcm-exp" type="button" aria-label="Ampliar vídeo" title="Ampliar">⤢</button></div>`
+    : minGifParado(it) ? minGifHtmlChat(it)
     : `<div class="dcm-img" data-id="${esc(it.id)}"><img src="${minChatUrl(it)}" alt="" decoding="async">${minTipo(it) === "gif" ? '<span class="gbadge">GIF</span>' : ""}</div>`).join("");
-  const imgsH = imgs ? `<div class="dcm-imgs">${imgs}</div>` : "", tem = imgs ? " dcm-tem" : "";
+  const dono = minLvDonos(), lv = !minOpt.links ? [] : minLinksVideo(m.txt).filter(l => { const d = dono.get(l.k); return !minOpt.dup || !d || d.mid === m.k; });
+  const lvH = lv.map(l => `<div class="dcm-img dcm-vid dcm-lv"><video data-lv="1" src="${esc(l.u)}#t=0.1" preload="metadata" controls playsinline referrerpolicy="no-referrer"></video><a class="dcm-lva" href="${esc(l.u)}" target="_blank" rel="noopener noreferrer">Não consegui carregar o vídeo.<br>Abrir o link ↗</a></div>`).join("");
+  const imgsH = imgs || lvH ? `<div class="dcm-imgs">${imgs}${lvH}</div>` : "", tem = imgs || lvH ? " dcm-tem" : "";
   const txt = m.txt ? `<div class="dcm-txt">${minChatTexto(m.txt)}</div>` : "";
   const resp = /^\d+$/.test(m.k) ? '<div class="dcm-acoes"><button class="dcm-resp" type="button" title="Responder" aria-label="Responder">↩ Responder</button></div>' : "";
   if (compacto) return `<div class="dcm dcm-c${tem}" data-k="${esc(m.k)}">${resp}<time class="dcm-hc" title="${esc(minChatHora(m.t))}">${hm}</time>${txt}${imgsH}</div>`;
@@ -6225,7 +6440,7 @@ function minChatRender(modo) {
   if (minChatForca) { modo = "fim"; minChatForca = false; }
   const selCh = minComp.canal || (minDc.ids && minDc.ids[0]) || "", doCanal = selCh ? minLista.filter(it => (it.ch || (minDc.ids && minDc.ids[0]) || "") === selCh) : minLista;
   const padrao = (minDc.ids && minDc.ids[0]) || "", extras = minFiltro === "todos" ? minMsgs.filter(x => !selCh || (x.ch || padrao) === selCh) : [];   // mensagens só de texto aparecem no filtro "Todos"
-  const ms = minChatMsgs(doCanal, minOrdemChat === "aleatorio" ? "aleatorio" : asc ? "antigo" : "novo", extras), total = ms.length, outroCanal = !total && minLista.length > 0;
+  const ms = minChatMsgs(doCanal, minOrdemChat === "aleatorio" ? "aleatorio" : asc ? "antigo" : "novo", extras).filter(m => !minMsgSoRepetida(m)), total = ms.length, outroCanal = !total && minLista.length > 0;
   minLista = ms.flatMap(m => m.itens);                       // a ordem do visualizador (anterior/próxima) acompanha a conversa
   const vis = cres ? ms.slice(Math.max(0, total - minChatQtd)) : ms.slice(0, minChatQtd);
   minChatTemMais = vis.length < total;
@@ -6250,7 +6465,7 @@ function minChatRender(modo) {
     if (!cres) html += minChatTemMais ? `<button type="button" class="dc-maisbtn" data-mais>Mostrar mais mensagens (${total - vis.length})</button>` : '<div class="dc-mais">Fim das mensagens</div>';
   }
   const vivos = new Set(); vis.forEach(m => m.itens.forEach(i => { vivos.add(i.id); vivos.add(i.id + ":p"); }));
-  L.innerHTML = html;
+  L.innerHTML = html; minGifPreencher(L);
   for (const [id, u] of minChatUrls) if (!vivos.has(id)) { URL.revokeObjectURL(u); minChatUrls.delete(id); }
   if (modo === "fim") { L.scrollTop = cres ? L.scrollHeight : 0; minChatGrudar = cres; minChatFixar(); }
   else if (modo === "ancorar") { L.scrollTop = topoAntes + (L.scrollHeight - altAntes); minChatGrudar = false; }
@@ -6287,8 +6502,10 @@ $("dcLista").addEventListener("click", async e => {
     try { await minApagar([it.id]); } catch { toast("Não consegui remover"); return; }
     minChatSig = ""; minRender(); toast("Removido"); return;
   }
+  if (box.classList.contains("dcm-gif") && !e.target.closest(".dcm-exp")) { minGifAlternar(box); return; }   // GIF parado: o clique toca/para; só o ⤢ abre ampliado
   const i = minLista.findIndex(x => x.id === it.id); if (i >= 0) minAbrir(i);
 });
+$("dcLista").addEventListener("error", ev => { const v = ev.target; if (v && v.tagName === "VIDEO" && v.dataset.lv) { const b = v.closest(".dcm-lv"); if (b) b.classList.add("erro"); } }, true);   // link de vídeo que não carrega: mostra o link para abrir
 /* "Só importar de" (por exemplo, só as imagens da Reyna) */
 
 /* ---------- Reyna: falar no servidor, comandos e registro de mensagens apagadas (precisa do proxy; o registro só roda com o N34 aberto) ---------- */
@@ -6841,7 +7058,7 @@ function minDcAutorOk(m) {                                   // "Só importar de
 /* msgs em ordem cronológica crescente. dir "novo": entram no fim; "antigo": entram antes das que já existem. */
 async function minDcImportar(msgs, ch) {
   await minCarregar();
-  const alvo = [], remendar = [], textos = []; let novosVid = 0;
+  const alvo = [], remendar = [], textos = []; let novosVid = 0, dupAntes = false;
   const TIPOS_MSG = [0, 19, 20, 23];                       // mensagem normal, resposta e comandos (avisos de sistema ficam de fora)
   for (const m of msgs) {
     const anx = minDcAnexos(m); let importavel = false;
@@ -6849,6 +7066,7 @@ async function minDcImportar(msgs, ch) {
       if (!minDcAutorOk(m)) return;
       const eImg = minDcEhImg(a), eVid = !eImg && minDcEhVid(a);
       if (eImg || eVid) importavel = true;
+      if ((eImg || eVid) && !minDids.has(a.id) && !a.emb && minOpt.dup && minArqs.has(minArqChave(a.filename, a.size))) { minDcRepetida(a.id); dupAntes = true; return; }   // mesmo nome e tamanho de um arquivo já guardado (em qualquer canal): nem baixa
       if (minDids.has(a.id)) { const ex = minPorDid.get(a.id); if (ex && !ex.au && m.author) { Object.assign(ex, minMeta(m)); remendar.push(ex); } return; }   // já guardada: só completa quem enviou
       if (eImg && !minDcFalhou.has(a.id)) alvo.push({ m, a, ai });
       else if (eVid && !minPend.some(x => x.did === a.id)) { minPend.push({ ch, mid: m.id, did: a.id, n: 0, ts: Date.now(), m }); novosVid++; }
@@ -6860,6 +7078,7 @@ async function minDcImportar(msgs, ch) {
     if (!txt) continue;
     textos.push({ id: "m" + m.id, kind: "msg", t: Date.parse(m.timestamp) || Date.now(), ch, ...minMeta(m), txt: txt.slice(0, 2000) });
   }
+  if (dupAntes) minDupSalva();
   if (remendar.length) { try { await minTx("readwrite", st => remendar.forEach(it => st.put(it))); } catch {} if (minVisivel()) minRender(); }
   if (textos.length) {
     try { await minTxM("readwrite", st => textos.forEach(x => st.put(x))); } catch (e) { textos.length = 0; }
@@ -6888,7 +7107,7 @@ async function minDcImportar(msgs, ch) {
               const hf = r.blob === file ? h : await minHash(r.blob);
               if (hf && hf !== h && minHashes.has(hf)) { minDcRepetida(a.id); if (h) minHashes.set(h, minHashes.get(hf)); }
               else {
-                const it = { id: minId(), name: r.name, blob: r.blob, th: r.th || null, orig: file.size, size: r.blob.size, ord: ++ord, ai, t: Date.parse(m.timestamp) || Date.now(), did: a.id, ch, h, hf, ...minMeta(m), ...(minFavQuer(a.id, h) ? { fav: true } : {}) };
+                const it = { id: minId(), name: r.name, blob: r.blob, th: r.th || null, orig: file.size, size: r.blob.size, ord: ++ord, ai, t: Date.parse(m.timestamp) || Date.now(), did: a.id, on: a.filename || "", ch, h, hf, ...minMeta(m), ...(minFavQuer(a.id, h) ? { fav: true } : {}) };
                 try { await minTx("readwrite", s => s.put(it)); }
                 catch (er) {                                                      // original grande não coube: guarda uma versão comprimida
                   if (!r.grande) throw er;
@@ -6897,6 +7116,7 @@ async function minDcImportar(msgs, ch) {
                   await minTx("readwrite", s => s.put(it));
                 }
                 minItens.push(it); minDids.add(a.id); novos++;
+                { const k = minArqChave(it.on || it.name, it.orig); if (k) minArqs.set(k, it.id); }
                 if (h) minHashes.set(h, it.id); if (it.hf) minHashes.set(it.hf, it.id);
               }
               rsv = null;
@@ -6926,14 +7146,15 @@ async function minVidGuardar(m, a, ch) {
   if (bruto.size > MIN_VID_MAX) throw grande();
   const tipo = /^video\//.test(bruto.type) ? bruto.type : /^video\//.test(a.content_type || "") ? a.content_type : "video/mp4";
   const blob = bruto.type === tipo ? bruto : new Blob([bruto], { type: tipo });
-  const h = blob.size <= 80 * 1048576 ? await minHash(blob) : null;
+  const h = blob.size <= 80 * 1048576 ? await minHash(blob) : await minHashAmostra(blob);
   if (minDids.has(a.id)) return;
   if (h && minHashes.has(h)) { minDcRepetida(a.id); minDupSalva(); return; }
   const th = await minVidThumb(blob);
   const ord = minItens.reduce((x, i) => Math.max(x, i.ord), 0) + 1;
-  const it = { id: minId(), kind: "video", name: a.filename || "video.mp4", blob, th: th || null, orig: blob.size, size: blob.size, ord, ai: 0, t: Date.parse(m.timestamp) || Date.now(), did: a.id, ch, h, hf: h, ...minMeta(m), ...(minFavQuer(a.id, h) ? { fav: true } : {}) };
+  const it = { id: minId(), kind: "video", name: a.filename || "video.mp4", blob, th: th || null, orig: blob.size, size: blob.size, ord, ai: 0, t: Date.parse(m.timestamp) || Date.now(), did: a.id, on: a.filename || "", ch, h, hf: h, ...minMeta(m), ...(minFavQuer(a.id, h) ? { fav: true } : {}) };
   await minTx("readwrite", s => s.put(it));
   minItens.push(it); minDids.add(a.id); if (h) minHashes.set(h, it.id);
+  { const k = minArqChave(it.on || it.name, it.orig); if (k) minArqs.set(k, it.id); }
   minDcP.novos++; minVidNovos++; minChatSig = ""; if (minVisivel()) minRender();
 }
 async function minVidTrabalho() {                           // 2 vídeos por vez; falhou? tenta de novo depois (30 s, 2 min, 4,5 min... até 6 vezes)
@@ -7009,7 +7230,7 @@ async function minDcCanal(ch, progresso) {
     }
   } finally { minDcSync.delete(ch); }
 }
-async function minDcSincroniza() {
+async function minDcSincroniza(soCanal) {
   if (minDcSincAndando) return { novos: 0 };
   minDcSincAndando = true;
   try { await minCarregar(); } catch {}
@@ -7020,7 +7241,7 @@ async function minDcSincroniza() {
   const prog = (n, m) => { total += n; lidas += m; minDcP.imgs = total; minDcP.lidas = lidas; minDcStatus(); };
   try {
     let primeiro = null;
-    for (const ch of minDc.ids) {
+    for (const ch of (soCanal ? [soCanal] : minDc.ids)) {
       try { await minDcCanal(ch, prog); }
       catch (e) { if (!primeiro) primeiro = e || new Error("Erro ao consultar o Discord."); if (e && (e.rede || /Token do bot inválido/.test(e.message || ""))) break; }   // erro em um canal: segue para os outros
     }
