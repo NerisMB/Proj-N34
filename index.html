@@ -50,6 +50,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap">
 <style>
   :root { --card:rgba(16,8,28,.88); --line:#3b1f66; --fg:#f3ecff; --muted:#b39ddb; --accent:#a855f7; --accent2:#7c3aed; --err:#ff8fa3; --gold:#fbbf24; }
+  :root { --cur-zin:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><g fill='none' stroke-linecap='round'><path d='M20 20l8 8' stroke='%2312081f' stroke-width='7'/><circle cx='13' cy='13' r='9' fill='%2312081f' fill-opacity='.6' stroke='%2312081f' stroke-width='5'/><path d='M20 20l8 8' stroke='%23a855f7' stroke-width='3.6'/><circle cx='13' cy='13' r='9' stroke='%23e9d5ff' stroke-width='2.4'/><path d='M13 9v8M9 13h8' stroke='%23ffffff' stroke-width='2.4'/></g></svg>") 13 13, zoom-in; --cur-zout:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><g fill='none' stroke-linecap='round'><path d='M20 20l8 8' stroke='%2312081f' stroke-width='7'/><circle cx='13' cy='13' r='9' fill='%2312081f' fill-opacity='.6' stroke='%2312081f' stroke-width='5'/><path d='M20 20l8 8' stroke='%23a855f7' stroke-width='3.6'/><circle cx='13' cy='13' r='9' stroke='%23e9d5ff' stroke-width='2.4'/><path d='M9 13h8' stroke='%23ffffff' stroke-width='2.4'/></g></svg>") 13 13, zoom-out; }   /* lupa roxa do N34 no lugar da lupa do Windows */
   * { box-sizing:border-box; }
   [hidden] { display:none !important; }
   body { margin:0; min-height:100vh; padding:calc(76px + env(safe-area-inset-top,0px)) 16px 60px; background:radial-gradient(ellipse at 15% 0%, #2a0f4d 0%, transparent 55%), #050209; background-attachment:fixed; color:var(--fg); font:16px/1.5 system-ui,sans-serif; }
@@ -521,7 +522,9 @@
 
   /* visualizador com gestos */
   #vMid { touch-action:none; }
-  #vMid img { will-change:transform; cursor:zoom-in; -webkit-user-drag:none; user-select:none; }
+  #vMid img { will-change:transform; cursor:var(--cur-zin); -webkit-user-drag:none; user-select:none; }
+  #vMid.zoomando { overflow:hidden; }   /* imagem ampliada não passa por cima das tags e dos botões */
+  #vMid.zoomando img { cursor:var(--cur-zout); }
 
   /* ================= Rodada 2 ================= */
   /* resultados da Buscar: cartão horizontal */
@@ -976,7 +979,7 @@
   #cfmModal[hidden] { display:none; }
   #cfmModal .card { width:100%; max-width:400px; padding:20px 20px 18px; animation:entra .2s cubic-bezier(.2,.8,.2,1) both; }
   #cfmModal .top b { font-size:1.1rem; word-break:normal; overflow-wrap:anywhere; }
-  #cfmM { margin:8px 0 0; color:var(--muted); font-size:.93rem; line-height:1.5; overflow-wrap:anywhere; }
+  #cfmM { margin:8px 0 0; color:var(--muted); font-size:.93rem; line-height:1.5; overflow-wrap:anywhere; white-space:pre-line; }
   #cfmModal .btn.perigo { background:linear-gradient(135deg,#f43f5e,#be123c); }
   #cfmModal button:focus-visible { outline:2px solid #fff; outline-offset:2px; }
 
@@ -1452,7 +1455,7 @@
   @media (max-width:560px) { #view-minhas .galtop { align-items:center; } #view-minhas .galacts { width:100%; justify-content:flex-start; margin-left:0; } }
   #minGrid .gcell { position:relative; }
   .mdc-chip, .pchip, .mdc-stats span, .mdc-botoes .ghost, .mdc-ajuda > summary, .mdc-pxt, .mdc-pxtag, #minDcPxNao { text-transform:capitalize; }   /* Primeira Letra De Cada Palavra Em Maiúscula (troque por uppercase para TUDO EM MAIÚSCULAS) */
-  @media (max-width:640px) { .mdc-stats { grid-template-columns:repeat(2,minmax(0,1fr)) !important; } }
+  @media (max-width:640px) { .mdc-stats { grid-template-columns:repeat(2,minmax(0,1fr)) !important; } .mdc-stats > div:last-child:nth-child(odd) { grid-column:1 / -1; } }
   .mdc-px > summary { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
   .mdc-pxt { font-weight:600; }
   .mdc-pxtag { display:inline-flex; align-items:center; gap:6px; margin:0 0 0 auto; padding:3px 11px 3px 8px; border-radius:999px; border:1px solid rgba(192,132,252,.55); background:linear-gradient(135deg,rgba(168,85,247,.38),rgba(124,58,237,.18)); color:#f3e8ff; font-size:.76rem; font-weight:700; letter-spacing:.01em; box-shadow:0 0 14px rgba(168,85,247,.28); }
@@ -1508,7 +1511,7 @@
   .dcm-txt a { color:#c084fc; text-decoration:none; }
   .dcm-txt a:hover { text-decoration:underline; }
   .dcm-imgs { display:flex; flex-wrap:wrap; gap:10px; margin-top:6px; }
-  .dcm-img { position:relative; display:inline-block; max-width:min(100%,400px); border-radius:8px; overflow:hidden; line-height:0; background:rgba(40,20,70,.55); cursor:zoom-in; }
+  .dcm-img { position:relative; display:inline-block; max-width:min(100%,400px); border-radius:8px; overflow:hidden; line-height:0; background:rgba(40,20,70,.55); cursor:pointer; }
   .dcm-img > img { display:block; max-width:100%; max-height:350px; width:auto; height:auto; min-width:90px; min-height:60px; border-radius:8px; }
   .dcm-img .gfav, .dcm-img .gx, .dcm-img .gopen { line-height:1; }
   /* imagens e vídeos nunca ficam grudados: nem dentro da mesma mensagem, nem entre mensagens seguidas */
@@ -1519,6 +1522,7 @@
   .dcm-vid > video { display:block; max-width:100%; max-height:350px; min-width:200px; min-height:110px; width:auto; height:auto; border-radius:8px; background:#000; }
   .dcm-vid .gbadge { pointer-events:none; }
   .dcm-exp { position:absolute; top:6px; right:6px; z-index:2; width:30px; height:30px; padding:0; display:grid; place-items:center; border:0; border-radius:8px; background:rgba(20,8,36,.78); color:#fff; font-size:1rem; line-height:1; cursor:pointer; opacity:.9; }
+  .dcm-exp svg { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; pointer-events:none; }
   .dcm-exp:hover { background:rgba(168,85,247,.85); }
   .dcm-txt + .dcm-imgs { margin-top:8px; }
   #minVBody video { position:absolute; inset:0; margin:auto; width:auto; height:auto; max-width:100%; max-height:100%; border-radius:8px; background:#000; }
@@ -1607,8 +1611,11 @@
   #minView.dc { padding:0; background:rgba(6,2,12,.93); }
   #minView.dc .vbar, #minView.dc #minVX, #minView.dc #minVStar { display:none !important; }
   #minView.dc #minVBody { position:absolute; inset:0; display:flex; overflow:auto; box-sizing:border-box; padding:calc(70px + env(safe-area-inset-top,0px)) 24px calc(24px + env(safe-area-inset-bottom,0px)); }
-  #minView.dc #minVBody img { position:static; inset:auto; margin:auto; flex:none; max-width:100%; max-height:100%; width:auto; height:auto; border-radius:4px; box-shadow:0 18px 60px rgba(0,0,0,.65); cursor:zoom-in; }
-  #minView.dc.zoom #minVBody img { max-width:none; max-height:none; cursor:zoom-out; }
+  #minView.dc #minVBody img { position:static; inset:auto; margin:auto; flex:none; max-width:100%; max-height:100%; width:auto; height:auto; border-radius:4px; box-shadow:0 18px 60px rgba(0,0,0,.65); cursor:default; }
+  #minView.dc.zoomon #minVBody img { cursor:var(--cur-zin); }
+  #minView.dc.zoom #minVBody img { max-width:none; max-height:none; }
+  #minView.dc.zoomon.zoom #minVBody img { cursor:var(--cur-zout); }
+  .lb-pilula #lbZoom[aria-pressed="true"] { background:rgba(168,85,247,.5); color:#fff; }
   #minView.dc .lb-autor { display:flex; align-items:center; gap:12px; position:absolute; z-index:6; top:calc(14px + env(safe-area-inset-top,0px)); left:16px; max-width:calc(100% - 270px); min-width:0; }
   .lb-av { position:relative; flex:none; display:grid; place-items:center; width:40px; height:40px; border-radius:50%; overflow:hidden; background:linear-gradient(135deg,var(--accent2),var(--accent)); color:#fff; font-weight:700; }
   .lb-av img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
@@ -1715,7 +1722,7 @@
   .mindc[open] .mdc-faixaerro { display:none; }
   .mdc-faixaerro { font-size:.82rem; color:var(--err); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   .mdc-corpo { padding:14px 16px 16px; display:flex; flex-direction:column; gap:14px; border-top:1px solid var(--line); }
-  .mdc-stats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
+  .mdc-stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
   .mdc-stats > div { background:rgba(168,85,247,.08); border:1px solid var(--line); border-radius:12px; padding:10px 12px; display:flex; flex-direction:column; gap:2px; min-width:0; }
   .mdc-stats b { font-family:var(--fd,system-ui,sans-serif); font-weight:700; font-size:1.15rem; font-variant-numeric:tabular-nums; }
   .mdc-stats span { font-size:.74rem; color:var(--muted); }
@@ -1755,6 +1762,7 @@
   /* ===== Formato Discord fiel: barra de canais, cabeçalho, mensagens e campo de texto (só dentro do #minChat) ===== */
   #minChat { --dcb:rgba(10,4,20,.78); --dcs:rgba(8,3,16,.88); --dct:#e4d8fb; --dcm:var(--muted); --dcl:var(--line); --dcn:var(--fg); --dcbr:var(--accent2); background:var(--dcb); color:var(--dct); border:1px solid var(--dcl); border-radius:10px; box-shadow:none; font-family:"gg sans","Noto Sans","Helvetica Neue",Helvetica,Arial,system-ui,sans-serif; }
   #minChat:not([hidden]) { display:flex; height:min(82vh,940px); min-height:440px; }
+  @media (min-width:821px) { body.dc-chat[data-aba="minhas"] { padding-bottom:22px; } #view-minhas.m-discord .galmais { display:none; } }   /* a página termina logo abaixo do chat */
   .dc-side { flex:none; width:240px; display:flex; flex-direction:column; background:var(--dcs); border-right:1px solid var(--dcl); min-height:0; }
   .dc-srv { display:flex; align-items:center; justify-content:space-between; gap:8px; height:48px; padding:0 16px; border-bottom:1px solid var(--dcl); font-weight:700; font-size:.98rem; color:var(--dcn); }
   .dc-srv b { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
@@ -2230,11 +2238,10 @@
         <div id="minDcStats" class="mdc-stats" hidden>
           <div><b id="minDcSImg">0</b><span>imagens guardadas</span></div>
           <div><b id="minDcSNov">0</b><span>importadas agora</span></div>
-          <div><b id="minDcSUlt">–</b><span>última atividade</span></div>
           <div><b id="minDcSEsp">–</b><span id="minDcSEspL">espaço usado</span></div>
         </div>
         <p id="minDcSt" class="mdc-msg" role="status"></p>
-        <details class="mdc-ajuda mdc-px" id="minDcPxBox"><summary><span class="mdc-pxt">Proxy para as imagens antigas</span><span id="minDcPxTag" class="mdc-pxtag" hidden></span></summary>
+        <details class="mdc-ajuda mdc-px" id="minDcPxBox"><summary><span class="mdc-pxt">CloudFlare Proxy</span><span id="minDcPxTag" class="mdc-pxtag" hidden></span></summary>
           <div id="minDcPxDicas">
             <p>O navegador não deixa o N34 ler o histórico direto no Discord, mas as imagens novas chegam ao vivo normalmente. Para trazer também as <b>antigas</b>, crie um proxy seu, grátis e uma vez só:</p>
             <ol>
@@ -2244,7 +2251,7 @@
             </ol>
             <button id="minDcPxNao" class="ghost" type="button">Esconder estas dicas</button>
           </div>
-          <label>Endereço do proxy (workers.dev)<input id="minDcPx" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://n34-discord.seunome.workers.dev"></label>
+          <label>Endereço<input id="minDcPx" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://n34-discord.seunome.workers.dev"></label>
           <div class="mdc-botoes"><button id="minDcPxSalva" class="ghost" type="button">Salvar e importar</button><button id="minDcPxTesta" class="ghost" type="button">Testar</button></div>
         </details>
         <div id="minDcForm" class="mdc-form">
@@ -2252,7 +2259,6 @@
           <label>Token do bot<input id="minDcTok" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="cole o token do bot"></label>
           <label>ID do canal (pode ser mais de um, separados por espaço)<input id="minDcCanal" type="text" inputmode="numeric" autocomplete="off" placeholder="ex.: 123456789012345678"></label>
         </div>
-        <div id="minDcConn" class="mdc-conn" hidden><span>Canal</span><code id="minDcConnIds"></code></div>
         <div id="minDcReyna" class="mdc-reyna" hidden>
           <div class="mdc-rey-cab"><span class="mdc-rey-av" id="reyAv"></span><div><b id="reyNome">Reyna</b><small id="reyInfo"></small></div></div>
           <div class="mdc-botoes"><button id="reyLogCriar" class="ghost" type="button">Criar canal de logs</button><button id="reyLogToggle" class="ghost" type="button" disabled>Ligar logs</button></div>
@@ -2262,10 +2268,10 @@
               <div class="rc-foto"><span class="mdc-rey-av" id="reyFotoPrev"></span>
                 <div class="mdc-botoes"><button id="reyFotoBtn" class="ghost" type="button">Trocar foto</button><button id="reyFotoDel" class="ghost" type="button">Remover foto</button></div>
                 <input type="file" id="reyFotoIn" accept="image/*" hidden></div>
-              <label for="reyNomeIn">Nome do bot (vale no Discord inteiro)</label>
+              <label for="reyNomeIn">Nome</label>
               <div class="rc-lin"><input id="reyNomeIn" type="text" maxlength="32" autocomplete="off" autocapitalize="off" spellcheck="false"><button id="reyNomeSalva" class="ghost" type="button">Salvar nome</button></div>
-              <label for="reyNickIn">Apelido neste servidor</label>
-              <div class="rc-lin"><input id="reyNickIn" type="text" maxlength="32" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Sem apelido"><button id="reyNickSalva" class="ghost" type="button">Salvar apelido</button></div>
+              <label for="reyNickIn">Apelido</label>
+              <div class="rc-lin"><input id="reyNickIn" type="text" maxlength="32" autocomplete="off" autocapitalize="off" spellcheck="false"><button id="reyNickSalva" class="ghost" type="button">Salvar apelido</button></div>
               <div class="mdc-botoes"><button id="reyNickTira" class="ghost" type="button">Tirar apelido</button></div>
               <p class="mdc-dica" id="reyCustDica"></p>
             </div>
@@ -2468,7 +2474,7 @@
   <div class="lb-autor" id="lbAutor"><span class="lb-av" id="lbAv"></span><span class="lb-info"><b id="lbNome"></b><small id="lbHora"></small></span></div>
   <div class="lb-topo" id="lbTopo">
     <div class="lb-pilula" role="toolbar" aria-label="Ações da imagem">
-      <button type="button" id="lbZoom" aria-label="Ampliar" title="Ampliar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></button>
+      <button type="button" id="lbZoom" aria-label="Zoom" title="Zoom: ligue e clique na imagem" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></button>
       <button type="button" id="lbFav" aria-label="Favoritar" title="Favoritar" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17.5 6.6 20.4l1-6.1-4.4-4.3 6.1-.9z"/></svg></button>
       <button type="button" id="lbAbrir" aria-label="Abrir no navegador" title="Abrir no navegador"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></button>
       <button type="button" id="lbMais" aria-label="Mais opções" title="Mais opções" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></button>
@@ -4328,12 +4334,18 @@ setTimeout(() => autoAtualizar(false), 800);
   const mid = $("vMid");
   let zoom = 1, tx = 0, ty = 0, tx0 = 0, ty0 = 0, modo = null, x0 = 0, y0 = 0, dx = 0, dy = 0, d0 = 0, z0 = 1, moveu = false, tapT = 0, tapX = 0, tapY = 0;
   const img = () => mid.querySelector("img");
+  const limitar = () => {                                         // não deixa a borda da imagem entrar no quadro
+    const im = img(); if (!im || zoom <= 1) { tx = ty = 0; return; }
+    const mx = Math.max(0, (im.offsetWidth * zoom - mid.clientWidth) / 2), my = Math.max(0, (im.offsetHeight * zoom - mid.clientHeight) / 2);
+    tx = Math.min(mx, Math.max(-mx, tx)); ty = Math.min(my, Math.max(-my, ty));
+  };
   const pinta = anima => {
     const im = img(); if (!im) return;
+    limitar(); mid.classList.toggle("zoomando", zoom > 1);
     im.style.transition = anima ? "transform .22s ease" : "none";
     im.style.transform = zoom > 1 ? `translate(${tx}px,${ty}px) scale(${zoom})` : "";
   };
-  const resetar = () => { zoom = 1; tx = ty = 0; mid.style.transition = ""; mid.style.transform = ""; mid.style.opacity = ""; };
+  const resetar = () => { zoom = 1; tx = ty = 0; mid.classList.remove("zoomando"); mid.style.transition = ""; mid.style.transform = ""; mid.style.opacity = ""; };
   new MutationObserver(resetar).observe(mid, { childList: true });
   const dist = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
   const zoomar = (cx, cy) => {
@@ -4375,6 +4387,14 @@ setTimeout(() => autoAtualizar(false), 800);
     else volta();
   });
   mid.addEventListener("dblclick", e => { if (!e.target.closest("video") && !mid.classList.contains("longo")) zoomar(e.clientX, e.clientY); });
+  let mp = null;                                                   // mouse: com zoom, arrastar move a imagem
+  mid.addEventListener("pointerdown", e => {
+    if (e.pointerType !== "mouse" || e.button !== 0 || zoom <= 1 || e.target.closest("video")) return;
+    mp = { x: e.clientX, y: e.clientY, tx, ty }; try { mid.setPointerCapture(e.pointerId); } catch {} e.preventDefault();
+  });
+  mid.addEventListener("pointermove", e => { if (!mp) return; tx = mp.tx + e.clientX - mp.x; ty = mp.ty + e.clientY - mp.y; pinta(false); });
+  const mpFim = () => { mp = null; };
+  mid.addEventListener("pointerup", mpFim); mid.addEventListener("pointercancel", mpFim);
   const _mostrarViewer = mostrarViewer;
   mostrarViewer = function (i) {
     _mostrarViewer(i);
@@ -6049,7 +6069,7 @@ function minRender() {
   minLista = vista;
   minPos = new Map(pool.map((it, i) => [it.id, i + 1]));
   const chat = minModo === "discord"; if (chat) minSel = null;
-  $("view-minhas").classList.toggle("m-discord", chat); $("minChat").hidden = !chat; g.hidden = chat;
+  $("view-minhas").classList.toggle("m-discord", chat); document.body.classList.toggle("dc-chat", chat); $("minChat").hidden = !chat; g.hidden = chat;
   try { minOrdemSync(); } catch {}
   $("minModo").querySelectorAll("button").forEach(b => { const on = b.dataset.m === minModo; b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); });
   g.className = minSel ? "selmode" : "";
@@ -6140,7 +6160,7 @@ async function minFavAlternar(it) {                       // favoritar/desfavori
 }
 function minLbPintar(it) {                                  // estilo Discord: só quando a imagem foi aberta pelo formato Discord
   const dc = minModo === "discord", v = $("minView");
-  v.classList.toggle("dc", dc); v.classList.remove("zoom"); $("lbMenu").hidden = true; $("lbMais").setAttribute("aria-expanded", "false");
+  v.classList.toggle("dc", dc); minZoomReset(); $("lbMenu").hidden = true; $("lbMais").setAttribute("aria-expanded", "false");
   if (!dc) return;
   const nome = it.au || "Imagem importada";
   $("lbNome").textContent = nome; $("lbHora").textContent = minChatHora(it.t);
@@ -6149,8 +6169,38 @@ function minLbPintar(it) {                                  // estilo Discord: s
 }
 const minLbAlt = () => $("minView").classList.contains("dc");
 $("lbX").onclick = () => minFechar();
-$("lbZoom").onclick = () => $("minView").classList.toggle("zoom");
-$("minVImg").addEventListener("click", () => { if (minLbAlt()) $("minView").classList.toggle("zoom"); });
+function minZoomReset() { const i = $("minVImg"); i.style.width = i.style.height = ""; $("minView").classList.remove("zoom"); }
+function minZoomAlternar(ev) {                                   // 1º clique: amplia onde clicou (no mínimo 2x); 2º clique: volta ao tamanho da tela
+  const v = $("minView"), img = $("minVImg"), corpo = $("minVBody");
+  if (v.classList.contains("zoom")) { minZoomReset(); return; }
+  const r = img.getBoundingClientRect(); if (!r.width || !r.height) return;
+  const alvo = Math.min(Math.max(img.naturalWidth || 0, r.width * 2), r.width * 8, 9000);   // tamanho natural, ou 2x o atual se a imagem já é pequena
+  const cx = ev && ev.clientX != null ? ev.clientX : r.left + r.width / 2, cy = ev && ev.clientY != null ? ev.clientY : r.top + r.height / 2;
+  const fx = Math.min(1, Math.max(0, (cx - r.left) / r.width)), fy = Math.min(1, Math.max(0, (cy - r.top) / r.height));
+  img.style.width = alvo + "px"; img.style.height = "auto"; v.classList.add("zoom");
+  const r2 = img.getBoundingClientRect();                         // mantém o ponto clicado debaixo do mouse
+  corpo.scrollLeft += r2.left + fx * r2.width - cx; corpo.scrollTop += r2.top + fy * r2.height - cy;
+}
+function minZoomModo(on) {                                       // liga/desliga o modo zoom (lupa no cursor)
+  const v = $("minView"); if (on === undefined) on = !v.classList.contains("zoomon");
+  v.classList.toggle("zoomon", on); $("lbZoom").setAttribute("aria-pressed", String(on));
+  if (!on) minZoomReset();
+}
+$("lbZoom").onclick = () => minZoomModo();
+let minPan = null, minPanMoveu = false;
+$("minVImg").addEventListener("click", e => { if (minPanMoveu) { minPanMoveu = false; return; } if (minLbAlt() && $("minView").classList.contains("zoomon")) minZoomAlternar(e); });
+$("minVImg").addEventListener("pointerdown", e => {              // com zoom, arrastar a imagem move a vista (mouse)
+  if (e.pointerType !== "mouse" || e.button !== 0 || !$("minView").classList.contains("zoom")) return;
+  const c = $("minVBody"); minPan = { x: e.clientX, y: e.clientY, l: c.scrollLeft, t: c.scrollTop }; minPanMoveu = false;
+  try { e.currentTarget.setPointerCapture(e.pointerId); } catch {} e.preventDefault();
+});
+$("minVImg").addEventListener("pointermove", e => {
+  if (!minPan) return; const dx = e.clientX - minPan.x, dy = e.clientY - minPan.y;
+  if (Math.abs(dx) + Math.abs(dy) > 4) minPanMoveu = true;
+  const c = $("minVBody"); c.scrollLeft = minPan.l - dx; c.scrollTop = minPan.t - dy;
+});
+const minPanFim = () => { minPan = null; setTimeout(() => { minPanMoveu = false; }, 0); };
+$("minVImg").addEventListener("pointerup", minPanFim); $("minVImg").addEventListener("pointercancel", minPanFim);
 $("lbMais").onclick = e => { e.stopPropagation(); const m = $("lbMenu"); m.hidden = !m.hidden; $("lbMais").setAttribute("aria-expanded", String(!m.hidden)); if (!m.hidden) $("lbBaixar").focus(); };
 document.addEventListener("pointerdown", e => { const m = $("lbMenu"); if (!m.hidden && !m.contains(e.target) && e.target.closest("#lbMais") === null) { m.hidden = true; $("lbMais").setAttribute("aria-expanded", "false"); } });
 addEventListener("keydown", e => { if (e.key === "Escape" && !$("minView").hidden && !$("lbMenu").hidden) { $("lbMenu").hidden = true; $("lbMais").setAttribute("aria-expanded", "false"); e.stopImmediatePropagation(); } }, true);
@@ -6294,7 +6344,7 @@ function minGifPreencher(raiz) {                           // coloca o quadro pa
 }
 function minGifHtmlChat(it) {
   const tocando = minGifTocando.has(it.id), r = minGifPronto.get(it.id), src = tocando ? minChatUrl(it) : (r ? r.u : "");
-  return `<div class="dcm-img dcm-gif${tocando ? " tocando" : ""}" data-id="${esc(it.id)}"><img${src ? ` src="${src}"` : ` data-gifq="${esc(it.id)}"`} alt="" decoding="async"><button class="gif-play" type="button" aria-label="${tocando ? "Parar GIF" : "Reproduzir GIF"}">${MIN_PLAY_SVG}</button><span class="gbadge">GIF</span><button class="dcm-exp" type="button" aria-label="Ampliar" title="Ampliar">⤢</button></div>`;
+  return `<div class="dcm-img dcm-gif${tocando ? " tocando" : ""}" data-id="${esc(it.id)}"><img${src ? ` src="${src}"` : ` data-gifq="${esc(it.id)}"`} alt="" decoding="async"><button class="gif-play" type="button" aria-label="${tocando ? "Parar GIF" : "Reproduzir GIF"}">${MIN_PLAY_SVG}</button><span class="gbadge">GIF</span><button class="dcm-exp" type="button" aria-label="Ampliar" title="Ampliar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button></div>`;
 }
 function minGifAlternar(box) {                             // no chat: ▶ toca, ❚❚ volta ao quadro parado
   const it = minItens.find(x => x.id === box.dataset.id), img = box.querySelector("img"); if (!it || !img) return;
@@ -6345,7 +6395,7 @@ function minGifSet(v) {
     if (!ch || !(minDc.ids || []).includes(ch)) { toast("O N34 não importa este canal"); return; }
     try { await minCarregar(); } catch { toast("Não consegui acessar as imagens guardadas"); return; }
     const meus = minItens.filter(it => minChDe(it) === ch);
-    if (!await confirmar("Apagar e ressincronizar #" + nome, "Vai apagar as " + meus.length + " imagens e vídeos guardados de #" + nome + " (só deste canal; os outros canais e a Galeria não mudam) e depois ler o histórico do Discord de novo, do começo, trazendo tudo outra vez. Repetidas são ignoradas na importação (fica a mais antiga). Seus favoritos são lembrados e voltam marcados. Antes de apagar, o N34 confere se consegue ler o canal.", "Apagar e ressincronizar", true, 3)) return;
+    if (!await confirmar("Apagar e ressincronizar", "Excluindo: " + meus.length.toLocaleString("pt-BR") + (meus.length === 1 ? " mensagem" : " mensagens") + "\nCanal: #" + nome, "Apagar e ressincronizar", true, 3)) return;
     rx.disabled = rs.disabled = true; rx.textContent = "Apagando…";
     let forcou = false;
     try {
@@ -6441,7 +6491,7 @@ function minAbrir(i) {
   minLbPintar(it); minFavPintar(it); $("minView").hidden = false; $("minVBody").scrollTop = 0; document.body.style.overflow = "hidden";
 }
 function minFechar() {
-  $("minView").classList.remove("dc", "zoom"); $("lbMenu").hidden = true;
+  minZoomModo(false); $("minView").classList.remove("dc"); $("lbMenu").hidden = true;
   $("minView").hidden = true; $("minVImg").removeAttribute("src"); $("minVGif").hidden = true; $("minVGif").classList.remove("tocando"); { const V = $("minVVid"); V.pause(); V.removeAttribute("src"); V.hidden = true; $("minVImg").hidden = false; }
   if (minVUrl) { URL.revokeObjectURL(minVUrl); minVUrl = null; }
   document.body.style.overflow = ""; minVId = null;
@@ -6597,7 +6647,7 @@ function minChatPoster(it) { if (!it.th) return ""; const k = it.id + ":p"; let 
 function minChatMsgHtml(m, compacto) {
   const nome = m.au || "Imagem importada", hm = new Date(m.t).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
   const imgs = m.itens.map(it => minTipo(it) === "video"
-    ? `<div class="dcm-img dcm-vid" data-id="${esc(it.id)}"><video src="${minChatUrl(it)}"${it.th ? ` poster="${minChatPoster(it)}"` : ""} preload="metadata" controls playsinline></video><button class="dcm-exp" type="button" aria-label="Ampliar vídeo" title="Ampliar">⤢</button></div>`
+    ? `<div class="dcm-img dcm-vid" data-id="${esc(it.id)}"><video src="${minChatUrl(it)}"${it.th ? ` poster="${minChatPoster(it)}"` : ""} preload="metadata" controls playsinline></video><button class="dcm-exp" type="button" aria-label="Ampliar vídeo" title="Ampliar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button></div>`
     : minGifParado(it) ? minGifHtmlChat(it)
     : `<div class="dcm-img" data-id="${esc(it.id)}"><img src="${minChatUrl(it)}" alt="" decoding="async">${minTipo(it) === "gif" ? '<span class="gbadge">GIF</span>' : ""}</div>`).join("");
   const dono = minLvDonos(), lv = !minOpt.links ? [] : minLinksVideo(m.txt).filter(l => { const d = dono.get(l.k); return !minDupAtivo(m.ch || (minDc.ids && minDc.ids[0]) || "") || !d || d.mid === m.k; });
@@ -6672,14 +6722,14 @@ $("dcLista").addEventListener("click", async e => {
   const rb = e.target.closest(".dcm-resp"); if (rb) { minRespDe(rb.closest(".dcm")); return; }
   const box = e.target.closest(".dcm-img"); if (!box) return;
   const it = minItens.find(x => x.id === box.dataset.id); if (!it) return;
-  if (box.classList.contains("dcm-vid") && !e.target.closest(".dcm-exp")) return;   // vídeo: o clique é dos controles do player; só o botão ⤢ abre ampliado
+  if (box.classList.contains("dcm-vid") && !e.target.closest(".dcm-exp")) return;   // vídeo: o clique é dos controles do player; só o botão de ampliar abre ampliado
   if (e.target.closest(".gfav")) { await minFavAlternar(it); return; }
   if (e.target.closest(".gx")) {
     if (!await confirmar("Remover imagem", "Esta imagem será apagada deste aparelho.", "Remover", true)) return;
     try { await minApagar([it.id]); } catch { toast("Não consegui remover"); return; }
     minChatSig = ""; minRender(); toast("Removido"); return;
   }
-  if (box.classList.contains("dcm-gif") && !e.target.closest(".dcm-exp")) { minGifAlternar(box); return; }   // GIF parado: o clique toca/para; só o ⤢ abre ampliado
+  if (box.classList.contains("dcm-gif") && !e.target.closest(".dcm-exp")) { minGifAlternar(box); return; }   // GIF parado: o clique toca/para; só o botão de ampliar abre ampliado
   const i = minLista.findIndex(x => x.id === it.id); if (i >= 0) minAbrir(i);
 });
 $("dcLista").addEventListener("click", async ev => {      // botão de baixar dos vídeos que são só link: salva direto, sem abrir outra aba
@@ -6724,7 +6774,7 @@ function minDcErroApi(status, j) {
   return tab[c] || (status === 401 ? "Token do bot inválido." : "O Discord respondeu com erro " + status + (j && j.message ? ": " + j.message : "."));
 }
 async function minDcEnvia(metodo, caminho, corpo) {         // pedidos que mudam coisas (mandar, apagar, criar): sempre pelo proxy do usuário
-  if (!minDc.px) throw Object.assign(new Error("Para a Reyna falar ou apagar mensagens é preciso o proxy. Configure em Discord > Proxy para as imagens antigas."), { semProxy: true });
+  if (!minDc.px) throw Object.assign(new Error("Para a Reyna falar ou apagar mensagens é preciso o proxy. Configure em Discord > CloudFlare Proxy."), { semProxy: true });
   for (let t = 0; t < 5; t++) {
     let r;
     try { r = await fetch(minDc.px + "/api/v10" + caminho, { method: metodo, headers: Object.assign({ Authorization: "Bot " + minDc.tok }, corpo !== undefined && !(corpo instanceof FormData) ? { "Content-Type": "application/json" } : {}), body: corpo === undefined ? undefined : corpo instanceof FormData ? corpo : JSON.stringify(corpo) }); }
@@ -7042,7 +7092,7 @@ function minReyAtualiza() {
   $("reyAv").innerHTML = `<span>${esc((nome[0] || "R").toUpperCase())}</span>` + (minBot && minBot.av ? `<img src="${esc(minBot.av)}" alt="" onerror="this.remove()">` : "");
   $("reyInfo").textContent = (minServ ? minServ.nome : "");
   $("reyLogCriar").disabled = !minDc.px || (minPxV !== null && minPxV < 3); $("reyLogToggle").disabled = !cfg.canal; $("reyLogToggle").textContent = cfg.on ? "Desligar logs" : "Ligar logs";
-  $("reyDica").textContent = !minDc.px ? "Para a Reyna falar e apagar mensagens, configure o proxy (campo Proxy para as imagens antigas)."
+  $("reyDica").textContent = !minDc.px ? "Para a Reyna falar e apagar mensagens, configure o proxy (campo CloudFlare Proxy)."
     : minPxV !== null && minPxV < 2 ? "Seu proxy é antigo. Atualize o worker com o arquivo extras/discord-proxy.js."
     : minPxV === 2 ? "Falar e apagar funcionam. Para criar canais, atualize o worker para a versão 3 (extras/discord-proxy.js)."
     : cfg.canal ? "Logs " + (cfg.on ? "ligados" : "desligados") + " em #" + minCanalNome(cfg.canal) + ". Só registram enquanto o N34 estiver aberto."
@@ -7061,9 +7111,10 @@ function reyCustPinta() {
   if (document.activeElement !== $("reyNickIn")) $("reyNickIn").value = minDc.nick || "";
   const velho = minPxV !== null && minPxV < 6;
   REY_CUST.forEach(id => { $(id).disabled = !minDc.px || velho || reyCustOcupado; });
-  $("reyCustDica").textContent = !minDc.px ? "Para personalizar, configure o proxy (campo Proxy para as imagens antigas)."
+  $("reyCustDica").textContent = !minDc.px ? "Para personalizar, configure o proxy (campo CloudFlare Proxy)."
     : velho ? "Seu proxy é a versão " + minPxV + ". Atualize o worker com o arquivo extras/discord-proxy.js (versão 6) para personalizar a Reyna."
-    : "Nome e foto valem em todos os servidores onde o bot está; o Discord só deixa trocar o nome 2 vezes por hora. O apelido vale só em " + ((minServ && minServ.nome) || "este servidor") + " e o bot precisa da permissão Mudar apelido.";
+    : "";
+  $("reyCustDica").hidden = !$("reyCustDica").textContent;   // só aparece quando há um aviso (sem proxy / proxy antigo)
 }
 let reyCustOcupado = false;
 async function reyPatch(caminho, corpo) {
@@ -7602,7 +7653,8 @@ function minDcStatus() {
   $("minDcPonto").className = "mdc-dot " + estado;
   const chip = $("minDcResumo");
   chip.className = "mdc-chip " + estado;
-  chip.textContent = minDcErro ? "Erro" : conectando ? "Conectando…" : importando ? "Importando " + Math.round(pct * 100) + "%" : lig ? (minDcModo === "ws" ? "Importando ao Vivo" : "Importando (Consulta)") : "Desconectado";
+  chip.textContent = minDcErro ? "Erro" : conectando ? "Conectando…" : importando ? "Importando " + Math.round(pct * 100) + "%" : lig ? (minDcModo === "ws" ? "" : "Importando (Consulta)") : "Desconectado";
+  chip.hidden = !chip.textContent;
   $("minDcProg").hidden = !importando || !!minDcErro;
   if (importando) {
     const dec = Date.now() - minDcP.t0, eta = pct > 0.03 && dec > 6000 ? dec * (1 - pct) / pct : null;
@@ -7623,14 +7675,13 @@ function minDcStatus() {
   $("minDcSImg").textContent = minCarregado ? minItens.length.toLocaleString("pt-BR") : "…";
   $("minDcSEsp").textContent = minCarregado && minItens.length ? minTam(minItens.reduce((s, it) => s + it.size, 0)) : "–";
   $("minDcSNov").textContent = minDcP.novos.toLocaleString("pt-BR");
-  $("minDcSUlt").textContent = minDcUlt ? new Date(minDcUlt).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit", second: "2-digit" }) : "–";
   $("minDcAjuda").hidden = !!minDc.feito;                                             // "como criar o bot": some depois da primeira conexão
   const pxErro = !!minDc.px && /proxy/i.test(minDcInfo + " " + minDcErro);              // ajuda do proxy: só enquanto falta configurar (ou se o proxy falhar)
   $("minDcPxDicas").hidden = !pxErro && !!(minDc.px || minDc.ocultaPx);                 // só as dicas somem; o campo do proxy fica sempre
   const tag = $("minDcPxTag"); tag.hidden = !minDc.px && !minDcPxT; tag.title = minDc.px || "";
   tag.className = "mdc-pxtag" + (minDcPxT ? (minDcPxT.estado === "err" ? " err" : minDcPxT.estado === "wait" ? " wait" : "") : "");
   tag.innerHTML = (minDcPxT && minDcPxT.estado === "err" ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>') + (minDcPxT ? minDcPxT.txt : "Configurado");
-  $("minDcForm").hidden = lig; $("minDcConn").hidden = !lig; { const so = (minDc.soDc || []).length; $("minDcConnIds").textContent = minDc.ids.filter(x => !(minDc.soDc || []).includes(x)).join(", ") + (so ? (minDc.ids.length > so ? " · " : "") + "+" + so + (so === 1 ? " canal só no Discord" : " canais só no Discord") : ""); }
+  $("minDcForm").hidden = lig;
   $("minDcLiga").hidden = lig; $("minDcDesl").hidden = !(lig || minDc.tok);
   const st = $("minDcSt"); st.className = "mdc-msg" + (minDcErro ? " err" : "");
   const base = !lig ? (conectando ? "Conectando ao Discord…" : "") : minDcRecon ? "Conexão caiu, reconectando…" : !minDcModo ? "Conectando ao Discord…"
