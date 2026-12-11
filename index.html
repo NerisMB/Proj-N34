@@ -713,9 +713,24 @@
   .plimg.blur { filter:blur(10px); }
   .plspin { position:absolute; left:50%; top:50%; z-index:3; width:44px; height:44px; margin:-22px 0 0 -22px; border:3px solid rgba(255,255,255,.25); border-top-color:#c084fc; border-radius:50%; animation:plgira .8s linear infinite; opacity:0; pointer-events:none; transition:opacity .2s; }
   .plspin.on { opacity:1; }
+  .plinfo { position:absolute; left:50%; top:calc(50% + 40px); transform:translateX(-50%); z-index:3; padding:3px 11px; border-radius:99px; background:rgba(12,5,22,.78); color:#e9d5ff; font:600 .72rem var(--fd); white-space:nowrap; opacity:0; transition:opacity .2s; pointer-events:none; }
+  .plinfo.on { opacity:1; }
   @keyframes plgira { to { transform:rotate(360deg); } }
   .plc { position:absolute; left:8px; right:8px; bottom:8px; z-index:4; display:flex; align-items:center; gap:8px; padding:6px 10px; border-radius:14px; background:rgba(12,5,22,.72); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); color:#fff; font-size:.78rem; }
   .plb { min-width:34px; height:32px; padding:0 8px; border:0; border-radius:10px; background:rgba(255,255,255,.1); color:#fff; font:600 .8rem var(--fd); cursor:pointer; }
+  .plvol { display:flex; align-items:center; }
+  .plvol .mu { display:grid; place-items:center; width:34px; padding:0; }
+  .plvol .mu svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  .plvol .mu svg path:first-child { fill:currentColor; }
+  .plvs { --v:100%; -webkit-appearance:none; appearance:none; width:0; opacity:0; margin:0; height:22px; padding:0; border:0; background:transparent; cursor:pointer; transition:width .18s, opacity .18s, margin .18s; }
+  .plvol:hover .plvs, .plvol:focus-within .plvs { width:80px; opacity:1; margin:0 6px 0 4px; }
+  .plvs::-webkit-slider-runnable-track { height:4px; border-radius:99px; background:linear-gradient(90deg,#c084fc var(--v),rgba(255,255,255,.22) var(--v)); }
+  .plvs::-webkit-slider-thumb { -webkit-appearance:none; width:13px; height:13px; margin-top:-4.5px; border-radius:50%; background:#fff; }
+  .plvs::-moz-range-track { height:4px; border-radius:99px; background:rgba(255,255,255,.22); }
+  .plvs::-moz-range-progress { height:4px; border-radius:99px; background:#c084fc; }
+  .plvs::-moz-range-thumb { width:13px; height:13px; border:0; border-radius:50%; background:#fff; }
+  @media (hover:none) { .plvs { width:64px; opacity:1; margin:0 4px 0 2px; } }          /* tela de toque: slider sempre visível (tablet)... */
+  @media (hover:none) and (max-width:520px) { .plvs { display:none; } }                 /* ...e escondido no celular, que tem os botões de volume do aparelho */
   .plseek { position:relative; flex:1; display:flex; align-items:center; height:22px; }
   .plseek .tr { position:absolute; left:0; right:0; height:4px; overflow:hidden; border-radius:99px; background:rgba(255,255,255,.18); }
   .plseek .bf, .plseek .ps { position:absolute; left:0; top:0; bottom:0; width:0; }
@@ -2426,6 +2441,7 @@
         <button id="temaPadrao" class="ghost" type="button">Voltar ao roxo padrão</button>
         <label class="cfgchk"><input type="checkbox" id="optEco"> Modo economia (sem partículas e sem desfoque; poupa bateria)</label>
         <label class="cfgchk"><input type="checkbox" id="optQual"> Imagens em qualidade original no visualizador (usa mais dados)</label>
+        <label class="cfgchk"><input type="checkbox" id="optVidPx"> Vídeos pelo CloudFlare Proxy (teste: pode carregar mais rápido; precisa do proxy versão 8)</label>
         <label class="cfgchk"><input type="checkbox" id="optCom"> Mostrar os comentários do Rule 34 no visualizador</label>
       </section>
       <section class="cfgsec">
@@ -3462,11 +3478,39 @@ $("vTags").addEventListener("click", e => {
 
 /* ---------- Visualizador grande ---------- */
 let vI = -1;
+const pcOrig = new Set();
+function preconectar(u) {                                      // abre a conexão com o servidor do vídeo antes de precisar (economiza DNS + TLS)
+  try { const o = new URL(u, location.href).origin; if (o === location.origin || pcOrig.has(o)) return; pcOrig.add(o); const l = document.createElement("link"); l.rel = "preconnect"; l.href = o; document.head.appendChild(l); } catch {}
+}
 let vAquecido = null;
-function aquecerProximo(p) {   // começa a abrir a conexão/cabeçalho do próximo vídeo enquanto você assiste este
+let vAqTok = 0;
+function aquecerProximo(p) {   // abre a conexão e lê o cabeçalho do próximo vídeo; começa só depois que o atual já toca, para não disputar a internet com ele
+  const tok = ++vAqTok;
   if (vAquecido) { vAquecido.removeAttribute("src"); vAquecido.load(); vAquecido = null; }
   if (!p || tipoDe(p) !== "video" || (navigator.connection && navigator.connection.saveData)) return;
-  const v = document.createElement("video"); v.preload = "metadata"; v.muted = true; v.setAttribute("referrerpolicy", "no-referrer"); v.src = p.file_url; vAquecido = v;
+  const criar = () => {
+    if (tok !== vAqTok) return;
+    const v = document.createElement("video"); v.preload = "metadata"; v.muted = true; v.setAttribute("playsinline", ""); v.setAttribute("referrerpolicy", "no-referrer"); v.dataset.u = p.file_url;
+    const sv = vidSrc(p.file_url); v.dataset.px = sv !== p.file_url ? "1" : ""; v.src = sv; vAquecido = v;
+    const cur = document.querySelector("#vMid .pl video");        // quando o vídeo atual já tem uns 15 s de folga (ou acabou de baixar), o próximo baixa de verdade
+    if (cur) {
+      const sobe = () => {
+        if (tok !== vAqTok || !document.contains(cur)) { cur.removeEventListener("progress", sobe); return; }
+        try { const b = cur.buffered, fim = b.length ? b.end(b.length - 1) : 0; if (cur.duration && (fim >= cur.duration - 0.5 || fim - cur.currentTime >= 15)) { v.preload = "auto"; cur.removeEventListener("progress", sobe); } } catch {}
+      };
+      cur.addEventListener("progress", sobe); sobe();
+    }
+  };
+  const atual = document.querySelector("#vMid .pl video");
+  if (atual && atual.readyState < 3) { let feito = false; const vai = () => { if (feito) return; feito = true; atual.removeEventListener("canplay", vai); criar(); }; atual.addEventListener("canplay", vai); setTimeout(vai, 5000); }
+  else criar();
+}
+function aquecerAgora(p) {   // o mouse parou em cima de um vídeo da grade: começa a baixar o início já, para abrir mais rápido
+  if (!p || tipoDe(p) !== "video" || !$("viewer").hidden || (navigator.connection && navigator.connection.saveData)) return;
+  if (vAquecido && vAquecido.dataset.u === p.file_url) { vAquecido.preload = "auto"; return; }
+  ++vAqTok; if (vAquecido) { vAquecido.removeAttribute("src"); vAquecido.load(); }
+  const v = document.createElement("video"); v.preload = "auto"; v.muted = true; v.setAttribute("playsinline", ""); v.setAttribute("referrerpolicy", "no-referrer"); v.dataset.u = p.file_url;
+  const sv = vidSrc(p.file_url); v.dataset.px = sv !== p.file_url ? "1" : ""; v.src = sv; vAquecido = v;
 }
 function mostrarViewer(i) {
   const p = gridPosts[i]; if (!p) return;
@@ -3483,6 +3527,7 @@ function mostrarViewer(i) {
   $("vGal").textContent = galTem(p.id) ? "♥ Na galeria" : "♡ Galeria";
   mostrarTags(p);
   aquecerProximo(gridPosts[i + 1]);
+  for (const q of [p, gridPosts[i + 1]]) if (q && tipoDe(q) === "video") preconectar(q.file_url);
 }
 function fecharViewer() { aquecerProximo(null); playerLimpar(); $("viewer").hidden = true; $("vTags").hidden = true; $("vMid").innerHTML = ""; document.body.style.overflow = ""; vI = -1; }
 async function irViewer(d) {
@@ -3502,6 +3547,13 @@ $("grid").addEventListener("click", e => {
   if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
   e.preventDefault(); mostrarViewer(+a.dataset.i);
 });
+let hoverT = 0;
+$("grid").addEventListener("mouseover", e => {                   // passou o mouse num vídeo: já conecta e, se ficar ali um instante, começa a baixar
+  const a = e.target.closest(".gitem"), q = a && gridPosts[+a.dataset.i];
+  if (!q || tipoDe(q) !== "video") return;
+  preconectar(q.file_url); clearTimeout(hoverT); hoverT = setTimeout(() => aquecerAgora(q), 150);
+});
+$("grid").addEventListener("mouseout", () => clearTimeout(hoverT));
 $("vFechar").onclick = fecharViewer;
 $("vPrev").onclick = () => irViewer(-1);
 $("vNext").onclick = () => irViewer(1);
@@ -4420,11 +4472,17 @@ setTimeout(() => autoAtualizar(false), 800);
   const _mostrarViewer = mostrarViewer;
   mostrarViewer = function (i) {
     _mostrarViewer(i);
-    [i + 1, i - 1, i + 2].forEach(k => {
+    const adiantar = () => [i + 1, i - 1, i + 2].forEach(k => {
       const p = gridPosts[k]; if (!p || tipoDe(p) === "video") return;
       const im = new Image(); im.referrerPolicy = "no-referrer"; im.src = tipoDe(p) === "gif" ? p.file_url : (p.sample_url || p.file_url);
     });
+    const atual = document.querySelector("#vMid .pl video");
+    if (atual && atual.readyState < 3) {                       // vídeo carregando: não disputa a internet com ele
+      let feito = false; const vai = () => { if (feito) return; feito = true; atual.removeEventListener("canplay", vai); if (vI === i) adiantar(); };
+      atual.addEventListener("canplay", vai); setTimeout(vai, 6000);
+    } else adiantar();
   };
+
 })();
 
 /* Atalho "/" para pesquisar */
@@ -4641,12 +4699,26 @@ try { renderHome(); } catch {}
 
 /* ---------- Player interno: imagem progressiva, vídeo com controles, passagem automática ---------- */
 var pTimer = null, pAuto = 0, pTok = 0;
-const pVol = () => { try { return JSON.parse(LS.get("n34_vol", '{"v":1,"m":false}')); } catch { return { v: 1, m: false }; } };
+const pVol = () => {                                          // volume salvo; qualquer valor estranho vira o padrão (antes um valor ruim travava o player)
+  try { const o = JSON.parse(LS.get("n34_vol", '{"v":1,"m":false}')) || {}, v = Number(o.v); return { v: Number.isFinite(v) ? Math.min(1, Math.max(0, v)) : 1, m: o.m === true }; }
+  catch { return { v: 1, m: false }; }
+};
+const vidSrc = u => {                                         // vídeo do Rule 34: direto, ou pelo CloudFlare Proxy se a opção estiver ligada (configurações)
+  try {
+    if (LS.get("n34_vidpx", "0") !== "1" || !minDc || !minDc.px || (minPxV !== null && minPxV < 8)) return u;
+    if (!/(^|\.)rule34\.xxx$/.test(new URL(u).hostname)) return u;
+    return String(minDc.px).replace(/\/+$/, "") + "/img?u=" + encodeURIComponent(u);
+  } catch { return u; }
+};
 const pFmt = t => { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0"); };
 const pPre = new Set();
 let pOrig = null;
 const qualAlta = () => LS.get("n34_qual", "1") !== "0" && !(navigator.connection && navigator.connection.saveData);
-function playerLimpar() { clearTimeout(pTimer); pTok++; if (pOrig) { pOrig.onload = pOrig.onerror = null; pOrig.src = ""; pOrig = null; } }
+function playerLimpar() {
+  clearTimeout(pTimer); pTok++;
+  document.querySelectorAll(".pl video").forEach(v => { try { v.pause(); v.removeAttribute("src"); v.load(); } catch {} });   // tirar o <video> da tela NÃO cancela o download: ele seguia baixando e disputava a conexão com o próximo
+ if (pOrig) { pOrig.onload = pOrig.onerror = null; pOrig.src = ""; pOrig = null; }
+}
 /* a imagem aparece logo na versão reduzida (rápida) e troca sozinha pela ORIGINAL assim que ela termina de carregar */
 function subirOriginal(el, m, tok, forcar) {
   if ((!forcar && !qualAlta()) || m.tipo !== "imagem" || !m.full || !extImg(m.full) || m.full === (m.sample || m.full)) return;
@@ -4702,13 +4774,31 @@ addEventListener("keydown", e => {   // teclado no post longo: ↑ ↓ PageUp Pa
 });
 function playerVideo(box, m, ctx) {
   const vol = pVol(), seguir = ctx.avancar && pAuto;
-  box.innerHTML = `<div class="pl"><video preload="auto" playsinline ${seguir ? "" : "loop"} poster="${esc(extImg(m.sample) ? m.sample : (m.thumb || ""))}" src="${esc(m.full)}"></video><div class="plspin on"></div><div class="plc">
+  const pre = vAquecido && vAquecido.dataset.u === m.full ? vAquecido : null;   // o próximo vídeo já estava aquecido: usa ele (conexão aberta e início já baixado)
+  box.innerHTML = `<div class="pl"><video preload="auto" playsinline referrerpolicy="no-referrer" ${seguir ? "" : "loop"} poster="${esc(extImg(m.sample) ? m.sample : (m.thumb || ""))}"${pre ? "" : ` src="${esc(vidSrc(m.full))}"`}></video><div class="plspin on"></div><div class="plc">
     <button type="button" class="plb pp" aria-label="Pausar">❚❚</button><span class="t1">0:00</span>
     <div class="plseek"><div class="tr"><div class="bf"></div><div class="ps"></div></div><input type="range" min="0" max="1000" value="0" aria-label="Posição"></div>
-    <span class="t2">0:00</span><button type="button" class="plb mu" aria-label="Som">♪</button><button type="button" class="plb sp">1x</button><button type="button" class="plb fs" aria-label="Tela cheia">⛶</button></div></div>`;
+    <span class="t2">0:00</span><div class="plvol"><button type="button" class="plb mu" aria-label="Silenciar"></button><input type="range" class="plvs" min="0" max="100" value="100" aria-label="Volume"></div><button type="button" class="plb sp">1x</button><button type="button" class="plb fs" aria-label="Tela cheia">⛶</button></div></div>`;
+  if (pre) { const novo = box.querySelector("video"); vAquecido = null; vAqTok++; pre.preload = "auto"; pre.loop = novo.loop; pre.poster = novo.poster; pre.className = novo.className; novo.replaceWith(pre); }
   const v = box.querySelector("video"), q = s => box.querySelector(s), sp = q(".plspin"), inp = q("input");
   let seeking = false, auto = false;
+  if (!pre) v.dataset.px = vidSrc(m.full) !== m.full ? "1" : "";
   v.volume = vol.v; v.muted = vol.m;
+  sp.insertAdjacentHTML("afterend", '<div class="plinfo"></div>');   // "12 s · carregado 8 s de 30 s": mostra onde está a demora
+  const info = q(".plinfo"), t0 = performance.now(); let pronto = false;
+  const seg = () => (performance.now() - t0) / 1000, via = () => (v.dataset.px === "1" ? " · proxy" : "");
+  const tick = setInterval(() => {
+    if (!document.contains(v) || pronto) { clearInterval(tick); return; }
+    if (v.readyState >= 3) { pronto = true; clearInterval(tick); return; }
+    if (seg() < 1.5 || !sp.classList.contains("on")) { info.classList.remove("on"); return; }
+    let b = 0; try { const r = v.buffered; for (let k = 0; k < r.length; k++) if (r.end(k) > b) b = r.end(k); } catch {}
+    info.textContent = Math.floor(seg()) + " s · " + (b > 0.5 ? "carregado " + Math.floor(b) + " s" + (v.duration ? " de " + Math.floor(v.duration) + " s" : "") : "aguardando o servidor…") + via();
+    info.classList.add("on");
+  }, 500);
+  v.addEventListener("canplay", () => {
+    if (pronto) return; pronto = true; clearInterval(tick);
+    if (seg() >= 1.5) { info.textContent = "Pronto em " + seg().toFixed(1).replace(".", ",") + " s" + via(); info.classList.add("on"); setTimeout(() => info.classList.remove("on"), 2500); }
+  });
   const upd = () => {
     const d = v.duration || 0, p = d ? v.currentTime / d : 0;
     q(".t1").textContent = pFmt(v.currentTime); q(".t2").textContent = pFmt(d); q(".ps").style.width = p * 100 + "%";
@@ -4720,17 +4810,32 @@ function playerVideo(box, m, ctx) {
   v.addEventListener("canplay", () => sp.classList.remove("on"));
   v.addEventListener("playing", () => { sp.classList.remove("on"); q(".pp").textContent = "❚❚"; });
   v.addEventListener("pause", () => { q(".pp").textContent = "▶"; });
-  v.addEventListener("volumechange", () => { if (!auto) LS.set("n34_vol", JSON.stringify({ v: v.volume, m: v.muted })); q(".mu").style.opacity = v.muted || !v.volume ? 0.45 : 1; });
+  const mu = q(".mu"), vs = q(".plvs"), SP = '<path d="M11 5 6 9H3v6h3l5 4z"/>';
+  const ICO = { mudo: SP + '<path d="M22 9l-6 6M16 9l6 6"/>', baixo: SP + '<path d="M15.5 9a4 4 0 0 1 0 6"/>', alto: SP + '<path d="M15.5 9a4 4 0 0 1 0 6M18.5 6a8 8 0 0 1 0 12"/>' };
+  const pintaVol = () => {                                   // ícone de alto-falante conforme o volume + posição do controle
+    const n = v.muted || !v.volume ? 0 : v.volume;
+    mu.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + (n === 0 ? ICO.mudo : n < 0.5 ? ICO.baixo : ICO.alto) + "</svg>";
+    mu.setAttribute("aria-label", n === 0 ? "Ativar o som" : "Silenciar"); mu.title = n === 0 ? "Ativar o som (M)" : "Silenciar (M)";
+    vs.value = Math.round(n * 100); vs.style.setProperty("--v", vs.value + "%");
+  };
+  v.addEventListener("volumechange", () => { if (!auto) LS.set("n34_vol", JSON.stringify({ v: v.volume, m: v.muted })); pintaVol(); });
+  vs.addEventListener("input", () => { const n = vs.value / 100; v.volume = n; v.muted = n === 0; });
   v.addEventListener("ended", () => { if (ctx.avancar && pAuto) ctx.avancar(); });
-  v.addEventListener("error", () => { sp.classList.remove("on"); toast("Não consegui reproduzir esse vídeo"); });
+  v.addEventListener("error", () => {
+    if (v.dataset.px === "1" && !v.dataset.fb) { v.dataset.fb = "1"; v.dataset.px = ""; v.src = m.full; v.load(); v.play().catch(() => {}); return; }   // o proxy falhou: tenta direto
+    sp.classList.remove("on"); toast("Não consegui reproduzir esse vídeo");
+  });
   const alterna = () => (v.paused ? v.play() : v.pause());
   v.addEventListener("click", alterna); q(".pp").onclick = alterna;
-  q(".mu").onclick = () => { v.muted = !v.muted; };
+  mu.onclick = () => { if (v.muted || !v.volume) { v.muted = false; if (v.volume < 0.05) v.volume = 0.5; } else v.muted = true; };
+  pintaVol();
   q(".sp").onclick = e => { const ls = [1, 1.25, 1.5, 2, 0.5], i = (ls.indexOf(v.playbackRate) + 1) % ls.length; v.playbackRate = ls[i]; e.target.textContent = ls[i] + "x"; };
   q(".fs").onclick = () => { if (document.fullscreenElement) document.exitFullscreen(); else if (v.requestFullscreen) v.requestFullscreen(); else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen(); };
   inp.addEventListener("input", () => { seeking = true; if (v.duration) v.currentTime = v.duration * inp.value / 1000; });
   inp.addEventListener("change", () => { seeking = false; });
   q(".plc").addEventListener("pointerdown", e => e.stopPropagation());
+  if (v.readyState >= 3) sp.classList.remove("on");
+  upd();
   v.play().catch(() => { auto = true; v.muted = true; v.play().catch(() => { q(".pp").textContent = "▶"; sp.classList.remove("on"); }).finally(() => { auto = false; }); });
 }
 const grpMi = it => it ? { id: it.id, tipo: it.v ? "video" : (/\.gif(\?|$)/i.test(it.f || "") ? "gif" : "imagem"), thumb: it.p, sample: it.s, full: it.f } : null;
@@ -4740,6 +4845,7 @@ addEventListener("keydown", e => {   // atalhos do player: espaço, M, F, J/L
   const k = e.key.toLowerCase();
   if (k === " ") { e.preventDefault(); v.paused ? v.play() : v.pause(); }
   else if (k === "m") v.muted = !v.muted;
+  else if (k === "arrowup" || k === "arrowdown") { e.preventDefault(); v.muted = false; v.volume = Math.min(1, Math.max(0, Math.round((v.volume + (k === "arrowup" ? 0.1 : -0.1)) * 10) / 10)); }
   else if (k === "f") { document.fullscreenElement ? document.exitFullscreen() : v.requestFullscreen && v.requestFullscreen(); }
   else if (k === "j") v.currentTime = Math.max(0, v.currentTime - 5);
   else if (k === "l") v.currentTime += 5;
@@ -5087,6 +5193,16 @@ function aplicarEco() { document.documentElement.dataset.eco = ecoAtivo() ? "1" 
 $("optEco").onchange = e => { LS.set("n34_eco", e.target.checked ? "1" : "0"); aplicarEco(); };
 $("optQual").checked = LS.get("n34_qual", "1") !== "0";
 $("optQual").onchange = e => LS.set("n34_qual", e.target.checked ? "1" : "0");
+$("optVidPx").checked = LS.get("n34_vidpx", "0") === "1";
+$("optVidPx").onchange = async e => {
+  const el = e.target;
+  if (!el.checked) { LS.set("n34_vidpx", "0"); return; }
+  if (!minDc.px) { el.checked = false; toast("Configure o CloudFlare Proxy na aba Discord primeiro"); return; }
+  if (minPxV === null) await minPxVersao();
+  if (minPxV === null) { el.checked = false; toast("Não consegui falar com o proxy. Confira o endereço na aba Discord"); return; }
+  if (minPxV < 8) { el.checked = false; toast("Seu proxy é a versão " + minPxV + ". Cole o novo extras/discord-proxy.js (versão 8) no worker e clique em Deploy"); return; }
+  LS.set("n34_vidpx", "1"); toast("Vídeos agora passam pelo proxy");
+};
 aplicarEco();
 /* a opção "não lembrar a API key" foi removida: quem tinha ligado volta a ter a key lembrada normalmente */
 if (LS.get("n34_nolembrar") === "1") { const k = credKey(); LS.set("n34_nolembrar", "0"); if (k) guardarKey(k); }
@@ -6635,6 +6751,21 @@ function minLinksVideo(txt) {
   }
   return out;
 }
+/* Links de vídeo: antes todos começavam a baixar ao mesmo tempo, até os que estavam fora da tela. Agora só carregam quando chegam perto da tela, 2 por vez (ou na hora, se você tocar neles). */
+const minLvFila = []; let minLvAtivos = 0;
+const minLvObs = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { minLvObs.unobserve(en.target); minLvFila.push(en.target); minLvBombear(); } }), { rootMargin: "300px" });
+function minLvCarregar(v, ja) { if (v.getAttribute("src") || !v.dataset.src) return; v.preload = ja ? "auto" : "metadata"; v.src = v.dataset.src + "#t=0.1"; }
+function minLvBombear() {
+  while (minLvAtivos < 2 && minLvFila.length) {
+    const v = minLvFila.shift(); if (!v.isConnected || v.getAttribute("src")) continue;
+    minLvAtivos++; let fim = false, t = null;
+    const solta = () => { if (fim) return; fim = true; clearTimeout(t); v.removeEventListener("loadedmetadata", solta); v.removeEventListener("error", solta); minLvAtivos--; minLvBombear(); };
+    t = setTimeout(solta, 8000);                                  // servidor lento não prende a fila
+    v.addEventListener("loadedmetadata", solta); v.addEventListener("error", solta);
+    minLvCarregar(v);
+  }
+}
+function minLvObservar(root) { root.querySelectorAll("video[data-lv][data-src]").forEach(v => { if (!v.getAttribute("src")) minLvObs.observe(v); }); }
 let minLvSig = "", minLvMapa = new Map();
 function minLvDonos() {                                    // vídeo repetido em vários canais: só a mensagem MAIS ANTIGA (de qualquer canal) mostra o player
   const sig = minMsgs.length + ":" + minItens.length + ":" + (minDc.soDc || []).join(",") + JSON.stringify(minDc.dupCh || {});
@@ -6679,11 +6810,11 @@ function minChatPoster(it) { if (!it.th) return ""; const k = it.id + ":p"; let 
 function minChatMsgHtml(m, compacto) {
   const nome = m.au || "Imagem importada", hm = new Date(m.t).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
   const imgs = m.itens.map(it => minTipo(it) === "video"
-    ? `<div class="dcm-img dcm-vid" data-id="${esc(it.id)}"><video src="${minChatUrl(it)}"${it.th ? ` poster="${minChatPoster(it)}"` : ""} preload="metadata" controls playsinline></video><button class="dcm-exp" type="button" aria-label="Ampliar vídeo" title="Ampliar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button></div>`
+    ? `<div class="dcm-img dcm-vid" data-id="${esc(it.id)}"><video src="${minChatUrl(it)}"${it.th ? ` poster="${minChatPoster(it)}"` : ""} preload="${it.th ? "none" : "metadata"}" controls playsinline></video><button class="dcm-exp" type="button" aria-label="Ampliar vídeo" title="Ampliar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button></div>`
     : minGifParado(it) ? minGifHtmlChat(it)
     : `<div class="dcm-img" data-id="${esc(it.id)}"><img src="${minChatUrl(it)}" alt="" decoding="async">${minTipo(it) === "gif" ? '<span class="gbadge">GIF</span>' : ""}</div>`).join("");
   const dono = minLvDonos(), lv = !minOpt.links ? [] : minLinksVideo(m.txt).filter(l => { const d = dono.get(l.k); return !minDupAtivo(m.ch || (minDc.ids && minDc.ids[0]) || "") || !d || d.mid === m.k; });
-  const lvH = lv.map(l => `<div class="dcm-img dcm-vid dcm-lv"><video data-lv="1" src="${esc(l.u)}#t=0.1" preload="metadata" controls controlsList="nodownload" playsinline referrerpolicy="no-referrer"></video><button type="button" class="dcm-lvd" data-u="${esc(l.u)}" title="Baixar o vídeo" aria-label="Baixar o vídeo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg></button><a class="dcm-lva" href="${esc(l.u)}" target="_blank" rel="noopener noreferrer">Não consegui carregar o vídeo.<br>Abrir o link ↗</a></div>`).join("");
+  const lvH = lv.map(l => `<div class="dcm-img dcm-vid dcm-lv"><video data-lv="1" data-src="${esc(l.u)}" preload="none" controls controlsList="nodownload" playsinline referrerpolicy="no-referrer"></video><button type="button" class="dcm-lvd" data-u="${esc(l.u)}" title="Baixar o vídeo" aria-label="Baixar o vídeo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg></button><a class="dcm-lva" href="${esc(l.u)}" target="_blank" rel="noopener noreferrer">Não consegui carregar o vídeo.<br>Abrir o link ↗</a></div>`).join("");
   const imgsH = imgs || lvH ? `<div class="dcm-imgs">${imgs}${lvH}</div>` : "", tem = imgs || lvH ? " dcm-tem" : "";
   const txt = m.txt ? `<div class="dcm-txt">${minChatTexto(m.txt)}</div>` : "";
   const resp = /^\d+$/.test(m.k) ? '<div class="dcm-acoes"><button class="dcm-resp" type="button" title="Responder" aria-label="Responder">↩ Responder</button></div>' : "";
@@ -6724,7 +6855,7 @@ function minChatRender(modo) {
     if (!cres) html += minChatTemMais ? `<button type="button" class="dc-maisbtn" data-mais>Mostrar mais mensagens (${total - vis.length})</button>` : '<div class="dc-mais">Fim das mensagens</div>';
   }
   const vivos = new Set(); vis.forEach(m => m.itens.forEach(i => { vivos.add(i.id); vivos.add(i.id + ":p"); }));
-  L.innerHTML = html; minGifPreencher(L);
+  L.innerHTML = html; minGifPreencher(L); minLvObservar(L);
   for (const [id, u] of minChatUrls) if (!vivos.has(id)) { URL.revokeObjectURL(u); minChatUrls.delete(id); }
   if (modo === "fim") { L.scrollTop = cres ? L.scrollHeight : 0; minChatGrudar = cres; minChatFixar(); }
   else if (modo === "ancorar") { L.scrollTop = topoAntes + (L.scrollHeight - altAntes); minChatGrudar = false; }
@@ -6773,6 +6904,7 @@ $("dcLista").addEventListener("click", async ev => {      // botão de baixar do
   catch { toast("Não consegui baixar direto. O servidor do vídeo bloqueou; atualize o proxy (versão 7) ou use Abrir ↗."); }
   finally { b.classList.remove("baixando"); }
 });
+$("dcLista").addEventListener("pointerdown", e => { const v = e.target.closest && e.target.closest("video[data-lv]"); if (v) minLvCarregar(v, true); }, true);   // tocou no vídeo: carrega agora, sem esperar a fila
 $("dcLista").addEventListener("error", ev => { const v = ev.target; if (v && v.tagName === "VIDEO" && v.dataset.lv) { const b = v.closest(".dcm-lv"); if (b) b.classList.add("erro"); } }, true);   // link de vídeo que não carrega: mostra o link para abrir
 /* "Só importar de" (por exemplo, só as imagens da Reyna) */
 
