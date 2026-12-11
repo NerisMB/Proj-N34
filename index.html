@@ -1409,6 +1409,24 @@
   .vfonte { display:block; text-align:center; margin-top:2px; font-size:.64rem; letter-spacing:.02em; color:var(--muted); opacity:.38; text-decoration:none; }
   .vfonte:hover { opacity:.9; text-decoration:underline; }
   .vfonte[hidden] { display:none; }
+  /* ---- visualizador: contador de tags, origem e linha de informações ---- */
+  #vTags .tcount { color:#b9a5d6; font:500 .82rem var(--fd); }
+  #vTags .tcount b { color:#fff; font-weight:700; font-variant-numeric:tabular-nums; }
+  #viewer #vExtra .vfonte { display:flex; align-items:center; justify-content:center; gap:7px; width:max-content; max-width:100%; box-sizing:border-box; min-height:34px; margin:8px auto 4px; padding:0 14px; border:1px solid rgba(168,85,247,.45); border-radius:999px; background:rgba(168,85,247,.14); color:#d8c5f5; font-size:.82rem; letter-spacing:.01em; opacity:1; text-decoration:none; transition:border-color .18s, background .18s, color .18s; }
+  #viewer #vExtra .vfonte[hidden] { display:none; }
+  #viewer #vExtra .vfonte:hover { border-color:rgba(192,132,252,.6); background:rgba(168,85,247,.14); color:#f3e8ff; text-decoration:none; }
+  .vfonte.sem { border-color:rgba(255,255,255,.12) !important; background:rgba(255,255,255,.04) !important; color:var(--muted) !important; cursor:default; }
+  .vfonte svg { width:14px; height:14px; flex:none; fill:none; stroke:#c084fc; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+  .vfonte .vf-l { opacity:.75; }
+  .vfonte .vf-h { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:#fff; font-weight:700; }
+  .vfonte.sem .vf-h { color:var(--muted); font-weight:500; }
+  #viewer .vbar #vInfo { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:6px; margin-bottom:2px; }
+  #vInfo .vi { display:inline-flex; align-items:center; gap:5px; min-height:26px; padding:0 10px; border:1px solid rgba(255,255,255,.1); border-radius:999px; background:rgba(255,255,255,.05); color:#cdbbea; font:600 .76rem var(--fd); font-variant-numeric:tabular-nums; white-space:nowrap; }
+  #vInfo .vi svg { width:12px; height:12px; flex:none; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; opacity:.8; }
+  #vInfo .vi-pos { gap:1px; color:#fff; border-color:rgba(192,132,252,.45); background:rgba(168,85,247,.2); }
+  #vInfo .vi-pos small { color:#cdbbea; font:inherit; font-weight:500; }
+  #vInfo .vi-sc { color:#e9d5ff; border-color:rgba(168,85,247,.5); background:rgba(168,85,247,.16); }
+  #vInfo .vi-sc svg { fill:#c084fc; stroke:none; opacity:1; }
   /* ===== posts longos (webtoon): largura da tela, rolando para baixo ===== */
   .longo { overflow-y:auto !important; overflow-x:hidden !important; touch-action:pan-y pinch-zoom !important; display:block !important; text-align:center; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; outline:none; scrollbar-width:thin; }
   .longo .pl { display:block; transform:none !important; }
@@ -3408,7 +3426,7 @@ async function mostrarTags(p) {
   });
   const nOcultas = secs.length && TAG_SECOES.filter(([k]) => grupos[k] && grupos[k].length && !SECAO_ABERTA.has(k)).length;
   box.classList.toggle("oculto", tagsOcultas);
-  box.innerHTML = `<div class="ttop"><span>${todas.length} tags</span><span class="tbtns">${nOcultas ? '<button type="button" class="texp" aria-expanded="false">Abrir todas</button>' : ""}<button type="button" class="thide" aria-pressed="${tagsOcultas}">${tagsOcultas ? "Mostrar tags" : "Esconder tags"}</button></span></div>` + secs.join("") +
+  box.innerHTML = `<div class="ttop"><span class="tcount"><b>${todas.length}</b> ${todas.length === 1 ? "tag" : "tags"}</span><span class="tbtns">${nOcultas ? '<button type="button" class="texp" aria-expanded="false">Abrir todas</button>' : ""}<button type="button" class="thide" aria-pressed="${tagsOcultas}">${tagsOcultas ? "Mostrar tags" : "Esconder tags"}</button></span></div>` + secs.join("") +
     (cat ? "" : '<span class="vazio">Não consegui separar artista, copyright e personagem. Tente abrir o post de novo.</span>');
 }
 /* estrela do artista no visualizador: vai para os Favoritos (a do personagem continua sendo "seguir") */
@@ -3456,7 +3474,11 @@ function mostrarViewer(i) {
   const t = tipoDe(p);
   playerMidia($("vMid"), { id: p.id, tipo: t, thumb: p.preview_url, sample: p.sample_url, full: p.file_url, w: p.width, h: p.height }, { avancar: () => { if (!$("viewer").hidden) $("vNext").click(); } });
   const d = postDate(p);
-  $("vInfo").textContent = `${i + 1}/${gridPosts.length}${isNaN(d) ? "" : " · " + fmtData(d)}${p.score != null ? " · ▲ " + p.score : ""}`;
+  { const vi = $("vInfo"); vi.textContent = "";
+    const mk = (cls, html, tit) => { const e = document.createElement("span"); e.className = "vi " + cls; e.innerHTML = html; if (tit) e.title = tit; vi.appendChild(e); };
+    mk("vi-pos", (i + 1) + "<small>/" + gridPosts.length + "</small>", "Posição na lista");
+    if (!isNaN(d)) mk("vi-data", '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>' + fmtData(d), "Data do post");
+    if (p.score != null) mk("vi-sc", '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 1.2l4 7H1z"/></svg>' + Number(p.score).toLocaleString("pt-BR"), "Pontuação"); }
   $("vSite").href = linkPost(p.id);
   $("vGal").textContent = galTem(p.id) ? "♥ Na galeria" : "♡ Galeria";
   mostrarTags(p);
@@ -5773,10 +5795,20 @@ $("vCom").addEventListener("click", e => {
   else if (b.dataset.a === "retry") { comCache.delete(String(comP.id)); comRender(comP); }
 });
 function fonteRender(p) {
-  const a = $("vFonte"), u = String((p && p.source) || "").trim();
-  if (!/^https?:\/\/\S+$/i.test(u)) { a.hidden = true; a.removeAttribute("href"); return; }
+  const a = $("vFonte"), bruto = String((p && p.source) || "").trim();
+  const ic = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>';
+  let u = (bruto.match(/https?:\/\/[^\s<>"']+/i) || [])[0] || "";                      // o campo pode trazer vários links ou texto solto: usa o primeiro link
+  if (!u) { const d = bruto.match(/(?:^|\s)((?:www\.)?[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,}(?:\/[^\s]*)?)/i); if (d) u = "https://" + d[1]; }
+  a.classList.toggle("sem", !u);
+  if (!u) {                                                   // sem link: mostra o texto (se houver) ou avisa que o post não informa a origem
+    a.removeAttribute("href"); a.removeAttribute("target"); a.title = bruto || "Este post não informa a origem";
+    a.innerHTML = ic + '<span class="vf-l">Origem</span><span class="vf-h"></span>';
+    a.querySelector(".vf-h").textContent = bruto ? bruto.slice(0, 60) : "não informada"; a.hidden = false; return;
+  }
   let h = u; try { h = new URL(u).hostname.replace(/^www\./, ""); } catch {}
-  a.href = u; a.textContent = "origem: " + h + " ↗"; a.title = u; a.hidden = false;
+  a.href = u; a.target = "_blank"; a.title = u;
+  a.innerHTML = ic + '<span class="vf-l">Origem</span><span class="vf-h"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>';
+  a.querySelector(".vf-h").textContent = h; a.hidden = false;
 }
 { const mv = mostrarViewer; mostrarViewer = function (i) { mv(i); try { const p = gridPosts[i]; fonteRender(p); comRender(p); } catch {} }; }
 new MutationObserver(() => { if ($("viewer").hidden) { $("vCom").hidden = true; $("vCom").innerHTML = ""; $("vFonte").hidden = true; comSeq++; } }).observe($("viewer"), { attributes: true, attributeFilter: ["hidden"] });
