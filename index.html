@@ -713,24 +713,9 @@
   .plimg.blur { filter:blur(10px); }
   .plspin { position:absolute; left:50%; top:50%; z-index:3; width:44px; height:44px; margin:-22px 0 0 -22px; border:3px solid rgba(255,255,255,.25); border-top-color:#c084fc; border-radius:50%; animation:plgira .8s linear infinite; opacity:0; pointer-events:none; transition:opacity .2s; }
   .plspin.on { opacity:1; }
-  .plinfo { position:absolute; left:50%; top:calc(50% + 40px); transform:translateX(-50%); z-index:3; padding:3px 11px; border-radius:99px; background:rgba(12,5,22,.78); color:#e9d5ff; font:600 .72rem var(--fd); white-space:nowrap; opacity:0; transition:opacity .2s; pointer-events:none; }
-  .plinfo.on { opacity:1; }
   @keyframes plgira { to { transform:rotate(360deg); } }
   .plc { position:absolute; left:8px; right:8px; bottom:8px; z-index:4; display:flex; align-items:center; gap:8px; padding:6px 10px; border-radius:14px; background:rgba(12,5,22,.72); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); color:#fff; font-size:.78rem; }
   .plb { min-width:34px; height:32px; padding:0 8px; border:0; border-radius:10px; background:rgba(255,255,255,.1); color:#fff; font:600 .8rem var(--fd); cursor:pointer; }
-  .plvol { display:flex; align-items:center; }
-  .plvol .mu { display:grid; place-items:center; width:34px; padding:0; }
-  .plvol .mu svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
-  .plvol .mu svg path:first-child { fill:currentColor; }
-  .plvs { --v:100%; -webkit-appearance:none; appearance:none; width:0; opacity:0; margin:0; height:22px; padding:0; border:0; background:transparent; cursor:pointer; transition:width .18s, opacity .18s, margin .18s; }
-  .plvol:hover .plvs, .plvol:focus-within .plvs { width:80px; opacity:1; margin:0 6px 0 4px; }
-  .plvs::-webkit-slider-runnable-track { height:4px; border-radius:99px; background:linear-gradient(90deg,#c084fc var(--v),rgba(255,255,255,.22) var(--v)); }
-  .plvs::-webkit-slider-thumb { -webkit-appearance:none; width:13px; height:13px; margin-top:-4.5px; border-radius:50%; background:#fff; }
-  .plvs::-moz-range-track { height:4px; border-radius:99px; background:rgba(255,255,255,.22); }
-  .plvs::-moz-range-progress { height:4px; border-radius:99px; background:#c084fc; }
-  .plvs::-moz-range-thumb { width:13px; height:13px; border:0; border-radius:50%; background:#fff; }
-  @media (hover:none) { .plvs { width:64px; opacity:1; margin:0 4px 0 2px; } }          /* tela de toque: slider sempre visível (tablet)... */
-  @media (hover:none) and (max-width:520px) { .plvs { display:none; } }                 /* ...e escondido no celular, que tem os botões de volume do aparelho */
   .plseek { position:relative; flex:1; display:flex; align-items:center; height:22px; }
   .plseek .tr { position:absolute; left:0; right:0; height:4px; overflow:hidden; border-radius:99px; background:rgba(255,255,255,.18); }
   .plseek .bf, .plseek .ps { position:absolute; left:0; top:0; bottom:0; width:0; }
@@ -1424,24 +1409,6 @@
   .vfonte { display:block; text-align:center; margin-top:2px; font-size:.64rem; letter-spacing:.02em; color:var(--muted); opacity:.38; text-decoration:none; }
   .vfonte:hover { opacity:.9; text-decoration:underline; }
   .vfonte[hidden] { display:none; }
-  /* ---- visualizador: contador de tags, origem e linha de informações ---- */
-  #vTags .tcount { color:#b9a5d6; font:500 .82rem var(--fd); }
-  #vTags .tcount b { color:#fff; font-weight:700; font-variant-numeric:tabular-nums; }
-  #viewer #vExtra .vfonte { display:flex; align-items:center; justify-content:center; gap:7px; width:max-content; max-width:100%; box-sizing:border-box; min-height:34px; margin:8px auto 4px; padding:0 14px; border:1px solid rgba(168,85,247,.45); border-radius:999px; background:rgba(168,85,247,.14); color:#d8c5f5; font-size:.82rem; letter-spacing:.01em; opacity:1; text-decoration:none; transition:border-color .18s, background .18s, color .18s; }
-  #viewer #vExtra .vfonte[hidden] { display:none; }
-  #viewer #vExtra .vfonte:hover { border-color:rgba(192,132,252,.6); background:rgba(168,85,247,.14); color:#f3e8ff; text-decoration:none; }
-  .vfonte.sem { border-color:rgba(255,255,255,.12) !important; background:rgba(255,255,255,.04) !important; color:var(--muted) !important; cursor:default; }
-  .vfonte svg { width:14px; height:14px; flex:none; fill:none; stroke:#c084fc; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
-  .vfonte .vf-l { opacity:.75; }
-  .vfonte .vf-h { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:#fff; font-weight:700; }
-  .vfonte.sem .vf-h { color:var(--muted); font-weight:500; }
-  #viewer .vbar #vInfo { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:6px; margin-bottom:2px; }
-  #vInfo .vi { display:inline-flex; align-items:center; gap:5px; min-height:26px; padding:0 10px; border:1px solid rgba(255,255,255,.1); border-radius:999px; background:rgba(255,255,255,.05); color:#cdbbea; font:600 .76rem var(--fd); font-variant-numeric:tabular-nums; white-space:nowrap; }
-  #vInfo .vi svg { width:12px; height:12px; flex:none; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; opacity:.8; }
-  #vInfo .vi-pos { gap:1px; color:#fff; border-color:rgba(192,132,252,.45); background:rgba(168,85,247,.2); }
-  #vInfo .vi-pos small { color:#cdbbea; font:inherit; font-weight:500; }
-  #vInfo .vi-sc { color:#e9d5ff; border-color:rgba(168,85,247,.5); background:rgba(168,85,247,.16); }
-  #vInfo .vi-sc svg { fill:#c084fc; stroke:none; opacity:1; }
   /* ===== posts longos (webtoon): largura da tela, rolando para baixo ===== */
   .longo { overflow-y:auto !important; overflow-x:hidden !important; touch-action:pan-y pinch-zoom !important; display:block !important; text-align:center; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; outline:none; scrollbar-width:thin; }
   .longo .pl { display:block; transform:none !important; }
@@ -1561,6 +1528,62 @@
   #minVBody video { position:absolute; inset:0; margin:auto; width:auto; height:auto; max-width:100%; max-height:100%; border-radius:8px; background:#000; }
   #minView.dc #minVBody video { position:static; inset:auto; margin:auto; flex:none; max-width:100%; max-height:100%; width:auto; height:auto; border-radius:8px; }
   #minGrid .gth video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  /* fórum do Discord */
+  #dcForum { position:absolute; inset:0; z-index:2; overflow:auto; padding:14px 16px 22px; background:var(--dcb); }
+  #dcForum[hidden] { display:none; }
+  #minChat.forum .dc-lista, #minChat.forum .dc-fim, #minChat.forum .dc-comp, #minChat.forum .dc-resp, #minChat.forum .dc-anexos, #minChat.forum .dc-saida, #minChat.forum .dc-solte { display:none !important; }
+  .df-busca { display:flex; align-items:center; gap:10px; height:44px; padding:0 14px; border:1px solid var(--dcl); border-radius:12px; background:rgba(0,0,0,.35); }
+  .df-busca svg { width:20px; height:20px; flex:none; fill:none; stroke:var(--dcm); stroke-width:2; stroke-linecap:round; }
+  .df-busca input { flex:1; min-width:0; border:0; outline:0; background:none; color:var(--dcn); font:inherit; font-size:1rem; }
+  .df-filtros { display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin:12px 0; }
+  .df-filtros[hidden] { display:none; }
+  .df-ord { flex:none; width:auto; height:34px; padding:0 12px; border:1px solid var(--dcl); border-radius:999px; background:rgba(0,0,0,.3); color:var(--dcn); font:inherit; font-size:.82rem; }
+  .df-sep { width:1px; height:22px; margin:0 4px; background:var(--dcl); }
+  .df-tags { display:flex; flex-wrap:wrap; gap:8px; }
+  .df-chip { display:inline-flex; align-items:center; gap:5px; height:30px; padding:0 11px; border:1px solid var(--dcl); border-radius:999px; background:rgba(255,255,255,.04); color:var(--dcn); font:inherit; font-size:.8rem; cursor:pointer; }
+  .df-chip.on { border-color:var(--accent2); background:rgba(168,85,247,.28); }
+  .df-em { width:15px; height:15px; object-fit:contain; vertical-align:-3px; }
+  .df-post { display:flex; align-items:flex-start; justify-content:space-between; gap:14px; margin-bottom:10px; padding:14px 16px; border:1px solid var(--dcl); border-radius:12px; background:rgba(0,0,0,.28); color:var(--dcn); cursor:pointer; transition:background .15s, border-color .15s; }
+  .df-post:hover, .df-post:focus-visible { outline:0; background:rgba(168,85,247,.09); border-color:rgba(168,85,247,.5); }
+  .df-txt { min-width:0; display:flex; flex-direction:column; gap:6px; }
+  .df-tg { display:flex; flex-wrap:wrap; gap:6px; }
+  .df-tag { display:inline-flex; align-items:center; gap:4px; padding:2px 9px; border-radius:999px; background:rgba(255,255,255,.08); font-size:.72rem; }
+  .df-tit { margin:0; font-size:1.2rem; font-weight:700; line-height:1.25; color:#cbc0e4; overflow-wrap:anywhere; }
+  .df-au { font-size:.72rem; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--dcm); }
+  .df-meta { display:flex; align-items:center; gap:8px; font-size:.82rem; color:var(--dcm); }
+  .df-meta svg { width:14px; height:14px; fill:currentColor; }
+  .df-cap { flex:none; width:72px; height:72px; border-radius:8px; object-fit:cover; background:#150a26; }
+  .df-vazio { padding:34px 10px; text-align:center; color:var(--dcm); line-height:1.7; }
+  /* leitor de doujinshi */
+  #dj { position:fixed; inset:0; z-index:2600; display:flex; flex-direction:column; background:#05020b; color:#fff; }
+  #dj[hidden] { display:none; }
+  .dj-bar { flex:none; display:flex; align-items:center; gap:4px; height:42px; padding:0 10px; background:rgba(30,20,46,.97); border-bottom:1px solid var(--line); }
+  .dj-bot { border-bottom:0; border-top:1px solid var(--line); padding-bottom:env(safe-area-inset-bottom,0px); height:calc(42px + env(safe-area-inset-bottom,0px)); }
+  .djb { display:grid; place-items:center; flex:none; min-width:34px; height:32px; padding:0 6px; border:0; border-radius:8px; background:none; color:#eadcff; cursor:pointer; }
+  .djb:hover { background:rgba(168,85,247,.25); }
+  .djb svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+  .dj-fl { flex:1; min-width:0; }
+  .dj-tit { margin-left:8px; max-width:32vw; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:.85rem; color:var(--muted); }
+  .dj-pg { display:flex; align-items:center; gap:6px; margin:0 6px; font-size:.9rem; color:#cfc3e6; white-space:nowrap; }
+  .dj-pg b { color:#fff; }
+  .dj-n { width:3.4ch; padding:0; border:0; border-bottom:1px solid transparent; background:none; color:#fff; font-weight:700; font-size:.9rem; font-family:inherit; text-align:right; outline:0; }
+  .dj-n:focus { border-bottom-color:var(--accent2); }
+  .dj-z { min-width:3.6ch; text-align:center; font-size:.85rem; color:#cfc3e6; }
+  .dj-vista { position:relative; flex:1; min-height:0; overflow:auto; background:#0a0612; }
+  .dj-vista.pag { display:flex; }
+  .dj-vista.pag .dj-img { margin:auto; flex:none; }
+  .dj-img { display:block; max-width:none; user-select:none; -webkit-user-drag:none; }
+  .dj-vista.rol .dj-img { margin:0 auto 6px; }
+  .dj-vista.rol .dj-img:not([data-ok]) { min-height:60vh; }
+  #djMenu { position:fixed; right:10px; z-index:2610; width:min(300px,calc(100vw - 20px)); padding:12px; border:1px solid var(--line); border-radius:12px; background:rgba(20,10,34,.98); box-shadow:0 14px 40px rgba(0,0,0,.6); }
+  #djMenu[hidden] { display:none; }
+  .dj-m-r { margin-bottom:10px; }
+  .dj-m-r:last-child { margin-bottom:0; }
+  .dj-m-t { display:block; margin-bottom:5px; font-size:.7rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+  .dj-seg { display:flex; gap:6px; }
+  .dj-seg button { flex:1; height:32px; border:1px solid var(--line); border-radius:8px; background:rgba(255,255,255,.05); color:var(--fg); font:inherit; font-size:.8rem; cursor:pointer; }
+  .dj-seg button.on { background:rgba(168,85,247,.4); border-color:var(--accent2); color:#fff; }
+  @media (max-width:560px) { .dj-tit { display:none; } .dj-bar { gap:0; padding:0 4px; } .dj-pg { margin:0 2px; font-size:.82rem; } }
   .dc-fim { position:absolute; left:50%; bottom:14px; transform:translateX(-50%); z-index:5; padding:8px 16px; border:0; border-radius:999px; background:linear-gradient(135deg,var(--accent2),var(--accent)); color:#fff; font-weight:600; font-size:.82rem; white-space:nowrap; box-shadow:0 4px 16px rgba(0,0,0,.45); cursor:pointer; }
   .dc-fim[hidden] { display:none; }
 
@@ -2364,6 +2387,11 @@
       <div class="dc-main">
         <div class="dc-topo"><button type="button" class="dc-menu" id="dcSideBtn" aria-label="Mostrar canais" title="Canais"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><span class="dc-hash">#</span><b id="dcCanal">canal</b><span class="dc-sep"></span><span id="dcSub" class="dc-sub"></span></div>
         <div class="dc-corpo">
+          <div class="dc-forum" id="dcForum" hidden>
+            <div class="df-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="dfBusca" type="text" placeholder="Buscar postagem…" autocomplete="off" aria-label="Buscar postagem"></div>
+            <div class="df-filtros" id="dfFiltros"><select id="dfOrd" class="df-ord" aria-label="Ordenar postagens"><option value="ativ">Atividade recente</option><option value="nov">Mais novas</option><option value="ant">Mais antigas</option><option value="com">Mais comentários</option></select><i class="df-sep"></i><div class="df-tags" id="dfTags"></div></div>
+            <div id="dfLista"></div>
+          </div>
           <div class="dc-lista" id="dcLista" tabindex="0" aria-label="Mensagens do canal"></div>
           <button class="dc-fim" id="dcFim" type="button" hidden aria-label="Ir para as mensagens mais recentes" title="Ir para as mensagens mais recentes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></button>
           <div class="dc-solte" id="dcSolte" hidden><div><b>Enviar para #<span id="dcSolteCanal">canal</span></b><small>Solte as imagens aqui</small></div></div>
@@ -2441,7 +2469,6 @@
         <button id="temaPadrao" class="ghost" type="button">Voltar ao roxo padrão</button>
         <label class="cfgchk"><input type="checkbox" id="optEco"> Modo economia (sem partículas e sem desfoque; poupa bateria)</label>
         <label class="cfgchk"><input type="checkbox" id="optQual"> Imagens em qualidade original no visualizador (usa mais dados)</label>
-        <label class="cfgchk"><input type="checkbox" id="optVidPx"> Vídeos pelo CloudFlare Proxy (teste: pode carregar mais rápido; precisa do proxy versão 8)</label>
         <label class="cfgchk"><input type="checkbox" id="optCom"> Mostrar os comentários do Rule 34 no visualizador</label>
       </section>
       <section class="cfgsec">
@@ -2557,6 +2584,7 @@
 
 <button id="btnBlk" class="fab" type="button" aria-label="Blacklist" title="Blacklist"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg></button>
 <div id="blkModal" hidden><div id="blkSheet"><div class="top"><b>Blacklist</b><button class="ghost" id="blkFechar" type="button">Fechar</button></div><div id="blkSlot"></div></div></div>
+<div id="dj" hidden role="dialog" aria-label="Leitor de doujinshi"><div class="dj-bar dj-top" id="djTop"></div><div class="dj-vista pag" id="djVista"></div><div class="dj-bar dj-bot" id="djBot"></div><div id="djMenu" hidden></div></div>
 <div id="viewer" hidden>
   <button class="ghost" id="vFechar" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <button class="vnav" id="vPrev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -3442,7 +3470,7 @@ async function mostrarTags(p) {
   });
   const nOcultas = secs.length && TAG_SECOES.filter(([k]) => grupos[k] && grupos[k].length && !SECAO_ABERTA.has(k)).length;
   box.classList.toggle("oculto", tagsOcultas);
-  box.innerHTML = `<div class="ttop"><span class="tcount"><b>${todas.length}</b> ${todas.length === 1 ? "tag" : "tags"}</span><span class="tbtns">${nOcultas ? '<button type="button" class="texp" aria-expanded="false">Abrir todas</button>' : ""}<button type="button" class="thide" aria-pressed="${tagsOcultas}">${tagsOcultas ? "Mostrar tags" : "Esconder tags"}</button></span></div>` + secs.join("") +
+  box.innerHTML = `<div class="ttop"><span>${todas.length} tags</span><span class="tbtns">${nOcultas ? '<button type="button" class="texp" aria-expanded="false">Abrir todas</button>' : ""}<button type="button" class="thide" aria-pressed="${tagsOcultas}">${tagsOcultas ? "Mostrar tags" : "Esconder tags"}</button></span></div>` + secs.join("") +
     (cat ? "" : '<span class="vazio">Não consegui separar artista, copyright e personagem. Tente abrir o post de novo.</span>');
 }
 /* estrela do artista no visualizador: vai para os Favoritos (a do personagem continua sendo "seguir") */
@@ -3478,39 +3506,11 @@ $("vTags").addEventListener("click", e => {
 
 /* ---------- Visualizador grande ---------- */
 let vI = -1;
-const pcOrig = new Set();
-function preconectar(u) {                                      // abre a conexão com o servidor do vídeo antes de precisar (economiza DNS + TLS)
-  try { const o = new URL(u, location.href).origin; if (o === location.origin || pcOrig.has(o)) return; pcOrig.add(o); const l = document.createElement("link"); l.rel = "preconnect"; l.href = o; document.head.appendChild(l); } catch {}
-}
 let vAquecido = null;
-let vAqTok = 0;
-function aquecerProximo(p) {   // abre a conexão e lê o cabeçalho do próximo vídeo; começa só depois que o atual já toca, para não disputar a internet com ele
-  const tok = ++vAqTok;
+function aquecerProximo(p) {   // começa a abrir a conexão/cabeçalho do próximo vídeo enquanto você assiste este
   if (vAquecido) { vAquecido.removeAttribute("src"); vAquecido.load(); vAquecido = null; }
   if (!p || tipoDe(p) !== "video" || (navigator.connection && navigator.connection.saveData)) return;
-  const criar = () => {
-    if (tok !== vAqTok) return;
-    const v = document.createElement("video"); v.preload = "metadata"; v.muted = true; v.setAttribute("playsinline", ""); v.setAttribute("referrerpolicy", "no-referrer"); v.dataset.u = p.file_url;
-    const sv = vidSrc(p.file_url); v.dataset.px = sv !== p.file_url ? "1" : ""; v.src = sv; vAquecido = v;
-    const cur = document.querySelector("#vMid .pl video");        // quando o vídeo atual já tem uns 15 s de folga (ou acabou de baixar), o próximo baixa de verdade
-    if (cur) {
-      const sobe = () => {
-        if (tok !== vAqTok || !document.contains(cur)) { cur.removeEventListener("progress", sobe); return; }
-        try { const b = cur.buffered, fim = b.length ? b.end(b.length - 1) : 0; if (cur.duration && (fim >= cur.duration - 0.5 || fim - cur.currentTime >= 15)) { v.preload = "auto"; cur.removeEventListener("progress", sobe); } } catch {}
-      };
-      cur.addEventListener("progress", sobe); sobe();
-    }
-  };
-  const atual = document.querySelector("#vMid .pl video");
-  if (atual && atual.readyState < 3) { let feito = false; const vai = () => { if (feito) return; feito = true; atual.removeEventListener("canplay", vai); criar(); }; atual.addEventListener("canplay", vai); setTimeout(vai, 5000); }
-  else criar();
-}
-function aquecerAgora(p) {   // o mouse parou em cima de um vídeo da grade: começa a baixar o início já, para abrir mais rápido
-  if (!p || tipoDe(p) !== "video" || !$("viewer").hidden || (navigator.connection && navigator.connection.saveData)) return;
-  if (vAquecido && vAquecido.dataset.u === p.file_url) { vAquecido.preload = "auto"; return; }
-  ++vAqTok; if (vAquecido) { vAquecido.removeAttribute("src"); vAquecido.load(); }
-  const v = document.createElement("video"); v.preload = "auto"; v.muted = true; v.setAttribute("playsinline", ""); v.setAttribute("referrerpolicy", "no-referrer"); v.dataset.u = p.file_url;
-  const sv = vidSrc(p.file_url); v.dataset.px = sv !== p.file_url ? "1" : ""; v.src = sv; vAquecido = v;
+  const v = document.createElement("video"); v.preload = "metadata"; v.muted = true; v.setAttribute("referrerpolicy", "no-referrer"); v.src = p.file_url; vAquecido = v;
 }
 function mostrarViewer(i) {
   const p = gridPosts[i]; if (!p) return;
@@ -3518,16 +3518,11 @@ function mostrarViewer(i) {
   const t = tipoDe(p);
   playerMidia($("vMid"), { id: p.id, tipo: t, thumb: p.preview_url, sample: p.sample_url, full: p.file_url, w: p.width, h: p.height }, { avancar: () => { if (!$("viewer").hidden) $("vNext").click(); } });
   const d = postDate(p);
-  { const vi = $("vInfo"); vi.textContent = "";
-    const mk = (cls, html, tit) => { const e = document.createElement("span"); e.className = "vi " + cls; e.innerHTML = html; if (tit) e.title = tit; vi.appendChild(e); };
-    mk("vi-pos", (i + 1) + "<small>/" + gridPosts.length + "</small>", "Posição na lista");
-    if (!isNaN(d)) mk("vi-data", '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>' + fmtData(d), "Data do post");
-    if (p.score != null) mk("vi-sc", '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 1.2l4 7H1z"/></svg>' + Number(p.score).toLocaleString("pt-BR"), "Pontuação"); }
+  $("vInfo").textContent = `${i + 1}/${gridPosts.length}${isNaN(d) ? "" : " · " + fmtData(d)}${p.score != null ? " · ▲ " + p.score : ""}`;
   $("vSite").href = linkPost(p.id);
   $("vGal").textContent = galTem(p.id) ? "♥ Na galeria" : "♡ Galeria";
   mostrarTags(p);
   aquecerProximo(gridPosts[i + 1]);
-  for (const q of [p, gridPosts[i + 1]]) if (q && tipoDe(q) === "video") preconectar(q.file_url);
 }
 function fecharViewer() { aquecerProximo(null); playerLimpar(); $("viewer").hidden = true; $("vTags").hidden = true; $("vMid").innerHTML = ""; document.body.style.overflow = ""; vI = -1; }
 async function irViewer(d) {
@@ -3547,13 +3542,6 @@ $("grid").addEventListener("click", e => {
   if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
   e.preventDefault(); mostrarViewer(+a.dataset.i);
 });
-let hoverT = 0;
-$("grid").addEventListener("mouseover", e => {                   // passou o mouse num vídeo: já conecta e, se ficar ali um instante, começa a baixar
-  const a = e.target.closest(".gitem"), q = a && gridPosts[+a.dataset.i];
-  if (!q || tipoDe(q) !== "video") return;
-  preconectar(q.file_url); clearTimeout(hoverT); hoverT = setTimeout(() => aquecerAgora(q), 150);
-});
-$("grid").addEventListener("mouseout", () => clearTimeout(hoverT));
 $("vFechar").onclick = fecharViewer;
 $("vPrev").onclick = () => irViewer(-1);
 $("vNext").onclick = () => irViewer(1);
@@ -4472,17 +4460,11 @@ setTimeout(() => autoAtualizar(false), 800);
   const _mostrarViewer = mostrarViewer;
   mostrarViewer = function (i) {
     _mostrarViewer(i);
-    const adiantar = () => [i + 1, i - 1, i + 2].forEach(k => {
+    [i + 1, i - 1, i + 2].forEach(k => {
       const p = gridPosts[k]; if (!p || tipoDe(p) === "video") return;
       const im = new Image(); im.referrerPolicy = "no-referrer"; im.src = tipoDe(p) === "gif" ? p.file_url : (p.sample_url || p.file_url);
     });
-    const atual = document.querySelector("#vMid .pl video");
-    if (atual && atual.readyState < 3) {                       // vídeo carregando: não disputa a internet com ele
-      let feito = false; const vai = () => { if (feito) return; feito = true; atual.removeEventListener("canplay", vai); if (vI === i) adiantar(); };
-      atual.addEventListener("canplay", vai); setTimeout(vai, 6000);
-    } else adiantar();
   };
-
 })();
 
 /* Atalho "/" para pesquisar */
@@ -4699,26 +4681,12 @@ try { renderHome(); } catch {}
 
 /* ---------- Player interno: imagem progressiva, vídeo com controles, passagem automática ---------- */
 var pTimer = null, pAuto = 0, pTok = 0;
-const pVol = () => {                                          // volume salvo; qualquer valor estranho vira o padrão (antes um valor ruim travava o player)
-  try { const o = JSON.parse(LS.get("n34_vol", '{"v":1,"m":false}')) || {}, v = Number(o.v); return { v: Number.isFinite(v) ? Math.min(1, Math.max(0, v)) : 1, m: o.m === true }; }
-  catch { return { v: 1, m: false }; }
-};
-const vidSrc = u => {                                         // vídeo do Rule 34: direto, ou pelo CloudFlare Proxy se a opção estiver ligada (configurações)
-  try {
-    if (LS.get("n34_vidpx", "0") !== "1" || !minDc || !minDc.px || (minPxV !== null && minPxV < 8)) return u;
-    if (!/(^|\.)rule34\.xxx$/.test(new URL(u).hostname)) return u;
-    return String(minDc.px).replace(/\/+$/, "") + "/img?u=" + encodeURIComponent(u);
-  } catch { return u; }
-};
+const pVol = () => { try { return JSON.parse(LS.get("n34_vol", '{"v":1,"m":false}')); } catch { return { v: 1, m: false }; } };
 const pFmt = t => { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0"); };
 const pPre = new Set();
 let pOrig = null;
 const qualAlta = () => LS.get("n34_qual", "1") !== "0" && !(navigator.connection && navigator.connection.saveData);
-function playerLimpar() {
-  clearTimeout(pTimer); pTok++;
-  document.querySelectorAll(".pl video").forEach(v => { try { v.pause(); v.removeAttribute("src"); v.load(); } catch {} });   // tirar o <video> da tela NÃO cancela o download: ele seguia baixando e disputava a conexão com o próximo
- if (pOrig) { pOrig.onload = pOrig.onerror = null; pOrig.src = ""; pOrig = null; }
-}
+function playerLimpar() { clearTimeout(pTimer); pTok++; if (pOrig) { pOrig.onload = pOrig.onerror = null; pOrig.src = ""; pOrig = null; } }
 /* a imagem aparece logo na versão reduzida (rápida) e troca sozinha pela ORIGINAL assim que ela termina de carregar */
 function subirOriginal(el, m, tok, forcar) {
   if ((!forcar && !qualAlta()) || m.tipo !== "imagem" || !m.full || !extImg(m.full) || m.full === (m.sample || m.full)) return;
@@ -4774,31 +4742,13 @@ addEventListener("keydown", e => {   // teclado no post longo: ↑ ↓ PageUp Pa
 });
 function playerVideo(box, m, ctx) {
   const vol = pVol(), seguir = ctx.avancar && pAuto;
-  const pre = vAquecido && vAquecido.dataset.u === m.full ? vAquecido : null;   // o próximo vídeo já estava aquecido: usa ele (conexão aberta e início já baixado)
-  box.innerHTML = `<div class="pl"><video preload="auto" playsinline referrerpolicy="no-referrer" ${seguir ? "" : "loop"} poster="${esc(extImg(m.sample) ? m.sample : (m.thumb || ""))}"${pre ? "" : ` src="${esc(vidSrc(m.full))}"`}></video><div class="plspin on"></div><div class="plc">
+  box.innerHTML = `<div class="pl"><video preload="auto" playsinline ${seguir ? "" : "loop"} poster="${esc(extImg(m.sample) ? m.sample : (m.thumb || ""))}" src="${esc(m.full)}"></video><div class="plspin on"></div><div class="plc">
     <button type="button" class="plb pp" aria-label="Pausar">❚❚</button><span class="t1">0:00</span>
     <div class="plseek"><div class="tr"><div class="bf"></div><div class="ps"></div></div><input type="range" min="0" max="1000" value="0" aria-label="Posição"></div>
-    <span class="t2">0:00</span><div class="plvol"><button type="button" class="plb mu" aria-label="Silenciar"></button><input type="range" class="plvs" min="0" max="100" value="100" aria-label="Volume"></div><button type="button" class="plb sp">1x</button><button type="button" class="plb fs" aria-label="Tela cheia">⛶</button></div></div>`;
-  if (pre) { const novo = box.querySelector("video"); vAquecido = null; vAqTok++; pre.preload = "auto"; pre.loop = novo.loop; pre.poster = novo.poster; pre.className = novo.className; novo.replaceWith(pre); }
+    <span class="t2">0:00</span><button type="button" class="plb mu" aria-label="Som">♪</button><button type="button" class="plb sp">1x</button><button type="button" class="plb fs" aria-label="Tela cheia">⛶</button></div></div>`;
   const v = box.querySelector("video"), q = s => box.querySelector(s), sp = q(".plspin"), inp = q("input");
   let seeking = false, auto = false;
-  if (!pre) v.dataset.px = vidSrc(m.full) !== m.full ? "1" : "";
   v.volume = vol.v; v.muted = vol.m;
-  sp.insertAdjacentHTML("afterend", '<div class="plinfo"></div>');   // "12 s · carregado 8 s de 30 s": mostra onde está a demora
-  const info = q(".plinfo"), t0 = performance.now(); let pronto = false;
-  const seg = () => (performance.now() - t0) / 1000, via = () => (v.dataset.px === "1" ? " · proxy" : "");
-  const tick = setInterval(() => {
-    if (!document.contains(v) || pronto) { clearInterval(tick); return; }
-    if (v.readyState >= 3) { pronto = true; clearInterval(tick); return; }
-    if (seg() < 1.5 || !sp.classList.contains("on")) { info.classList.remove("on"); return; }
-    let b = 0; try { const r = v.buffered; for (let k = 0; k < r.length; k++) if (r.end(k) > b) b = r.end(k); } catch {}
-    info.textContent = Math.floor(seg()) + " s · " + (b > 0.5 ? "carregado " + Math.floor(b) + " s" + (v.duration ? " de " + Math.floor(v.duration) + " s" : "") : "aguardando o servidor…") + via();
-    info.classList.add("on");
-  }, 500);
-  v.addEventListener("canplay", () => {
-    if (pronto) return; pronto = true; clearInterval(tick);
-    if (seg() >= 1.5) { info.textContent = "Pronto em " + seg().toFixed(1).replace(".", ",") + " s" + via(); info.classList.add("on"); setTimeout(() => info.classList.remove("on"), 2500); }
-  });
   const upd = () => {
     const d = v.duration || 0, p = d ? v.currentTime / d : 0;
     q(".t1").textContent = pFmt(v.currentTime); q(".t2").textContent = pFmt(d); q(".ps").style.width = p * 100 + "%";
@@ -4810,32 +4760,17 @@ function playerVideo(box, m, ctx) {
   v.addEventListener("canplay", () => sp.classList.remove("on"));
   v.addEventListener("playing", () => { sp.classList.remove("on"); q(".pp").textContent = "❚❚"; });
   v.addEventListener("pause", () => { q(".pp").textContent = "▶"; });
-  const mu = q(".mu"), vs = q(".plvs"), SP = '<path d="M11 5 6 9H3v6h3l5 4z"/>';
-  const ICO = { mudo: SP + '<path d="M22 9l-6 6M16 9l6 6"/>', baixo: SP + '<path d="M15.5 9a4 4 0 0 1 0 6"/>', alto: SP + '<path d="M15.5 9a4 4 0 0 1 0 6M18.5 6a8 8 0 0 1 0 12"/>' };
-  const pintaVol = () => {                                   // ícone de alto-falante conforme o volume + posição do controle
-    const n = v.muted || !v.volume ? 0 : v.volume;
-    mu.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + (n === 0 ? ICO.mudo : n < 0.5 ? ICO.baixo : ICO.alto) + "</svg>";
-    mu.setAttribute("aria-label", n === 0 ? "Ativar o som" : "Silenciar"); mu.title = n === 0 ? "Ativar o som (M)" : "Silenciar (M)";
-    vs.value = Math.round(n * 100); vs.style.setProperty("--v", vs.value + "%");
-  };
-  v.addEventListener("volumechange", () => { if (!auto) LS.set("n34_vol", JSON.stringify({ v: v.volume, m: v.muted })); pintaVol(); });
-  vs.addEventListener("input", () => { const n = vs.value / 100; v.volume = n; v.muted = n === 0; });
+  v.addEventListener("volumechange", () => { if (!auto) LS.set("n34_vol", JSON.stringify({ v: v.volume, m: v.muted })); q(".mu").style.opacity = v.muted || !v.volume ? 0.45 : 1; });
   v.addEventListener("ended", () => { if (ctx.avancar && pAuto) ctx.avancar(); });
-  v.addEventListener("error", () => {
-    if (v.dataset.px === "1" && !v.dataset.fb) { v.dataset.fb = "1"; v.dataset.px = ""; v.src = m.full; v.load(); v.play().catch(() => {}); return; }   // o proxy falhou: tenta direto
-    sp.classList.remove("on"); toast("Não consegui reproduzir esse vídeo");
-  });
+  v.addEventListener("error", () => { sp.classList.remove("on"); toast("Não consegui reproduzir esse vídeo"); });
   const alterna = () => (v.paused ? v.play() : v.pause());
   v.addEventListener("click", alterna); q(".pp").onclick = alterna;
-  mu.onclick = () => { if (v.muted || !v.volume) { v.muted = false; if (v.volume < 0.05) v.volume = 0.5; } else v.muted = true; };
-  pintaVol();
+  q(".mu").onclick = () => { v.muted = !v.muted; };
   q(".sp").onclick = e => { const ls = [1, 1.25, 1.5, 2, 0.5], i = (ls.indexOf(v.playbackRate) + 1) % ls.length; v.playbackRate = ls[i]; e.target.textContent = ls[i] + "x"; };
   q(".fs").onclick = () => { if (document.fullscreenElement) document.exitFullscreen(); else if (v.requestFullscreen) v.requestFullscreen(); else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen(); };
   inp.addEventListener("input", () => { seeking = true; if (v.duration) v.currentTime = v.duration * inp.value / 1000; });
   inp.addEventListener("change", () => { seeking = false; });
   q(".plc").addEventListener("pointerdown", e => e.stopPropagation());
-  if (v.readyState >= 3) sp.classList.remove("on");
-  upd();
   v.play().catch(() => { auto = true; v.muted = true; v.play().catch(() => { q(".pp").textContent = "▶"; sp.classList.remove("on"); }).finally(() => { auto = false; }); });
 }
 const grpMi = it => it ? { id: it.id, tipo: it.v ? "video" : (/\.gif(\?|$)/i.test(it.f || "") ? "gif" : "imagem"), thumb: it.p, sample: it.s, full: it.f } : null;
@@ -4845,7 +4780,6 @@ addEventListener("keydown", e => {   // atalhos do player: espaço, M, F, J/L
   const k = e.key.toLowerCase();
   if (k === " ") { e.preventDefault(); v.paused ? v.play() : v.pause(); }
   else if (k === "m") v.muted = !v.muted;
-  else if (k === "arrowup" || k === "arrowdown") { e.preventDefault(); v.muted = false; v.volume = Math.min(1, Math.max(0, Math.round((v.volume + (k === "arrowup" ? 0.1 : -0.1)) * 10) / 10)); }
   else if (k === "f") { document.fullscreenElement ? document.exitFullscreen() : v.requestFullscreen && v.requestFullscreen(); }
   else if (k === "j") v.currentTime = Math.max(0, v.currentTime - 5);
   else if (k === "l") v.currentTime += 5;
@@ -5193,16 +5127,6 @@ function aplicarEco() { document.documentElement.dataset.eco = ecoAtivo() ? "1" 
 $("optEco").onchange = e => { LS.set("n34_eco", e.target.checked ? "1" : "0"); aplicarEco(); };
 $("optQual").checked = LS.get("n34_qual", "1") !== "0";
 $("optQual").onchange = e => LS.set("n34_qual", e.target.checked ? "1" : "0");
-$("optVidPx").checked = LS.get("n34_vidpx", "0") === "1";
-$("optVidPx").onchange = async e => {
-  const el = e.target;
-  if (!el.checked) { LS.set("n34_vidpx", "0"); return; }
-  if (!minDc.px) { el.checked = false; toast("Configure o CloudFlare Proxy na aba Discord primeiro"); return; }
-  if (minPxV === null) await minPxVersao();
-  if (minPxV === null) { el.checked = false; toast("Não consegui falar com o proxy. Confira o endereço na aba Discord"); return; }
-  if (minPxV < 8) { el.checked = false; toast("Seu proxy é a versão " + minPxV + ". Cole o novo extras/discord-proxy.js (versão 8) no worker e clique em Deploy"); return; }
-  LS.set("n34_vidpx", "1"); toast("Vídeos agora passam pelo proxy");
-};
 aplicarEco();
 /* a opção "não lembrar a API key" foi removida: quem tinha ligado volta a ter a key lembrada normalmente */
 if (LS.get("n34_nolembrar") === "1") { const k = credKey(); LS.set("n34_nolembrar", "0"); if (k) guardarKey(k); }
@@ -5911,20 +5835,10 @@ $("vCom").addEventListener("click", e => {
   else if (b.dataset.a === "retry") { comCache.delete(String(comP.id)); comRender(comP); }
 });
 function fonteRender(p) {
-  const a = $("vFonte"), bruto = String((p && p.source) || "").trim();
-  const ic = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>';
-  let u = (bruto.match(/https?:\/\/[^\s<>"']+/i) || [])[0] || "";                      // o campo pode trazer vários links ou texto solto: usa o primeiro link
-  if (!u) { const d = bruto.match(/(?:^|\s)((?:www\.)?[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,}(?:\/[^\s]*)?)/i); if (d) u = "https://" + d[1]; }
-  a.classList.toggle("sem", !u);
-  if (!u) {                                                   // sem link: mostra o texto (se houver) ou avisa que o post não informa a origem
-    a.removeAttribute("href"); a.removeAttribute("target"); a.title = bruto || "Este post não informa a origem";
-    a.innerHTML = ic + '<span class="vf-l">Origem</span><span class="vf-h"></span>';
-    a.querySelector(".vf-h").textContent = bruto ? bruto.slice(0, 60) : "não informada"; a.hidden = false; return;
-  }
+  const a = $("vFonte"), u = String((p && p.source) || "").trim();
+  if (!/^https?:\/\/\S+$/i.test(u)) { a.hidden = true; a.removeAttribute("href"); return; }
   let h = u; try { h = new URL(u).hostname.replace(/^www\./, ""); } catch {}
-  a.href = u; a.target = "_blank"; a.title = u;
-  a.innerHTML = ic + '<span class="vf-l">Origem</span><span class="vf-h"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>';
-  a.querySelector(".vf-h").textContent = h; a.hidden = false;
+  a.href = u; a.textContent = "origem: " + h + " ↗"; a.title = u; a.hidden = false;
 }
 { const mv = mostrarViewer; mostrarViewer = function (i) { mv(i); try { const p = gridPosts[i]; fonteRender(p); comRender(p); } catch {} }; }
 new MutationObserver(() => { if ($("viewer").hidden) { $("vCom").hidden = true; $("vCom").innerHTML = ""; $("vFonte").hidden = true; comSeq++; } }).observe($("viewer"), { attributes: true, attributeFilter: ["hidden"] });
@@ -6205,7 +6119,7 @@ function minVerificaMais() {                               // rolagem infinita
 function minRender() {
   minUrls.forEach(u => URL.revokeObjectURL(u)); minUrls = [];
   minItens.sort(minCmpData);
-  const g = $("minGrid"), so = new Set(minDc.soDc || []), pool = minModo === "discord" || !so.size ? minItens : minItens.filter(i => !(i.ch && so.has(i.ch))),   // canais "só Discord" ficam fora da Galeria
+  const g = $("minGrid"), so = new Set(minDc.soDc || []), pool = minModo === "discord" || !so.size ? minItens : minItens.filter(i => !(i.ch && (so.has(i.ch) || (minDc.tp && so.has(minDc.tp[i.ch]))))),   // canais "só Discord" ficam fora da Galeria
   n = pool.length, base = minAutor ? pool.filter(i => i.au === minAutor) : pool;
   const cont = { todos: base.length, fav: 0, imagem: 0, gif: 0, video: 0 }; for (const it of base) { cont[minTipo(it)]++; if (it.fav) cont.fav++; }
   if (minFiltro !== "todos" && minFiltro !== "fav" && !cont[minFiltro]) minFiltro = "todos";
@@ -6542,14 +6456,14 @@ function minGifSet(v) {
     if (!minDc.tok) { toast("Conecte o Discord primeiro"); return; }
     if (!ch || !(minDc.ids || []).includes(ch)) { toast("O N34 não importa este canal"); return; }
     try { await minCarregar(); } catch { toast("Não consegui acessar as imagens guardadas"); return; }
-    const meus = minItens.filter(it => minChDe(it) === ch);
+    const meus = minItens.filter(it => minChDe(it) === ch || (minDc.tp && minDc.tp[it.ch] === ch));
     if (!await confirmar("Apagar e ressincronizar", "Excluindo: " + meus.length.toLocaleString("pt-BR") + (meus.length === 1 ? " mensagem" : " mensagens") + "\nCanal: #" + nome, "Apagar e ressincronizar", true, 3)) return;
     rx.disabled = rs.disabled = true; rx.textContent = "Apagando…";
     let forcou = false;
     try {
       if (minDcSincAndando) { toast("Terminando a sincronização em andamento…"); for (let k = 0; k < 240 && minDcSincAndando; k++) await minDcEspera(500); }
       if (minDcSincAndando) { toast("A sincronização anterior ainda não terminou. Nada foi apagado. Tente de novo em instantes."); return; }
-      try { await minDcApi("/channels/" + ch + "/messages?limit=1"); }          // só apaga se der para ler o canal agora (senão ficaria sem nada)
+      try { await minDcApi("/channels/" + ch + (minEhForum(ch) ? "" : "/messages?limit=1")); }          // só apaga se der para ler o canal agora (senão ficaria sem nada)
       catch (e) { toast("Nada foi apagado. Não consegui ler #" + nome + ": " + ((e && e.message) || "erro ao consultar o Discord")); return; }
       if ((minDc.soDc || []).includes(ch) && minDc.dupCh && minDc.dupCh[ch] === false) { delete minDc.dupCh[ch]; forcou = true; }   // repetidas ignoradas nesta importação, mesmo com a opção do canal desligada
       await minApagar(meus.map(i => i.id));
@@ -6751,21 +6665,6 @@ function minLinksVideo(txt) {
   }
   return out;
 }
-/* Links de vídeo: antes todos começavam a baixar ao mesmo tempo, até os que estavam fora da tela. Agora só carregam quando chegam perto da tela, 2 por vez (ou na hora, se você tocar neles). */
-const minLvFila = []; let minLvAtivos = 0;
-const minLvObs = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { minLvObs.unobserve(en.target); minLvFila.push(en.target); minLvBombear(); } }), { rootMargin: "300px" });
-function minLvCarregar(v, ja) { if (v.getAttribute("src") || !v.dataset.src) return; v.preload = ja ? "auto" : "metadata"; v.src = v.dataset.src + "#t=0.1"; }
-function minLvBombear() {
-  while (minLvAtivos < 2 && minLvFila.length) {
-    const v = minLvFila.shift(); if (!v.isConnected || v.getAttribute("src")) continue;
-    minLvAtivos++; let fim = false, t = null;
-    const solta = () => { if (fim) return; fim = true; clearTimeout(t); v.removeEventListener("loadedmetadata", solta); v.removeEventListener("error", solta); minLvAtivos--; minLvBombear(); };
-    t = setTimeout(solta, 8000);                                  // servidor lento não prende a fila
-    v.addEventListener("loadedmetadata", solta); v.addEventListener("error", solta);
-    minLvCarregar(v);
-  }
-}
-function minLvObservar(root) { root.querySelectorAll("video[data-lv][data-src]").forEach(v => { if (!v.getAttribute("src")) minLvObs.observe(v); }); }
 let minLvSig = "", minLvMapa = new Map();
 function minLvDonos() {                                    // vídeo repetido em vários canais: só a mensagem MAIS ANTIGA (de qualquer canal) mostra o player
   const sig = minMsgs.length + ":" + minItens.length + ":" + (minDc.soDc || []).join(",") + JSON.stringify(minDc.dupCh || {});
@@ -6810,11 +6709,11 @@ function minChatPoster(it) { if (!it.th) return ""; const k = it.id + ":p"; let 
 function minChatMsgHtml(m, compacto) {
   const nome = m.au || "Imagem importada", hm = new Date(m.t).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
   const imgs = m.itens.map(it => minTipo(it) === "video"
-    ? `<div class="dcm-img dcm-vid" data-id="${esc(it.id)}"><video src="${minChatUrl(it)}"${it.th ? ` poster="${minChatPoster(it)}"` : ""} preload="${it.th ? "none" : "metadata"}" controls playsinline></video><button class="dcm-exp" type="button" aria-label="Ampliar vídeo" title="Ampliar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button></div>`
+    ? `<div class="dcm-img dcm-vid" data-id="${esc(it.id)}"><video src="${minChatUrl(it)}"${it.th ? ` poster="${minChatPoster(it)}"` : ""} preload="metadata" controls playsinline></video><button class="dcm-exp" type="button" aria-label="Ampliar vídeo" title="Ampliar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button></div>`
     : minGifParado(it) ? minGifHtmlChat(it)
     : `<div class="dcm-img" data-id="${esc(it.id)}"><img src="${minChatUrl(it)}" alt="" decoding="async">${minTipo(it) === "gif" ? '<span class="gbadge">GIF</span>' : ""}</div>`).join("");
   const dono = minLvDonos(), lv = !minOpt.links ? [] : minLinksVideo(m.txt).filter(l => { const d = dono.get(l.k); return !minDupAtivo(m.ch || (minDc.ids && minDc.ids[0]) || "") || !d || d.mid === m.k; });
-  const lvH = lv.map(l => `<div class="dcm-img dcm-vid dcm-lv"><video data-lv="1" data-src="${esc(l.u)}" preload="none" controls controlsList="nodownload" playsinline referrerpolicy="no-referrer"></video><button type="button" class="dcm-lvd" data-u="${esc(l.u)}" title="Baixar o vídeo" aria-label="Baixar o vídeo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg></button><a class="dcm-lva" href="${esc(l.u)}" target="_blank" rel="noopener noreferrer">Não consegui carregar o vídeo.<br>Abrir o link ↗</a></div>`).join("");
+  const lvH = lv.map(l => `<div class="dcm-img dcm-vid dcm-lv"><video data-lv="1" src="${esc(l.u)}#t=0.1" preload="metadata" controls controlsList="nodownload" playsinline referrerpolicy="no-referrer"></video><button type="button" class="dcm-lvd" data-u="${esc(l.u)}" title="Baixar o vídeo" aria-label="Baixar o vídeo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg></button><a class="dcm-lva" href="${esc(l.u)}" target="_blank" rel="noopener noreferrer">Não consegui carregar o vídeo.<br>Abrir o link ↗</a></div>`).join("");
   const imgsH = imgs || lvH ? `<div class="dcm-imgs">${imgs}${lvH}</div>` : "", tem = imgs || lvH ? " dcm-tem" : "";
   const txt = m.txt ? `<div class="dcm-txt">${minChatTexto(m.txt)}</div>` : "";
   const resp = /^\d+$/.test(m.k) ? '<div class="dcm-acoes"><button class="dcm-resp" type="button" title="Responder" aria-label="Responder">↩ Responder</button></div>' : "";
@@ -6855,7 +6754,7 @@ function minChatRender(modo) {
     if (!cres) html += minChatTemMais ? `<button type="button" class="dc-maisbtn" data-mais>Mostrar mais mensagens (${total - vis.length})</button>` : '<div class="dc-mais">Fim das mensagens</div>';
   }
   const vivos = new Set(); vis.forEach(m => m.itens.forEach(i => { vivos.add(i.id); vivos.add(i.id + ":p"); }));
-  L.innerHTML = html; minGifPreencher(L); minLvObservar(L);
+  L.innerHTML = html; minGifPreencher(L);
   for (const [id, u] of minChatUrls) if (!vivos.has(id)) { URL.revokeObjectURL(u); minChatUrls.delete(id); }
   if (modo === "fim") { L.scrollTop = cres ? L.scrollHeight : 0; minChatGrudar = cres; minChatFixar(); }
   else if (modo === "ancorar") { L.scrollTop = topoAntes + (L.scrollHeight - altAntes); minChatGrudar = false; }
@@ -6904,7 +6803,6 @@ $("dcLista").addEventListener("click", async ev => {      // botão de baixar do
   catch { toast("Não consegui baixar direto. O servidor do vídeo bloqueou; atualize o proxy (versão 7) ou use Abrir ↗."); }
   finally { b.classList.remove("baixando"); }
 });
-$("dcLista").addEventListener("pointerdown", e => { const v = e.target.closest && e.target.closest("video[data-lv]"); if (v) minLvCarregar(v, true); }, true);   // tocou no vídeo: carrega agora, sem esperar a fila
 $("dcLista").addEventListener("error", ev => { const v = ev.target; if (v && v.tagName === "VIDEO" && v.dataset.lv) { const b = v.closest(".dcm-lv"); if (b) b.classList.add("erro"); } }, true);   // link de vídeo que não carrega: mostra o link para abrir
 /* "Só importar de" (por exemplo, só as imagens da Reyna) */
 
@@ -7158,10 +7056,10 @@ function minSideRender() {
   $("dcSrvNome").textContent = (minServ && minServ.nome) || "Servidor";
   const todos = minServ ? minServ.canais : minCanaisTexto(), cats = todos.filter(c => c.tipo === 4).sort((a, b) => a.pos - b.pos);
   const voz = c => c.tipo === 2 || c.tipo === 13;
-  const filhos = id => todos.filter(c => c.tipo !== 4 && (c.pai || "") === id && [0, 5, 2, 13, 15].includes(c.tipo)).sort((a, b) => (voz(a) - voz(b)) || a.pos - b.pos);
-  const cod = c => voz(c) ? "🔊" : c.tipo === 15 ? "▤" : "#";
-  const item = c => { const txt = c.tipo === 0 || c.tipo === 5, mon = (minDc.ids || []).includes(c.id); return `<button type="button" class="dc-ch${c.id === minComp.canal ? " on" : ""}${txt ? "" : " mudo"}" data-id="${esc(c.id)}"${txt ? "" : " disabled"}><span class="dc-ch-ic">${cod(c)}</span><span class="dc-ch-n">${esc(c.nome)}</span>${!txt ? "" : !mon ? `<span class="dc-ch-sy" data-sync="${esc(c.id)}" role="switch" aria-checked="false" title="Sincronizar este canal (só na área do Discord, sem ir para a Galeria)"></span>` : (minDc.soDc || []).includes(c.id) ? `<span class="dc-ch-sy on" data-sync="${esc(c.id)}" role="switch" aria-checked="true" title="Sincronizado só na área do Discord. Toque para parar"></span>` : '<i class="dc-ch-img" title="O N34 importa as imagens deste canal para a Galeria e para o Discord"></i>'}</button>`; };
-  const catIds = new Set(cats.map(c => c.id)), soltos = todos.filter(c => c.tipo !== 4 && (!c.pai || !catIds.has(c.pai)) && [0, 5, 2, 13, 15].includes(c.tipo)).sort((a, b) => a.pos - b.pos);
+  const filhos = id => todos.filter(c => c.tipo !== 4 && (c.pai || "") === id && [0, 5, 2, 13, 15, 16].includes(c.tipo)).sort((a, b) => (voz(a) - voz(b)) || a.pos - b.pos);
+  const cod = c => voz(c) ? "🔊" : c.tipo === 15 || c.tipo === 16 ? "▤" : "#";
+  const item = c => { const txt = c.tipo === 0 || c.tipo === 5 || c.tipo === 15 || c.tipo === 16, mon = (minDc.ids || []).includes(c.id); return `<button type="button" class="dc-ch${c.id === minComp.canal ? " on" : ""}${txt ? "" : " mudo"}" data-id="${esc(c.id)}"${txt ? "" : " disabled"}><span class="dc-ch-ic">${cod(c)}</span><span class="dc-ch-n">${esc(c.nome)}</span>${!txt ? "" : !mon ? `<span class="dc-ch-sy" data-sync="${esc(c.id)}" role="switch" aria-checked="false" title="Sincronizar este canal (só na área do Discord, sem ir para a Galeria)"></span>` : (minDc.soDc || []).includes(c.id) ? `<span class="dc-ch-sy on" data-sync="${esc(c.id)}" role="switch" aria-checked="true" title="Sincronizado só na área do Discord. Toque para parar"></span>` : '<i class="dc-ch-img" title="O N34 importa as imagens deste canal para a Galeria e para o Discord"></i>'}</button>`; };
+  const catIds = new Set(cats.map(c => c.id)), soltos = todos.filter(c => c.tipo !== 4 && (!c.pai || !catIds.has(c.pai)) && [0, 5, 2, 13, 15, 16].includes(c.tipo)).sort((a, b) => a.pos - b.pos);
   box.innerHTML = soltos.map(item).join("") + cats.map(k => { const f = filhos(k.id); if (!f.length) return ""; const fe = minComp.fechadas.has(k.id); return `<div class="dc-cat-h${fe ? " fe" : ""}" data-cat="${esc(k.id)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>${esc(k.nome)}</span></div>` + (fe ? f.filter(c => c.id === minComp.canal) : f).map(item).join(""); }).join("");
   const u = $("dcUser"); u.hidden = !minBot;
   if (minBot) { $("dcUserNome").textContent = minBot.nome; $("dcUserAv").innerHTML = (minBot.av ? `<img src="${esc(minBot.av)}" alt="" onerror="this.remove()">` : "") + `<span>${esc((minBot.nome[0] || "B").toUpperCase())}</span>`; }
@@ -7175,7 +7073,9 @@ async function minCanalSync(id) {
     minDc.soDc = minDc.soDc.filter(x => x !== id); minDc.ids = minDc.ids.filter(x => x !== id); minDcSalva();
     toast("Parou de sincronizar #" + nome);
   } else if (!minDc.ids.includes(id)) {
-    minDc.ids.push(id); minDc.soDc.push(id); minDcSalva();
+    minDc.ids.push(id); minDc.soDc.push(id);
+    try { const cc = minServ && minServ.canais.find(x => x.id === id); if (cc && (cc.tipo === 15 || cc.tipo === 16)) { minDc.fx = minDc.fx || {}; minDc.fx[id] = minDc.fx[id] || { tags: [], t: [] }; } } catch {}   // fórum: cada postagem vira um doujinshi
+    minDcSalva();
     toast("Sincronizando #" + nome + " só na área do Discord");
     (async () => {
       for (let k = 0; k < 40 && minDcSincAndando; k++) await minDcEspera(500);
@@ -7413,7 +7313,7 @@ async function minDcApi(caminho) {
     if (r.status === 401) throw new Error("Token do bot inválido. Gere um novo no Developer Portal.");
     if (r.status === 403) { const tx = await r.text(); let json = true; try { JSON.parse(tx); } catch { json = false; }
       if (!json) throw new Error("O Discord bloqueou os pedidos vindos do proxy (HTTP 403). Tente de novo em alguns minutos."); throw new Error("O bot não tem acesso a esse canal (precisa de View Channels e Read Message History)."); }
-    if (r.status === 404) throw new Error("Canal não encontrado. Confira o ID e se o bot está no servidor.");
+    if (r.status === 404) { const tx = await r.text().catch(() => ""); if (/rota n[ãa]o permitida/i.test(tx)) throw Object.assign(new Error("Seu proxy é antigo e bloqueia esta consulta. Atualize o worker: Cloudflare > seu worker > Edit code > apague tudo, cole extras/discord-proxy.js (versão 8) > Deploy."), { proxyVelho: true }); throw new Error("Canal não encontrado. Confira o ID e se o bot está no servidor."); }
     if (!r.ok) throw new Error("O Discord respondeu com erro " + r.status + ".");
     return r.json();
   }
@@ -7919,6 +7819,183 @@ if (minDc.tok) { $("minDcTok").value = minDc.tok; $("minDcCanal").value = minDc.
 minDcStatus();
 if (minDc.on && minDc.tok) { $("minDcBox").open = false; minDcArranque(); }
 if (minVisivel()) minAbrirAba();
+
+/* ===== FÓRUM DO DISCORD + LEITOR DE DOUJINSHI ===== */
+const minEhForum = ch => { const c = minServ && minServ.canais.find(x => x.id === ch); return !!(c && (c.tipo === 15 || c.tipo === 16)) || !!(minDc.fx && minDc.fx[ch]); };
+async function minDcForum(f, prog) {                          // fórum: cada postagem é um "canal" (thread) com as páginas do doujinshi
+  minDc.fx = minDc.fx || {}; minDc.tp = minDc.tp || {}; minDc.nomes = minDc.nomes || {};
+  const fx = minDc.fx[f] = minDc.fx[f] || { tags: [], t: [] };
+  const est = minDcP.canais[f] = { ini: null, atual: null, pronto: false };
+  minDcSync.add(f);
+  try {
+    const api = p => minDcEnfileirar(() => minDcApi(p));
+    const info = await api("/channels/" + f);
+    fx.tags = (info.available_tags || []).map(t => ({ id: t.id, n: t.name, e: t.emoji_name || "", ei: t.emoji_id || "" }));
+    const mapa = new Map();
+    for (const t of ((await api("/guilds/" + info.guild_id + "/threads/active")).threads || [])) if (t.parent_id === f) mapa.set(t.id, t);
+    let antes = "";
+    for (let k = 0; k < 80; k++) {                            // postagens arquivadas, de 100 em 100
+      const r = await api("/channels/" + f + "/threads/archived/public?limit=100" + (antes ? "&before=" + encodeURIComponent(antes) : ""));
+      const ts = r.threads || []; ts.forEach(t => mapa.set(t.id, t));
+      if (!r.has_more || !ts.length) break;
+      antes = ts[ts.length - 1].thread_metadata && ts[ts.length - 1].thread_metadata.archive_timestamp; if (!antes) break;
+      await minDcEspera(250);
+    }
+    const velho = new Map(fx.t.map(x => [x.id, x]));
+    const lista = [...mapa.values()].sort((a, b) => minDcCmp(a.id, b.id));
+    fx.t = lista.map(t => ({ id: t.id, n: t.name || "Sem título", tg: t.applied_tags || [], c: Math.max(0, (t.message_count || t.total_message_sent || 1) - 1), lm: t.last_message_id || (velho.get(t.id) || {}).lm || t.id, ts: minSnowTs(t.id) }));
+    const refazer = minDc.cur[f] === "0";
+    est.ini = lista.length ? minSnowTs(lista[0].id) : null;
+    let k = 0;
+    for (const t of lista) {
+      minDc.tp[t.id] = f; minDc.nomes[t.id] = t.name || "";
+      if (refazer) minDc.cur[t.id] = "0";
+      const lm = t.last_message_id, cur = minDc.cur[t.id];
+      est.atual = minSnowTs(t.id);
+      if (cur && cur !== "0" && lm && minDcCmp(cur, lm) >= 0) continue;     // nada de novo nesta postagem
+      try { await minDcCanal(t.id, prog); }
+      catch (e) { if (e && (e.rede || /Token do bot inválido/.test(e.message || ""))) throw e; }   // sem acesso a uma postagem: segue para as outras
+      delete minDcP.canais[t.id];
+      if (++k % 8 === 0) { minDcSalva(); if (minVisivel()) { minChatSig = ""; minRender(); } }
+    }
+    minDc.cur[f] = "1"; est.pronto = true; minDcOk.add(f); delete fx.erro; minDcSalva();
+  } catch (e) { fx.erro = (e && e.message) || "Erro ao ler o fórum."; minDcSalva(); throw e;
+  } finally { minDcSync.delete(f); if (minVisivel()) { minChatSig = ""; minRender(); } }
+}
+{ const _dcc = minDcCanal; minDcCanal = function (ch) { return minDc.fx && minDc.fx[ch] ? minDcForum.apply(this, arguments) : _dcc.apply(this, arguments); }; }
+
+/* lista de postagens (visual de fórum do Discord) */
+const dfEst = { q: "", ord: "ativ", tags: new Set(), canal: "" };
+const dfHa = ts => { const m = Math.max(0, (Date.now() - ts) / 60000); return "Há " + (m < 60 ? Math.max(1, Math.floor(m)) + "min" : m < 1440 ? Math.floor(m / 60) + "h" : m < 43200 ? Math.floor(m / 1440) + "d" : "+30d"); };
+const dfEm = t => t.ei ? `<img class="df-em" src="https://cdn.discordapp.com/emojis/${esc(t.ei)}.png?size=32" alt="">` : esc(t.e || "");
+function forumRender(f) {
+  const fx = (minDc.fx && minDc.fx[f]) || { tags: [], t: [] }, nome = minCanalNome(f) || "fórum", mon = (minDc.ids || []).includes(f);
+  if (dfEst.canal !== f) { dfEst.canal = f; dfEst.q = ""; dfEst.tags = new Set(); $("dfBusca").value = ""; }
+  $("dcCanal").textContent = nome; $("dcSub").textContent = fx.t.length + (fx.t.length === 1 ? " postagem" : " postagens");
+  const h = document.querySelector(".dc-topo .dc-hash"); if (h) h.textContent = "▤";
+  $("dfTags").innerHTML = fx.tags.map(t => `<button type="button" class="df-chip${dfEst.tags.has(t.id) ? " on" : ""}" data-tag="${esc(t.id)}">${dfEm(t)} ${esc(t.n)}</button>`).join("");
+  $("dfFiltros").hidden = !fx.t.length;
+  const sy = minDcSync.has(f), porT = new Map();
+  for (const it of minItens) { const t = minDc.tp && minDc.tp[it.ch]; if (t === f && minTipo(it) !== "video") (porT.get(it.ch) || porT.set(it.ch, []).get(it.ch)).push(it); }
+  const q = dfEst.q.trim().toLowerCase(), ativos = dfEst.tags;
+  let ps = fx.t.filter(t => (!q || t.n.toLowerCase().includes(q)) && (!ativos.size || t.tg.some(x => ativos.has(x))));
+  const lmT = t => minSnowTs(t.lm || t.id);
+  ps.sort(dfEst.ord === "com" ? (a, b) => b.c - a.c : dfEst.ord === "ant" ? (a, b) => a.ts - b.ts : dfEst.ord === "nov" ? (a, b) => b.ts - a.ts : (a, b) => lmT(b) - lmT(a));
+  const L = $("dfLista");
+  if (!ps.length) { L.innerHTML = `<div class="df-vazio">${fx.erro && !fx.t.length ? `<b>Não consegui carregar as postagens.</b><br>${esc(fx.erro)}<br><button type="button" class="ghost df-sync" data-sync="${esc(f)}">Tentar de novo</button>` : fx.t.length ? "Nenhuma postagem encontrada." : sy ? "Importando as postagens do fórum…" : mon ? "Nenhuma postagem importada ainda. Se o fórum tem postagens, confira se o bot pode ver o canal e ler o histórico." : `Este fórum ainda não está sincronizado.<br><button type="button" class="ghost df-sync" data-sync="${esc(f)}">Sincronizar este fórum</button>`}</div>`; return; }
+  L.innerHTML = ps.map(t => {
+    const pg = (porT.get(t.id) || []).sort((a, b) => a.t - b.t || a.ai - b.ai), c = pg[0], dono = (c && c.au) || "";
+    const tags = t.tg.map(id => fx.tags.find(x => x.id === id)).filter(Boolean).map(x => `<span class="df-tag">${dfEm(x)} ${esc(x.n)}</span>`).join("");
+    return `<div class="df-post" role="button" tabindex="0" data-id="${esc(t.id)}"><div class="df-txt">${tags ? `<div class="df-tg">${tags}</div>` : ""}<h3 class="df-tit">${esc(t.n)}</h3>${dono ? `<div class="df-au">${esc(dono)}</div>` : ""}<div class="df-meta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.3 1.2 4.4 3.2 5.8L4 21l4.6-2.2c1 .3 2.2.4 3.4.4 5.5 0 10-3.6 10-8s-4.5-8-10-8z"/></svg><span>${t.c}</span><span>·</span><span>${dfHa(lmT(t))}</span>${pg.length ? `<span>·</span><span>${pg.length} ${pg.length === 1 ? "página" : "páginas"}</span>` : ""}</div></div>${c ? `<img class="df-cap" loading="lazy" decoding="async" alt="" src="${c.th ? minChatPoster(c) : minChatUrl(c)}">` : ""}</div>`;
+  }).join("");
+}
+{ const _mcr = minChatRender; minChatRender = function () {
+  const ch = minComp.canal || (minDc.ids && minDc.ids[0]) || "", forum = !!ch && minEhForum(ch);
+  $("minChat").classList.toggle("forum", forum); $("dcForum").hidden = !forum;
+  if (forum) { forumRender(ch); return; }
+  const h = document.querySelector(".dc-topo .dc-hash"); if (h) h.textContent = "#";
+  return _mcr.apply(this, arguments);
+}; }
+$("dfBusca").addEventListener("input", e => { dfEst.q = e.target.value; forumRender(dfEst.canal); });
+$("dfOrd").addEventListener("change", e => { dfEst.ord = e.target.value; forumRender(dfEst.canal); });
+$("dcForum").addEventListener("click", e => {
+  const c = e.target.closest(".df-chip"); if (c) { const id = c.dataset.tag; dfEst.tags.has(id) ? dfEst.tags.delete(id) : dfEst.tags.add(id); forumRender(dfEst.canal); return; }
+  const sy = e.target.closest(".df-sync"); if (sy) { minCanalSync(sy.dataset.sync); return; }
+  const p = e.target.closest(".df-post"); if (p) djAbrir(p.dataset.id);
+});
+$("dcForum").addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.classList.contains("df-post")) { e.preventDefault(); djAbrir(e.target.dataset.id); } });
+
+/* leitor de doujinshi: barra em cima e em baixo, página x de N, zoom e configurações */
+const dj = { pg: [], i: 0, z: 1, th: "", aberto: false, pref: Object.assign({ modo: "pag", dir: "ltr", aj: "tela" }, (() => { try { return JSON.parse(LS.get("n34_dj", "{}")) || {}; } catch { return {}; } })()) };
+const DJ_BAR = `<button type="button" class="djb" data-a="voltar" title="Voltar (Esc)" aria-label="Voltar"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button><span class="dj-tit"></span><span class="dj-fl"></span>
+<button type="button" class="djb dj-ant" data-a="ini" title="Primeira página" aria-label="Primeira página"><svg viewBox="0 0 24 24"><path d="M11 17l-5-5 5-5M18 17l-5-5 5-5"/></svg></button><button type="button" class="djb dj-ant" data-a="ant" title="Página anterior" aria-label="Página anterior"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+<span class="dj-pg"><input class="dj-n" inputmode="numeric" aria-label="Ir para a página" autocomplete="off"><span>de</span><b class="dj-tot"></b></span>
+<button type="button" class="djb dj-prox" data-a="prox" title="Próxima página" aria-label="Próxima página"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><button type="button" class="djb dj-prox" data-a="fim" title="Última página" aria-label="Última página"><svg viewBox="0 0 24 24"><path d="M13 17l5-5-5-5M6 17l5-5-5-5"/></svg></button><span class="dj-fl"></span>
+<button type="button" class="djb" data-a="z-" title="Diminuir zoom" aria-label="Diminuir zoom"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M8 11h6"/></svg></button><span class="dj-z">1.0×</span><button type="button" class="djb" data-a="z+" title="Aumentar zoom" aria-label="Aumentar zoom"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M8 11h6M11 8v6"/></svg></button>
+<button type="button" class="djb" data-a="cfg" title="Configurações" aria-label="Configurações"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>`;
+$("djTop").innerHTML = DJ_BAR; $("djBot").innerHTML = DJ_BAR;
+const djUrl = it => minChatUrl(it), djV = () => $("djVista"), djImgs = () => [...djV().querySelectorAll(".dj-img")];
+const djFmtZ = z => (Math.round(z * 100) / 100).toFixed(2).replace(/0$/, "") + "×";
+function djBarras() {
+  const n = dj.pg.length, i = dj.i;
+  for (const b of [$("djTop"), $("djBot")]) {
+    const inp = b.querySelector(".dj-n"); if (document.activeElement !== inp) inp.value = String(i + 1);
+    b.querySelector(".dj-tot").textContent = n; b.querySelector(".dj-z").textContent = djFmtZ(dj.z); b.querySelector(".dj-tit").textContent = dj.tit;
+    b.querySelectorAll(".dj-ant").forEach(x => x.style.visibility = i > 0 ? "visible" : "hidden");
+    b.querySelectorAll(".dj-prox").forEach(x => x.style.visibility = i < n - 1 ? "visible" : "hidden");
+  }
+}
+function djAjusta() {                                         // tamanho das páginas: ajuste (tela ou largura) x zoom
+  const V = djV(), vw = V.clientWidth, vh = V.clientHeight;
+  for (const im of djImgs()) {
+    if (!im.naturalWidth) continue;
+    const nw = im.naturalWidth, nh = im.naturalHeight;
+    const base = dj.pref.modo === "pag" ? (dj.pref.aj === "largura" ? vw : Math.min(vw, vh * nw / nh)) : (dj.pref.aj === "largura" ? vw : Math.min(vw, 820));
+    im.style.width = Math.max(40, Math.round(base * dj.z)) + "px"; im.style.height = "auto";
+  }
+}
+function djMostra() {
+  const V = djV(), pag = dj.pref.modo === "pag"; V.className = "dj-vista " + (pag ? "pag" : "rol");
+  V.innerHTML = pag ? `<img class="dj-img" alt="" src="${djUrl(dj.pg[dj.i])}">` : dj.pg.map((it, k) => `<img class="dj-img" data-k="${k}" loading="lazy" decoding="async" alt="" src="${djUrl(it)}">`).join("");
+  V.scrollTop = 0; V.scrollLeft = 0; djAjusta(); djBarras();
+  if (!pag) requestAnimationFrame(() => { const im = djImgs()[dj.i]; if (im) V.scrollTop = im.offsetTop; });
+}
+function djIr(k) {
+  const n = dj.pg.length; k = Math.max(0, Math.min(n - 1, k)); if (k === dj.i && dj.pref.modo === "pag") { djBarras(); return; }
+  dj.i = k; try { LS.set("n34_djp_" + dj.th, String(k)); } catch {}
+  if (dj.pref.modo === "pag") {
+    const im = djImgs()[0]; if (im) { im.removeAttribute("style"); im.src = djUrl(dj.pg[k]); } djV().scrollTop = 0; djV().scrollLeft = 0;
+    for (const x of [k + 1, k - 1]) if (dj.pg[x]) new Image().src = djUrl(dj.pg[x]);      // já deixa a vizinha pronta
+  } else { const im = djImgs()[k]; if (im) djV().scrollTop = im.offsetTop; }
+  djBarras();
+}
+function djZoom(d) { dj.z = Math.min(4, Math.max(0.5, Math.round((d === 0 ? 1 : dj.z + d) * 100) / 100)); djAjusta(); djBarras(); }
+function djAbrir(th) {
+  const pg = minItens.filter(i => i.ch === th && minTipo(i) !== "video").sort((a, b) => a.t - b.t || a.ai - b.ai), f = minDc.tp && minDc.tp[th], t = f && minDc.fx[f] && minDc.fx[f].t.find(x => x.id === th);
+  if (!pg.length) { toast(minDcSync.has(f) ? "Esta postagem ainda está sendo importada" : "Esta postagem não tem imagens importadas"); return; }
+  dj.pg = pg; dj.th = th; dj.z = 1; dj.tit = (t && t.n) || minCanalNome(th) || "";
+  const salvo = parseInt(LS.get("n34_djp_" + th, "0"), 10); dj.i = salvo > 0 && salvo < pg.length ? salvo : 0;
+  dj.aberto = true; $("dj").hidden = false; $("djMenu").hidden = true; document.body.style.overflow = "hidden";
+  djMostra();
+}
+function djFechar() { dj.aberto = false; $("dj").hidden = true; $("djMenu").hidden = true; document.body.style.overflow = ""; djV().innerHTML = ""; }
+function djMenu(de) {
+  const m = $("djMenu"), p = dj.pref, seg = (k, vs) => `<div class="dj-seg">${vs.map(([v, t]) => `<button type="button" data-o="${k}:${v}" class="${p[k] === v ? "on" : ""}">${t}</button>`).join("")}</div>`;
+  m.innerHTML = `<div class="dj-m-r"><span class="dj-m-t">Modo de leitura</span>${seg("modo", [["pag", "Página"], ["rol", "Rolagem"]])}</div>` + (p.modo === "pag" ? `<div class="dj-m-r"><span class="dj-m-t">Direção</span>${seg("dir", [["ltr", "Esq. → Dir."], ["rtl", "Dir. → Esq."]])}</div>` : "") + `<div class="dj-m-r"><span class="dj-m-t">Ajuste</span>${seg("aj", [["tela", "Na tela"], ["largura", "Largura"]])}</div>`;
+  const baixo = de === "bot"; m.style.top = baixo ? "auto" : "48px"; m.style.bottom = baixo ? "48px" : "auto"; m.hidden = false;
+}
+$("dj").addEventListener("click", e => {
+  const o = e.target.closest("[data-o]"); if (o) { const [k, v] = o.dataset.o.split(":"); dj.pref[k] = v; LS.set("n34_dj", JSON.stringify(dj.pref)); djMostra(); djMenu(o.closest("#djMenu") && $("djMenu").style.top === "auto" ? "bot" : "top"); return; }
+  const b = e.target.closest("[data-a]");
+  if (!b) { if (e.target.closest("#djMenu")) return; $("djMenu").hidden = true; const im = e.target.closest(".dj-img"); if (im && dj.pref.modo === "pag" && dj.z === 1) { const r = im.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, rtl = dj.pref.dir === "rtl"; if (x > 0.65) djIr(dj.i + (rtl ? -1 : 1)); else if (x < 0.35) djIr(dj.i + (rtl ? 1 : -1)); } return; }
+  const a = b.dataset.a;
+  if (a === "cfg") { $("djMenu").hidden ? djMenu(b.closest("#djBot") ? "bot" : "top") : ($("djMenu").hidden = true); return; }
+  $("djMenu").hidden = true;
+  if (a === "voltar") djFechar(); else if (a === "prox") djIr(dj.i + 1); else if (a === "ant") djIr(dj.i - 1); else if (a === "ini") djIr(0); else if (a === "fim") djIr(dj.pg.length - 1); else if (a === "z+") djZoom(0.25); else if (a === "z-") djZoom(-0.25);
+});
+$("dj").addEventListener("keydown", e => { if (e.target.classList.contains("dj-n") && e.key === "Enter") { const v = parseInt(e.target.value, 10); e.target.blur(); if (v) djIr(v - 1); } });
+document.addEventListener("keydown", e => {
+  if (!dj.aberto || (e.target.classList && e.target.classList.contains("dj-n"))) return;
+  const rtl = dj.pref.dir === "rtl" && dj.pref.modo === "pag", k = e.key; let ok = true;
+  if (k === "Escape") { if (!$("djMenu").hidden) $("djMenu").hidden = true; else djFechar(); }
+  else if (k === "ArrowRight") djIr(dj.i + (rtl ? -1 : 1)); else if (k === "ArrowLeft") djIr(dj.i + (rtl ? 1 : -1));
+  else if (k === "PageDown" || (k === " " && dj.pref.modo === "pag")) djIr(dj.i + 1); else if (k === "PageUp") djIr(dj.i - 1);
+  else if (k === "Home") djIr(0); else if (k === "End") djIr(dj.pg.length - 1);
+  else if (k === "+" || k === "=") djZoom(0.25); else if (k === "-") djZoom(-0.25); else if (k === "0") djZoom(0);
+  else ok = false;
+  if (ok) { e.preventDefault(); e.stopPropagation(); }
+}, true);
+djV().addEventListener("scroll", () => {                       // rolagem: a barra acompanha a página que está na tela
+  if (dj.pref.modo !== "rol" || djV()._r) return; djV()._r = requestAnimationFrame(() => {
+    djV()._r = 0; const V = djV(), y = V.scrollTop + V.clientHeight * 0.4; let k = 0;
+    djImgs().forEach((im, j) => { if (im.offsetTop <= y) k = j; }); if (k !== dj.i) { dj.i = k; try { LS.set("n34_djp_" + dj.th, String(k)); } catch {} djBarras(); }
+  });
+});
+djV().addEventListener("load", e => { if (e.target.classList && e.target.classList.contains("dj-img")) { e.target.dataset.ok = "1"; djAjusta(); } }, true);
+djV().addEventListener("wheel", e => { if (e.ctrlKey) { e.preventDefault(); djZoom(e.deltaY < 0 ? 0.25 : -0.25); } }, { passive: false });
+{ let x0 = 0, y0 = 0; djV().addEventListener("touchstart", e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  djV().addEventListener("touchend", e => { if (dj.pref.modo !== "pag" || dj.z !== 1) return; const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) djIr(dj.i + ((dx < 0) !== (dj.pref.dir === "rtl") ? 1 : -1)); }, { passive: true }); }
+window.addEventListener("resize", () => { if (dj.aberto) djAjusta(); });
 </script>
 </body>
 </html>
