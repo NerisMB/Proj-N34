@@ -1483,6 +1483,7 @@
   #minChat { position:relative; background:linear-gradient(180deg,rgba(24,11,42,.94),rgba(12,5,22,.96)); border:1px solid var(--line); border-radius:14px; overflow:hidden; color:#e4d8fb; font-family:var(--fb,system-ui,sans-serif); box-shadow:0 18px 50px rgba(0,0,0,.35); }
   #minChat[hidden] { display:none; }
   .dc-topo { display:flex; align-items:center; gap:8px; height:48px; padding:0 16px; background:rgba(30,14,52,.78); border-bottom:1px solid var(--line); box-shadow:0 1px 0 rgba(0,0,0,.25); color:var(--fg); font-weight:600; font-size:1rem; }
+  .ic-forum { width:1.05em; height:1.05em; fill:currentColor; vertical-align:-.17em; }
   .dc-hash { color:var(--accent); font-size:1.5rem; font-weight:400; line-height:1; }
   .dc-topo b { flex:0 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   .dc-sep { flex:none; width:1px; height:24px; background:var(--line); margin:0 4px; }
@@ -1510,7 +1511,7 @@
   .dcm-txt { font-size:1rem; line-height:1.375rem; color:#e4d8fb; white-space:pre-wrap; overflow-wrap:anywhere; }
   .dcm-txt a { color:#c084fc; text-decoration:none; }
   .dcm-txt a:hover { text-decoration:underline; }
-  .dcm-imgs { display:flex; flex-wrap:wrap; gap:10px; margin-top:6px; }
+  .dcm-imgs { display:flex; flex-direction:column; align-items:flex-start; gap:14px; margin-top:6px; }   /* cada imagem/vídeo na sua própria linha, nunca juntos */
   .dcm-img { position:relative; display:inline-block; max-width:min(100%,400px); border-radius:8px; overflow:hidden; line-height:0; background:rgba(40,20,70,.55); cursor:pointer; }
   .dcm-img > img { display:block; max-width:100%; max-height:350px; width:auto; height:auto; min-width:90px; min-height:60px; border-radius:8px; }
   .dcm-img .gfav, .dcm-img .gx, .dcm-img .gopen { line-height:1; }
@@ -1538,6 +1539,8 @@
   .df-filtros { display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin:12px 0; }
   .df-filtros[hidden] { display:none; }
   .df-ord { flex:none; width:auto; height:34px; padding:0 12px; border:1px solid var(--dcl); border-radius:999px; background:rgba(0,0,0,.3); color:var(--dcn); font:inherit; font-size:.82rem; }
+  .df-filtros .dd-btn { min-height:34px; padding:0 14px; border-radius:999px; background:rgba(168,85,247,.14); border-color:rgba(192,132,252,.35); font-size:.82rem; }
+  .df-filtros .dd-list { left:0; right:auto; min-width:100%; }
   .df-sep { width:1px; height:22px; margin:0 4px; background:var(--dcl); }
   .df-tags { display:flex; flex-wrap:wrap; gap:8px; }
   .df-chip { display:inline-flex; align-items:center; gap:5px; height:30px; padding:0 11px; border:1px solid var(--dcl); border-radius:999px; background:rgba(255,255,255,.04); color:var(--dcn); font:inherit; font-size:.8rem; cursor:pointer; }
@@ -1554,6 +1557,12 @@
   .df-meta svg { width:14px; height:14px; fill:currentColor; }
   .df-cap { flex:none; width:72px; height:72px; border-radius:8px; object-fit:cover; background:#150a26; }
   .df-vazio { padding:34px 10px; text-align:center; color:var(--dcm); line-height:1.7; }
+  .df-tipo { margin-left:auto; flex:none; display:inline-flex; padding:2px; border:1px solid var(--line); border-radius:999px; background:rgba(255,255,255,.04); }
+  .df-tipo button { min-height:26px; padding:0 12px; border:0; border-radius:999px; background:none; color:var(--muted); font:600 .75rem var(--fd); cursor:pointer; }
+  .df-tipo button.on { background:rgba(168,85,247,.35); color:#fff; }
+  .df-voltar { flex:none; display:flex; align-items:center; gap:10px; padding:8px 12px; border-bottom:1px solid var(--line); }
+  .df-voltar[hidden] { display:none; }
+  .df-voltar span { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-weight:700; font-size:.9rem; }
   /* leitor de doujinshi */
   #dj { position:fixed; inset:0; z-index:2600; display:flex; flex-direction:column; background:#05020b; color:#fff; }
   #dj[hidden] { display:none; }
@@ -2389,9 +2398,10 @@
         <div class="dc-corpo">
           <div class="dc-forum" id="dcForum" hidden>
             <div class="df-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="dfBusca" type="text" placeholder="Buscar postagem…" autocomplete="off" aria-label="Buscar postagem"></div>
-            <div class="df-filtros" id="dfFiltros"><select id="dfOrd" class="df-ord" aria-label="Ordenar postagens"><option value="ativ">Atividade recente</option><option value="nov">Mais novas</option><option value="ant">Mais antigas</option><option value="com">Mais comentários</option></select><i class="df-sep"></i><div class="df-tags" id="dfTags"></div></div>
+            <div class="df-filtros" id="dfFiltros"><select id="dfOrd" class="df-ord" aria-label="Ordenar postagens"><option value="ativ">Atividade recente</option><option value="nov">Mais novas</option><option value="ant">Mais antigas</option><option value="com">Mais comentários</option></select><i class="df-sep"></i><div class="df-tags" id="dfTags"></div><div class="df-tipo" id="dfTipo" role="group" aria-label="Como abrir as postagens" title="Doujinshi: abre no leitor de páginas. Normal: abre como conversa, com imagens e vídeos."><button type="button" data-t="n">Normal</button><button type="button" data-t="dj">Doujinshi</button></div></div>
             <div id="dfLista"></div>
           </div>
+          <div class="df-voltar" id="dfVoltar" hidden><button type="button" class="ghost" id="dfVoltarBtn">← Voltar ao fórum</button><span id="dfVoltarTit"></span></div>
           <div class="dc-lista" id="dcLista" tabindex="0" aria-label="Mensagens do canal"></div>
           <button class="dc-fim" id="dcFim" type="button" hidden aria-label="Ir para as mensagens mais recentes" title="Ir para as mensagens mais recentes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></button>
           <div class="dc-solte" id="dcSolte" hidden><div><b>Enviar para #<span id="dcSolteCanal">canal</span></b><small>Solte as imagens aqui</small></div></div>
@@ -6819,7 +6829,7 @@ function minServCapta(d) {                                  // servidor do canal
   if (minServ && minServ.id !== d.id && !tem) return;
   minServ = { id: d.id, nome: d.name || "", canais: (d.channels || []).map(c => ({ id: c.id, nome: c.name || "", tipo: c.type, pai: c.parent_id || null, pos: c.position || 0 })) };
   if (minDc.guild !== d.id) { minDc.guild = d.id; minDcSalva(); }
-  if (!minComp.canal || !minServ.canais.some(c => c.id === minComp.canal)) minComp.canal = minDc.compCanal && minServ.canais.some(c => c.id === minDc.compCanal) ? minDc.compCanal : (ids[0] || "");
+  if (!minComp.canal || !(minServ.canais.some(c => c.id === minComp.canal) || (minDc.tp && minDc.tp[minComp.canal]))) minComp.canal = minDc.compCanal && minServ.canais.some(c => c.id === minDc.compCanal) ? minDc.compCanal : (ids[0] || "");
   minCompAtualiza(); minReyAtualiza();
 }
 async function minPxVersao() {                              // que versão é o proxy do usuário? (2 = fala e apaga; 3 = também cria canais)
@@ -7057,7 +7067,8 @@ function minSideRender() {
   const todos = minServ ? minServ.canais : minCanaisTexto(), cats = todos.filter(c => c.tipo === 4).sort((a, b) => a.pos - b.pos);
   const voz = c => c.tipo === 2 || c.tipo === 13;
   const filhos = id => todos.filter(c => c.tipo !== 4 && (c.pai || "") === id && [0, 5, 2, 13, 15, 16].includes(c.tipo)).sort((a, b) => (voz(a) - voz(b)) || a.pos - b.pos);
-  const cod = c => voz(c) ? "🔊" : c.tipo === 15 || c.tipo === 16 ? "▤" : "#";
+  const ICO_FORUM = '<svg class="ic-forum" viewBox="0 0 24 24" aria-hidden="true"><path opacity=".55" d="M15 2.5c3.6 0 6.5 2.4 6.5 5.5 0 1.5-.7 2.8-1.8 3.8l.4 3-2.9-1.5c-.7.2-1.4.3-2.2.3-3.6 0-6.5-2.4-6.5-5.5S11.4 2.5 15 2.5z"/><path d="M9 9.8c3.9 0 7 2.5 7 5.6s-3.1 5.6-7 5.6c-.8 0-1.6-.1-2.3-.3l-3.2 1.6.5-3.3C3.8 18.3 2 16.9 2 15.4c0-3.1 3.1-5.6 7-5.6z"/></svg>';
+const cod = c => voz(c) ? "🔊" : c.tipo === 15 || c.tipo === 16 ? ICO_FORUM : "#";
   const item = c => { const txt = c.tipo === 0 || c.tipo === 5 || c.tipo === 15 || c.tipo === 16, mon = (minDc.ids || []).includes(c.id); return `<button type="button" class="dc-ch${c.id === minComp.canal ? " on" : ""}${txt ? "" : " mudo"}" data-id="${esc(c.id)}"${txt ? "" : " disabled"}><span class="dc-ch-ic">${cod(c)}</span><span class="dc-ch-n">${esc(c.nome)}</span>${!txt ? "" : !mon ? `<span class="dc-ch-sy" data-sync="${esc(c.id)}" role="switch" aria-checked="false" title="Sincronizar este canal (só na área do Discord, sem ir para a Galeria)"></span>` : (minDc.soDc || []).includes(c.id) ? `<span class="dc-ch-sy on" data-sync="${esc(c.id)}" role="switch" aria-checked="true" title="Sincronizado só na área do Discord. Toque para parar"></span>` : '<i class="dc-ch-img" title="O N34 importa as imagens deste canal para a Galeria e para o Discord"></i>'}</button>`; };
   const catIds = new Set(cats.map(c => c.id)), soltos = todos.filter(c => c.tipo !== 4 && (!c.pai || !catIds.has(c.pai)) && [0, 5, 2, 13, 15, 16].includes(c.tipo)).sort((a, b) => a.pos - b.pos);
   box.innerHTML = soltos.map(item).join("") + cats.map(k => { const f = filhos(k.id); if (!f.length) return ""; const fe = minComp.fechadas.has(k.id); return `<div class="dc-cat-h${fe ? " fe" : ""}" data-cat="${esc(k.id)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>${esc(k.nome)}</span></div>` + (fe ? f.filter(c => c.id === minComp.canal) : f).map(item).join(""); }).join("");
@@ -7866,13 +7877,19 @@ async function minDcForum(f, prog) {                          // fórum: cada po
 
 /* lista de postagens (visual de fórum do Discord) */
 const dfEst = { q: "", ord: "ativ", tags: new Set(), canal: "" };
+function dfAbrirPost(th) {                                   // fórum de doujinshi: leitor de páginas. Fórum normal: a postagem abre como conversa (imagens, vídeos e texto)
+  const f = dfEst.canal, fx = minDc.fx && minDc.fx[f];
+  if (fx && fx.dj) { djAbrir(th); return; }
+  minComp.canal = th; minChatSig = ""; try { minCompAtualiza(); } catch {} minRender();
+}
 const dfHa = ts => { const m = Math.max(0, (Date.now() - ts) / 60000); return "Há " + (m < 60 ? Math.max(1, Math.floor(m)) + "min" : m < 1440 ? Math.floor(m / 60) + "h" : m < 43200 ? Math.floor(m / 1440) + "d" : "+30d"); };
 const dfEm = t => t.ei ? `<img class="df-em" src="https://cdn.discordapp.com/emojis/${esc(t.ei)}.png?size=32" alt="">` : esc(t.e || "");
 function forumRender(f) {
   const fx = (minDc.fx && minDc.fx[f]) || { tags: [], t: [] }, nome = minCanalNome(f) || "fórum", mon = (minDc.ids || []).includes(f);
+  document.querySelectorAll("#dfTipo button").forEach(b => b.classList.toggle("on", (b.dataset.t === "dj") === !!fx.dj));
   if (dfEst.canal !== f) { dfEst.canal = f; dfEst.q = ""; dfEst.tags = new Set(); $("dfBusca").value = ""; }
   $("dcCanal").textContent = nome; $("dcSub").textContent = fx.t.length + (fx.t.length === 1 ? " postagem" : " postagens");
-  const h = document.querySelector(".dc-topo .dc-hash"); if (h) h.textContent = "▤";
+  const h = document.querySelector(".dc-topo .dc-hash"); if (h) h.innerHTML = ICO_FORUM;
   $("dfTags").innerHTML = fx.tags.map(t => `<button type="button" class="df-chip${dfEst.tags.has(t.id) ? " on" : ""}" data-tag="${esc(t.id)}">${dfEm(t)} ${esc(t.n)}</button>`).join("");
   $("dfFiltros").hidden = !fx.t.length;
   const sy = minDcSync.has(f), porT = new Map();
@@ -7892,21 +7909,25 @@ function forumRender(f) {
 { const _mcr = minChatRender; minChatRender = function () {
   const ch = minComp.canal || (minDc.ids && minDc.ids[0]) || "", forum = !!ch && minEhForum(ch);
   $("minChat").classList.toggle("forum", forum); $("dcForum").hidden = !forum;
+  { const pai = !forum && minDc.tp && minDc.tp[ch]; $("dfVoltar").hidden = !pai; if (pai) { $("dfVoltar").dataset.f = pai; $("dfVoltarTit").textContent = minCanalNome(ch) || "Postagem"; } }
   if (forum) { forumRender(ch); return; }
   const h = document.querySelector(".dc-topo .dc-hash"); if (h) h.textContent = "#";
   return _mcr.apply(this, arguments);
 }; }
+$("dfVoltarBtn").addEventListener("click", () => { const f = $("dfVoltar").dataset.f; if (!f) return; minComp.canal = f; minDc.compCanal = f; minChatSig = ""; try { minCompAtualiza(); } catch {} minRender(); });
 $("dfBusca").addEventListener("input", e => { dfEst.q = e.target.value; forumRender(dfEst.canal); });
 $("dfOrd").addEventListener("change", e => { dfEst.ord = e.target.value; forumRender(dfEst.canal); });
+menuSuspenso($("dfOrd"));                                    // lista no tema roxo do site, em vez da lista azul do navegador
 $("dcForum").addEventListener("click", e => {
   const c = e.target.closest(".df-chip"); if (c) { const id = c.dataset.tag; dfEst.tags.has(id) ? dfEst.tags.delete(id) : dfEst.tags.add(id); forumRender(dfEst.canal); return; }
   const sy = e.target.closest(".df-sync"); if (sy) { minCanalSync(sy.dataset.sync); return; }
-  const p = e.target.closest(".df-post"); if (p) djAbrir(p.dataset.id);
+  const tp = e.target.closest("#dfTipo button"); if (tp) { const fx = minDc.fx && minDc.fx[dfEst.canal]; if (fx) { fx.dj = tp.dataset.t === "dj"; minDcSalva(); forumRender(dfEst.canal); } return; }
+  const p = e.target.closest(".df-post"); if (p) dfAbrirPost(p.dataset.id);
 });
-$("dcForum").addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.classList.contains("df-post")) { e.preventDefault(); djAbrir(e.target.dataset.id); } });
+$("dcForum").addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.classList.contains("df-post")) { e.preventDefault(); dfAbrirPost(e.target.dataset.id); } });
 
 /* leitor de doujinshi: barra em cima e em baixo, página x de N, zoom e configurações */
-const dj = { pg: [], i: 0, z: 1, th: "", aberto: false, pref: Object.assign({ modo: "pag", dir: "ltr", aj: "tela" }, (() => { try { return JSON.parse(LS.get("n34_dj", "{}")) || {}; } catch { return {}; } })()) };
+const dj = { tk: 0, pg: [], i: 0, z: 1, th: "", aberto: false, pref: Object.assign({ modo: "pag", dir: "ltr", aj: "tela" }, (() => { try { return JSON.parse(LS.get("n34_dj", "{}")) || {}; } catch { return {}; } })()) };
 const DJ_BAR = `<button type="button" class="djb" data-a="voltar" title="Voltar (Esc)" aria-label="Voltar"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button><span class="dj-tit"></span><span class="dj-fl"></span>
 <button type="button" class="djb dj-ant" data-a="ini" title="Primeira página" aria-label="Primeira página"><svg viewBox="0 0 24 24"><path d="M11 17l-5-5 5-5M18 17l-5-5 5-5"/></svg></button><button type="button" class="djb dj-ant" data-a="ant" title="Página anterior" aria-label="Página anterior"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
 <span class="dj-pg"><input class="dj-n" inputmode="numeric" aria-label="Ir para a página" autocomplete="off"><span>de</span><b class="dj-tot"></b></span>
@@ -7940,11 +7961,23 @@ function djMostra() {
   V.scrollTop = 0; V.scrollLeft = 0; djAjusta(); djBarras();
   if (!pag) requestAnimationFrame(() => { const im = djImgs()[dj.i]; if (im) V.scrollTop = im.offsetTop; });
 }
+async function djTroca(k, antes) {                          // virar página: a atual some suave, a nova só entra depois de carregada (sem piscar) deslizando de leve
+  const V = djV(), velho = djImgs()[0], tk = ++dj.tk, quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const dir = (k > antes ? 1 : -1) * (dj.pref.dir === "rtl" ? -1 : 1);                      // +1: a página nova vem da direita
+  const novo = new Image(); novo.className = "dj-img"; novo.alt = ""; novo.src = djUrl(dj.pg[k]);
+  const sai = velho && !quieto ? velho.animate([{ opacity: 1, transform: "none" }, { opacity: 0.3, transform: `translateX(${-dir * 14}px)` }], { duration: 120, easing: "ease-in", fill: "forwards" }).finished.catch(() => {}) : Promise.resolve();
+  await Promise.all([sai, novo.decode ? novo.decode().catch(() => {}) : Promise.resolve()]);
+  if (tk !== dj.tk || !dj.aberto || dj.pref.modo !== "pag") return;                        // virou outra página no meio: esta troca foi cancelada
+  V.replaceChildren(novo); V.scrollTop = 0; V.scrollLeft = 0; djAjusta();
+  if (quieto) return;
+  V.style.overflowX = "hidden";
+  novo.animate([{ opacity: 0, transform: `translateX(${dir * 24}px)` }, { opacity: 1, transform: "none" }], { duration: 240, easing: "cubic-bezier(.2,.75,.25,1)" }).finished.catch(() => {}).then(() => { if (tk === dj.tk) V.style.overflowX = ""; });
+}
 function djIr(k) {
   const n = dj.pg.length; k = Math.max(0, Math.min(n - 1, k)); if (k === dj.i && dj.pref.modo === "pag") { djBarras(); return; }
-  dj.i = k; try { LS.set("n34_djp_" + dj.th, String(k)); } catch {}
+  const antes = dj.i; dj.i = k; try { LS.set("n34_djp_" + dj.th, String(k)); } catch {}
   if (dj.pref.modo === "pag") {
-    const im = djImgs()[0]; if (im) { im.removeAttribute("style"); im.src = djUrl(dj.pg[k]); } djV().scrollTop = 0; djV().scrollLeft = 0;
+    djTroca(k, antes);
     for (const x of [k + 1, k - 1]) if (dj.pg[x]) new Image().src = djUrl(dj.pg[x]);      // já deixa a vizinha pronta
   } else { const im = djImgs()[k]; if (im) djV().scrollTop = im.offsetTop; }
   djBarras();
