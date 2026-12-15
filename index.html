@@ -1409,6 +1409,40 @@
   .vfonte { display:block; text-align:center; margin-top:2px; font-size:.64rem; letter-spacing:.02em; color:var(--muted); opacity:.38; text-decoration:none; }
   .vfonte:hover { opacity:.9; text-decoration:underline; }
   .vfonte[hidden] { display:none; }
+  /* ---- visualizador: tags simples, origem em pílula, linha de informações roxa ---- */
+  #vTags .tcount { color:#b9a5d6; font:500 .82rem var(--fd); }
+  #vTags .tcount b { color:#fff; font-weight:700; font-variant-numeric:tabular-nums; }
+  #viewer #vExtra .vfonte { display:flex; align-items:center; justify-content:center; gap:7px; width:max-content; max-width:100%; box-sizing:border-box; min-height:34px; margin:8px auto 4px; padding:0 14px; border:1px solid rgba(168,85,247,.45); border-radius:999px; background:rgba(168,85,247,.14); color:#d8c5f5; font-size:.82rem; letter-spacing:.01em; opacity:1; text-decoration:none; transition:border-color .18s, background .18s, color .18s; }
+  #viewer #vExtra .vfonte[hidden] { display:none; }
+  #viewer #vExtra .vfonte:hover { border-color:rgba(192,132,252,.7); background:rgba(168,85,247,.24); color:#f3e8ff; text-decoration:none; }
+  .vfonte.sem { border-color:rgba(255,255,255,.12) !important; background:rgba(255,255,255,.04) !important; color:var(--muted) !important; cursor:default; }
+  .vfonte svg { width:14px; height:14px; flex:none; fill:none; stroke:#c084fc; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+  .vfonte .vf-l { opacity:.75; }
+  .vfonte .vf-h { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:#fff; font-weight:700; }
+  .vfonte.sem .vf-h { color:var(--muted); font-weight:500; }
+  #viewer .vbar #vInfo { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:6px; margin-bottom:2px; }
+  #vInfo .vi { display:inline-flex; align-items:center; gap:5px; min-height:26px; padding:0 10px; border:1px solid rgba(255,255,255,.1); border-radius:999px; background:rgba(255,255,255,.05); color:#cdbbea; font:600 .76rem var(--fd); font-variant-numeric:tabular-nums; white-space:nowrap; }
+  #vInfo .vi svg { width:12px; height:12px; flex:none; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; opacity:.8; }
+  #vInfo .vi-pos { gap:1px; color:#fff; border-color:rgba(192,132,252,.45); background:rgba(168,85,247,.2); }
+  #vInfo .vi-pos small { color:#cdbbea; font:inherit; font-weight:500; }
+  #vInfo .vi-sc { color:#e9d5ff; border-color:rgba(168,85,247,.5); background:rgba(168,85,247,.16); }
+  #vInfo .vi-sc svg { fill:#c084fc; stroke:none; opacity:1; }
+  /* ---- player: controles fora da imagem, volume com ícone de som ---- */
+  #vMid.temvid video, #ivMid.temvid video { inset:0 0 54px 0; max-height:calc(100% - 54px); }
+  #vMid.temvid .plc, #ivMid.temvid .plc { bottom:4px; }
+  .plvol { display:flex; align-items:center; }
+  .plvol .mu { display:grid; place-items:center; width:34px; padding:0; }
+  .plvol .mu svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  .plvol .mu svg path:first-child { fill:currentColor; }
+  .plvs { --v:100%; -webkit-appearance:none; appearance:none; width:0; opacity:0; margin:0; height:22px; padding:0; border:0; background:transparent; cursor:pointer; transition:width .18s, opacity .18s, margin .18s; }
+  .plvol:hover .plvs, .plvol:focus-within .plvs { width:80px; opacity:1; margin:0 6px 0 4px; }
+  .plvs::-webkit-slider-runnable-track { height:4px; border-radius:99px; background:linear-gradient(90deg,#c084fc var(--v),rgba(255,255,255,.22) var(--v)); }
+  .plvs::-webkit-slider-thumb { -webkit-appearance:none; width:13px; height:13px; margin-top:-4.5px; border-radius:50%; background:#fff; }
+  .plvs::-moz-range-track { height:4px; border-radius:99px; background:rgba(255,255,255,.22); }
+  .plvs::-moz-range-progress { height:4px; border-radius:99px; background:#c084fc; }
+  .plvs::-moz-range-thumb { width:13px; height:13px; border:0; border-radius:50%; background:#fff; }
+  @media (hover:none) { .plvs { width:64px; opacity:1; margin:0 4px 0 2px; } }
+  @media (hover:none) and (max-width:520px) { .plvs { display:none; } }
   /* ===== posts longos (webtoon): largura da tela, rolando para baixo ===== */
   .longo { overflow-y:auto !important; overflow-x:hidden !important; touch-action:pan-y pinch-zoom !important; display:block !important; text-align:center; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; outline:none; scrollbar-width:thin; }
   .longo .pl { display:block; transform:none !important; }
@@ -1578,6 +1612,18 @@
   .df-ord { flex:none; width:auto; height:34px; padding:0 12px; border:1px solid var(--dcl); border-radius:999px; background:rgba(0,0,0,.3); color:var(--dcn); font:inherit; font-size:.82rem; }
   .df-filtros .dd-btn { min-height:34px; padding:0 14px; border-radius:999px; background:rgba(168,85,247,.14); border-color:rgba(192,132,252,.35); font-size:.82rem; }
   .df-filtros .dd-list { left:0; right:auto; min-width:100%; }
+  .df-prog { display:inline-block; margin-top:6px; padding:2px 9px; border-radius:999px; border:1px solid rgba(192,132,252,.35); background:rgba(168,85,247,.2); color:#e9d5ff; font-size:.7rem; font-weight:700; }
+  .df-post { transition:background .15s, border-color .15s, transform .15s, box-shadow .15s; }
+  .df-post:hover { transform:translateY(-2px); box-shadow:0 8px 22px rgba(0,0,0,.35), 0 0 0 1px rgba(168,85,247,.25); }
+  .df-dot { display:inline-block; width:9px; height:9px; margin:0 8px 1px 0; border-radius:50%; background:#c084fc; box-shadow:0 0 0 3px rgba(192,132,252,.25); vertical-align:middle; }
+  .df-post.novo .df-tit { color:#fff; }
+  .df-sk { height:92px; margin-bottom:10px; border:1px solid var(--dcl); border-radius:12px; background:linear-gradient(100deg, rgba(255,255,255,.03) 30%, rgba(168,85,247,.12) 50%, rgba(255,255,255,.03) 70%) 0 0/300% 100%; animation:dfBrilho 1.3s linear infinite; }
+  @keyframes dfBrilho { to { background-position:-150% 0; } }
+  @media (prefers-reduced-motion:reduce) { .df-sk { animation:none; } .df-post:hover { transform:none; } }
+  .dc-fimw { position:sticky; bottom:12px; height:0; }
+  .dc-fim { position:absolute; right:16px; bottom:0; display:none; width:40px; height:40px; place-items:center; border:1px solid rgba(192,132,252,.5); border-radius:50%; background:rgba(30,14,52,.92); color:#fff; font-size:1.2rem; line-height:1; cursor:pointer; box-shadow:0 6px 18px rgba(0,0,0,.45); }
+  .dc-fim:hover { background:rgba(168,85,247,.55); }
+  .dc-lista.longe .dc-fim { display:grid; }
   .df-sep { width:1px; height:22px; margin:0 4px; background:var(--dcl); }
   .df-tags { display:flex; flex-wrap:wrap; gap:8px; }
   .df-chip { display:inline-flex; align-items:center; gap:5px; height:30px; padding:0 11px; border:1px solid var(--dcl); border-radius:999px; background:rgba(255,255,255,.04); color:var(--dcn); font:inherit; font-size:.8rem; cursor:pointer; }
@@ -1594,6 +1640,12 @@
   .df-meta svg { width:14px; height:14px; fill:currentColor; }
   .df-cap { flex:none; width:72px; height:72px; border-radius:8px; object-fit:cover; background:#150a26; }
   .df-vazio { padding:34px 10px; text-align:center; color:var(--dcm); line-height:1.7; }
+  .df-lidas { margin-left:auto; flex:none; min-height:28px; padding:0 12px; border:1px solid var(--line); border-radius:999px; background:rgba(255,255,255,.04); color:var(--muted); font:600 .75rem var(--fd); cursor:pointer; }
+  .df-lidas:hover { color:#fff; border-color:rgba(192,132,252,.5); background:rgba(168,85,247,.16); }
+  .df-lidas[hidden] { display:none; }
+  .df-lidas:not([hidden]) + .df-tipo { margin-left:0; }
+  .dc-nb { flex:none; min-width:18px; height:18px; padding:0 6px; border-radius:9px; background:#a855f7; color:#fff; font-size:.7rem; font-weight:800; display:grid; place-items:center; }
+  .dc-ch.novos .dc-ch-n { color:#fff; font-weight:700; }
   .df-tipo { margin-left:auto; flex:none; display:inline-flex; padding:2px; border:1px solid var(--line); border-radius:999px; background:rgba(255,255,255,.04); }
   .df-tipo button { min-height:26px; padding:0 12px; border:0; border-radius:999px; background:none; color:var(--muted); font:600 .75rem var(--fd); cursor:pointer; }
   .df-tipo button.on { background:rgba(168,85,247,.35); color:#fff; }
@@ -2438,7 +2490,7 @@
         <div class="dc-corpo">
           <div class="dc-forum" id="dcForum" hidden>
             <div class="df-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="dfBusca" type="text" placeholder="Buscar postagem…" autocomplete="off" aria-label="Buscar postagem"></div>
-            <div class="df-filtros" id="dfFiltros"><select id="dfOrd" class="df-ord" aria-label="Ordenar postagens"><option value="ativ">Atividade recente</option><option value="nov">Mais novas</option><option value="ant">Mais antigas</option><option value="com">Mais comentários</option></select><i class="df-sep"></i><div class="df-tags" id="dfTags"></div><div class="df-tipo" id="dfTipo" role="group" aria-label="Como abrir as postagens" title="Doujinshi: abre no leitor de páginas. Normal: abre como conversa, com imagens e vídeos."><button type="button" data-t="n">Normal</button><button type="button" data-t="dj">Doujinshi</button></div></div>
+            <div class="df-filtros" id="dfFiltros"><select id="dfOrd" class="df-ord" aria-label="Ordenar postagens"><option value="ativ">Atividade recente</option><option value="nov">Mais novas</option><option value="ant">Mais antigas</option><option value="com">Mais comentários</option></select><i class="df-sep"></i><div class="df-tags" id="dfTags"></div><button type="button" class="df-lidas" id="dfLidas" hidden title="Tirar a marca de novidade de todas as postagens">Marcar tudo como lido</button><div class="df-tipo" id="dfTipo" role="group" aria-label="Como abrir as postagens" title="Doujinshi: abre no leitor de páginas. Normal: abre como conversa, com imagens e vídeos."><button type="button" data-t="n">Normal</button><button type="button" data-t="dj">Doujinshi</button></div></div>
             <div id="dfLista"></div>
           </div>
           <div class="dc-lista" id="dcLista" tabindex="0" aria-label="Mensagens do canal"></div>
@@ -2599,7 +2651,7 @@
       <button type="button" role="menuitem" id="lbRemover" class="perigo so-pc">Remover</button>
     </div>
   </div>
-  <div class="lb-rod" id="lbRod"><span class="lb-av" id="lbAv2"></span><div class="lb-rod-tx"><div class="lb-rod-l"><b id="lbNome2"></b><small id="lbHora2"></small></div><button type="button" class="lb-reagir" id="lbReagir"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.2c.9 1.3 2.1 2 3.5 2s2.6-.7 3.5-2"/><circle cx="9" cy="10" r=".9" fill="currentColor" stroke="none"/><circle cx="15" cy="10" r=".9" fill="currentColor" stroke="none"/></svg>Reagir</button></div><div class="lb-emo" id="lbEmo" hidden></div></div>
+  <div class="lb-rod" id="lbRod"><span class="lb-av" id="lbAv2"></span><div class="lb-rod-tx"><div class="lb-rod-l"><b id="lbNome2"></b><small id="lbHora2"></small></div></div><div class="lb-emo" id="lbEmo" hidden></div></div>
   <div class="lb-enc" id="lbEncSheet" hidden><div class="lb-enc-box" role="dialog" aria-label="Encaminhar para"><div class="lb-enc-t">Encaminhar para…</div><input id="lbEncBusca" type="text" placeholder="Procurar canal" autocomplete="off"><div class="lb-enc-l" id="lbEncLista"></div></div></div>
   <button class="gfav" id="minVStar" data-fid="" type="button" aria-label="Favoritar" style="top:calc(10px + env(safe-area-inset-top,0px));left:10px;width:44px;height:44px;font-size:1.3rem">☆</button>
   <button class="vnav" id="minVNext" type="button" aria-label="Próxima" style="right:6px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -3521,7 +3573,7 @@ async function mostrarTags(p) {
   });
   const nOcultas = secs.length && TAG_SECOES.filter(([k]) => grupos[k] && grupos[k].length && !SECAO_ABERTA.has(k)).length;
   box.classList.toggle("oculto", tagsOcultas);
-  box.innerHTML = `<div class="ttop"><span>${todas.length} tags</span><span class="tbtns">${nOcultas ? '<button type="button" class="texp" aria-expanded="false">Abrir todas</button>' : ""}<button type="button" class="thide" aria-pressed="${tagsOcultas}">${tagsOcultas ? "Mostrar tags" : "Esconder tags"}</button></span></div>` + secs.join("") +
+  box.innerHTML = `<div class="ttop"><span class="tcount"><b>${todas.length}</b> ${todas.length === 1 ? "tag" : "tags"}</span><span class="tbtns">${nOcultas ? '<button type="button" class="texp" aria-expanded="false">Abrir todas</button>' : ""}<button type="button" class="thide" aria-pressed="${tagsOcultas}">${tagsOcultas ? "Mostrar tags" : "Esconder tags"}</button></span></div>` + secs.join("") +
     (cat ? "" : '<span class="vazio">Não consegui separar artista, copyright e personagem. Tente abrir o post de novo.</span>');
 }
 /* estrela do artista no visualizador: vai para os Favoritos (a do personagem continua sendo "seguir") */
@@ -3558,10 +3610,18 @@ $("vTags").addEventListener("click", e => {
 /* ---------- Visualizador grande ---------- */
 let vI = -1;
 let vAquecido = null;
-function aquecerProximo(p) {   // começa a abrir a conexão/cabeçalho do próximo vídeo enquanto você assiste este
+let vAqTok = 0;
+function aquecerProximo(p) {   // abre a conexão e lê o cabeçalho do próximo vídeo; começa só depois que o atual já toca, para não disputar a internet com ele
+  const tok = ++vAqTok;
   if (vAquecido) { vAquecido.removeAttribute("src"); vAquecido.load(); vAquecido = null; }
   if (!p || tipoDe(p) !== "video" || (navigator.connection && navigator.connection.saveData)) return;
-  const v = document.createElement("video"); v.preload = "metadata"; v.muted = true; v.setAttribute("referrerpolicy", "no-referrer"); v.src = p.file_url; vAquecido = v;
+  const criar = () => {
+    if (tok !== vAqTok) return;
+    const v = document.createElement("video"); v.preload = "metadata"; v.muted = true; v.setAttribute("playsinline", ""); v.setAttribute("referrerpolicy", "no-referrer"); v.dataset.u = p.file_url; v.src = p.file_url; vAquecido = v;
+  };
+  const atual = document.querySelector("#vMid .pl video");
+  if (atual && atual.readyState < 3) { let feito = false; const vai = () => { if (feito) return; feito = true; atual.removeEventListener("canplay", vai); criar(); }; atual.addEventListener("canplay", vai); setTimeout(vai, 5000); }
+  else criar();
 }
 function mostrarViewer(i) {
   const p = gridPosts[i]; if (!p) return;
@@ -3569,7 +3629,11 @@ function mostrarViewer(i) {
   const t = tipoDe(p);
   playerMidia($("vMid"), { id: p.id, tipo: t, thumb: p.preview_url, sample: p.sample_url, full: p.file_url, w: p.width, h: p.height }, { avancar: () => { if (!$("viewer").hidden) $("vNext").click(); } });
   const d = postDate(p);
-  $("vInfo").textContent = `${i + 1}/${gridPosts.length}${isNaN(d) ? "" : " · " + fmtData(d)}${p.score != null ? " · ▲ " + p.score : ""}`;
+  { const vi = $("vInfo"); vi.textContent = "";
+    const mk = (cls, html, tit) => { const e = document.createElement("span"); e.className = "vi " + cls; e.innerHTML = html; if (tit) e.title = tit; vi.appendChild(e); };
+    mk("vi-pos", (i + 1) + "<small>/" + gridPosts.length + "</small>", "Posição na lista");
+    if (!isNaN(d)) mk("vi-data", '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>' + fmtData(d), "Data do post");
+    if (p.score != null) mk("vi-sc", '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 1.2l4 7H1z"/></svg>' + Number(p.score).toLocaleString("pt-BR"), "Pontuação"); }
   $("vSite").href = linkPost(p.id);
   $("vGal").textContent = galTem(p.id) ? "♥ Na galeria" : "♡ Galeria";
   mostrarTags(p);
@@ -4737,7 +4801,12 @@ const pFmt = t => { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 6
 const pPre = new Set();
 let pOrig = null;
 const qualAlta = () => LS.get("n34_qual", "1") !== "0" && !(navigator.connection && navigator.connection.saveData);
-function playerLimpar() { clearTimeout(pTimer); pTok++; if (pOrig) { pOrig.onload = pOrig.onerror = null; pOrig.src = ""; pOrig = null; } }
+function playerLimpar() {
+  clearTimeout(pTimer); pTok++;
+  document.querySelectorAll(".pl video").forEach(v => { try { v.pause(); v.removeAttribute("src"); v.load(); } catch {} });   // tirar o <video> da tela NÃO cancela o download: ele seguia baixando e disputava a conexão com o próximo
+  document.querySelectorAll("#vMid.temvid, #ivMid.temvid").forEach(e => e.classList.remove("temvid"));
+  if (pOrig) { pOrig.onload = pOrig.onerror = null; pOrig.src = ""; pOrig = null; }
+}
 /* a imagem aparece logo na versão reduzida (rápida) e troca sozinha pela ORIGINAL assim que ela termina de carregar */
 function subirOriginal(el, m, tok, forcar) {
   if ((!forcar && !qualAlta()) || m.tipo !== "imagem" || !m.full || !extImg(m.full) || m.full === (m.sample || m.full)) return;
@@ -4793,11 +4862,14 @@ addEventListener("keydown", e => {   // teclado no post longo: ↑ ↓ PageUp Pa
 });
 function playerVideo(box, m, ctx) {
   const vol = pVol(), seguir = ctx.avancar && pAuto;
-  box.innerHTML = `<div class="pl"><video preload="auto" playsinline ${seguir ? "" : "loop"} poster="${esc(extImg(m.sample) ? m.sample : (m.thumb || ""))}" src="${esc(m.full)}"></video><div class="plspin on"></div><div class="plc">
+  const pre = vAquecido && vAquecido.dataset.u === m.full ? vAquecido : null;   // o próximo vídeo já estava aquecido: usa ele (conexão aberta e início já baixado)
+  box.innerHTML = `<div class="pl"><video preload="auto" playsinline referrerpolicy="no-referrer" ${seguir ? "" : "loop"} poster="${esc(extImg(m.sample) ? m.sample : (m.thumb || ""))}"${pre ? "" : ` src="${esc(m.full)}"`}></video><div class="plspin on"></div><div class="plc">
     <button type="button" class="plb pp" aria-label="Pausar">❚❚</button><span class="t1">0:00</span>
     <div class="plseek"><div class="tr"><div class="bf"></div><div class="ps"></div></div><input type="range" min="0" max="1000" value="0" aria-label="Posição"></div>
-    <span class="t2">0:00</span><button type="button" class="plb mu" aria-label="Som">♪</button><button type="button" class="plb sp">1x</button><button type="button" class="plb fs" aria-label="Tela cheia">⛶</button></div></div>`;
-  const v = box.querySelector("video"), q = s => box.querySelector(s), sp = q(".plspin"), inp = q("input");
+    <span class="t2">0:00</span><div class="plvol"><button type="button" class="plb mu" aria-label="Silenciar"></button><input type="range" class="plvs" min="0" max="100" value="100" aria-label="Volume"></div><button type="button" class="plb sp">1x</button><button type="button" class="plb fs" aria-label="Tela cheia">⛶</button></div></div>`;
+  if (pre) { const novo = box.querySelector("video"); vAquecido = null; vAqTok++; pre.preload = "auto"; pre.loop = novo.loop; pre.poster = novo.poster; pre.className = novo.className; novo.replaceWith(pre); }
+  box.classList.add("temvid");                                // controles ficam abaixo da imagem, sem cobrir o vídeo
+  const v = box.querySelector("video"), q = s => box.querySelector(s), sp = q(".plspin"), inp = q(".plseek input");
   let seeking = false, auto = false;
   v.volume = vol.v; v.muted = vol.m;
   const upd = () => {
@@ -4811,17 +4883,29 @@ function playerVideo(box, m, ctx) {
   v.addEventListener("canplay", () => sp.classList.remove("on"));
   v.addEventListener("playing", () => { sp.classList.remove("on"); q(".pp").textContent = "❚❚"; });
   v.addEventListener("pause", () => { q(".pp").textContent = "▶"; });
-  v.addEventListener("volumechange", () => { if (!auto) LS.set("n34_vol", JSON.stringify({ v: v.volume, m: v.muted })); q(".mu").style.opacity = v.muted || !v.volume ? 0.45 : 1; });
+  const mu = q(".mu"), vs = q(".plvs"), SP = '<path d="M11 5 6 9H3v6h3l5 4z"/>';
+  const ICO = { mudo: SP + '<path d="M22 9l-6 6M16 9l6 6"/>', baixo: SP + '<path d="M15.5 9a4 4 0 0 1 0 6"/>', alto: SP + '<path d="M15.5 9a4 4 0 0 1 0 6M18.5 6a8 8 0 0 1 0 12"/>' };
+  const pintaVol = () => {                                   // ícone de alto-falante conforme o volume + posição do controle
+    const n = v.muted || !v.volume ? 0 : v.volume;
+    mu.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + (n === 0 ? ICO.mudo : n < 0.5 ? ICO.baixo : ICO.alto) + "</svg>";
+    mu.setAttribute("aria-label", n === 0 ? "Ativar o som" : "Silenciar"); mu.title = n === 0 ? "Ativar o som (M)" : "Silenciar (M)";
+    vs.value = Math.round(n * 100); vs.style.setProperty("--v", vs.value + "%");
+  };
+  v.addEventListener("volumechange", () => { if (!auto) LS.set("n34_vol", JSON.stringify({ v: v.volume, m: v.muted })); pintaVol(); });
+  vs.addEventListener("input", () => { const n = vs.value / 100; v.volume = n; v.muted = n === 0; });
   v.addEventListener("ended", () => { if (ctx.avancar && pAuto) ctx.avancar(); });
   v.addEventListener("error", () => { sp.classList.remove("on"); toast("Não consegui reproduzir esse vídeo"); });
   const alterna = () => (v.paused ? v.play() : v.pause());
   v.addEventListener("click", alterna); q(".pp").onclick = alterna;
-  q(".mu").onclick = () => { v.muted = !v.muted; };
+  mu.onclick = () => { if (v.muted || !v.volume) { v.muted = false; if (v.volume < 0.05) v.volume = 0.5; } else v.muted = true; };
+  pintaVol();
   q(".sp").onclick = e => { const ls = [1, 1.25, 1.5, 2, 0.5], i = (ls.indexOf(v.playbackRate) + 1) % ls.length; v.playbackRate = ls[i]; e.target.textContent = ls[i] + "x"; };
   q(".fs").onclick = () => { if (document.fullscreenElement) document.exitFullscreen(); else if (v.requestFullscreen) v.requestFullscreen(); else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen(); };
   inp.addEventListener("input", () => { seeking = true; if (v.duration) v.currentTime = v.duration * inp.value / 1000; });
   inp.addEventListener("change", () => { seeking = false; });
   q(".plc").addEventListener("pointerdown", e => e.stopPropagation());
+  if (v.readyState >= 3) sp.classList.remove("on");
+  upd();
   v.play().catch(() => { auto = true; v.muted = true; v.play().catch(() => { q(".pp").textContent = "▶"; sp.classList.remove("on"); }).finally(() => { auto = false; }); });
 }
 const grpMi = it => it ? { id: it.id, tipo: it.v ? "video" : (/\.gif(\?|$)/i.test(it.f || "") ? "gif" : "imagem"), thumb: it.p, sample: it.s, full: it.f } : null;
@@ -4831,6 +4915,8 @@ addEventListener("keydown", e => {   // atalhos do player: espaço, M, F, J/L
   const k = e.key.toLowerCase();
   if (k === " ") { e.preventDefault(); v.paused ? v.play() : v.pause(); }
   else if (k === "m") v.muted = !v.muted;
+  else if (k === "arrowup" || k === "arrowdown") { e.preventDefault(); v.muted = false; v.volume = Math.min(1, Math.max(0, Math.round((v.volume + (k === "arrowup" ? 0.1 : -0.1)) * 10) / 10)); }
+  else if (k === "j" || k === "l") { v.currentTime = Math.max(0, Math.min(v.duration || 1e9, v.currentTime + (k === "l" ? 10 : -10))); }
   else if (k === "f") { document.fullscreenElement ? document.exitFullscreen() : v.requestFullscreen && v.requestFullscreen(); }
   else if (k === "j") v.currentTime = Math.max(0, v.currentTime - 5);
   else if (k === "l") v.currentTime += 5;
@@ -5886,10 +5972,20 @@ $("vCom").addEventListener("click", e => {
   else if (b.dataset.a === "retry") { comCache.delete(String(comP.id)); comRender(comP); }
 });
 function fonteRender(p) {
-  const a = $("vFonte"), u = String((p && p.source) || "").trim();
-  if (!/^https?:\/\/\S+$/i.test(u)) { a.hidden = true; a.removeAttribute("href"); return; }
+  const a = $("vFonte"), bruto = String((p && p.source) || "").trim();
+  const ic = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>';
+  let u = (bruto.match(/https?:\/\/[^\s<>"']+/i) || [])[0] || "";                      // o campo pode trazer vários links ou texto solto: usa o primeiro link
+  if (!u) { const d = bruto.match(/(?:^|\s)((?:www\.)?[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,}(?:\/[^\s]*)?)/i); if (d) u = "https://" + d[1]; }
+  a.classList.toggle("sem", !u);
+  if (!u) {                                                   // sem link: mostra o texto (se houver) ou avisa que o post não informa a origem
+    a.removeAttribute("href"); a.removeAttribute("target"); a.title = bruto || "Este post não informa a origem";
+    a.innerHTML = ic + '<span class="vf-l">Origem</span><span class="vf-h"></span>';
+    a.querySelector(".vf-h").textContent = bruto ? bruto.slice(0, 60) : "não informada"; a.hidden = false; return;
+  }
   let h = u; try { h = new URL(u).hostname.replace(/^www\./, ""); } catch {}
-  a.href = u; a.textContent = "origem: " + h + " ↗"; a.title = u; a.hidden = false;
+  a.href = u; a.target = "_blank"; a.title = u;
+  a.innerHTML = ic + '<span class="vf-l">Origem</span><span class="vf-h"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>';
+  a.querySelector(".vf-h").textContent = h; a.hidden = false;
 }
 { const mv = mostrarViewer; mostrarViewer = function (i) { mv(i); try { const p = gridPosts[i]; fonteRender(p); comRender(p); } catch {} }; }
 new MutationObserver(() => { if ($("viewer").hidden) { $("vCom").hidden = true; $("vCom").innerHTML = ""; $("vFonte").hidden = true; comSeq++; } }).observe($("viewer"), { attributes: true, attributeFilter: ["hidden"] });
@@ -6356,17 +6452,6 @@ $("lbEncSheet").addEventListener("click", async e => {
   } catch (er) { toast((er && er.message) || "Não consegui encaminhar"); }
 });
 addEventListener("keydown", e => { if (e.key === "Escape" && !$("lbEncSheet").hidden) { $("lbEncSheet").hidden = true; e.stopImmediatePropagation(); } }, true);
-$("lbEmo").innerHTML = ["❤️", "😂", "😍", "🔥", "👍", "😮", "😢", "😈"].map(e => `<button type="button" data-e="${e}">${e}</button>`).join("");
-$("lbReagir").onclick = e => { e.stopPropagation(); $("lbEmo").hidden = !$("lbEmo").hidden; };
-document.addEventListener("pointerdown", e => { const m = $("lbEmo"); if (!m.hidden && !m.contains(e.target) && !e.target.closest("#lbReagir")) m.hidden = true; });
-$("lbEmo").addEventListener("click", async e => {
-  const b = e.target.closest("[data-e]"); if (!b) return; $("lbEmo").hidden = true; const it = minVItem(); if (!it) return;
-  if (!minDcPronto()) { toast("Conecte o Discord e o proxy (em Minhas imagens) para reagir."); return; }
-  const ch = it.ch || (minDc.ids || [])[0]; if (!it.mid || !/^\d+$/.test(String(it.mid)) || !ch) { toast("Não sei de qual mensagem do Discord esta imagem veio."); return; }
-  if (minPxV !== null && minPxV < 5) { toast("Para reagir, atualize o proxy (extras/discord-proxy.js, versão 5)."); return; }
-  try { await minDcEnvia("PUT", "/channels/" + ch + "/messages/" + it.mid + "/reactions/" + encodeURIComponent(b.dataset.e) + "/@me"); toast("Você reagiu com " + b.dataset.e); }
-  catch (er) { toast((er && er.message) || "Não consegui reagir"); }
-});
 const minVFavClique = async () => { const it = minItens.find(x => x.id === minVId); if (it) await minFavAlternar(it); };
 $("minVFav").onclick = minVFavClique; $("minVStar").onclick = minVFavClique; $("lbFav").onclick = minVFavClique;
 function minAbrirNavegador(it) {                           // abre a imagem em uma aba nova do navegador
@@ -6808,6 +6893,7 @@ function minChatRender(modo) {
     if (!cres) html += minChatTemMais ? `<button type="button" class="dc-maisbtn" data-mais>Mostrar mais mensagens (${total - vis.length})</button>` : '<div class="dc-mais">Fim das mensagens</div>';
   }
   const vivos = new Set(); vis.forEach(m => m.itens.forEach(i => { vivos.add(i.id); vivos.add(i.id + ":p"); }));
+  if (asc) html += '<div class="dc-fimw"><button type="button" class="dc-fim" aria-label="Ir para o fim" title="Ir para o fim">↓</button></div>';
   L.innerHTML = html; minGifPreencher(L);
   for (const [id, u] of minChatUrls) if (!vivos.has(id)) { URL.revokeObjectURL(u); minChatUrls.delete(id); }
   if (modo === "fim") { L.scrollTop = cres ? L.scrollHeight : 0; minChatGrudar = cres; minChatFixar(); }
@@ -7113,7 +7199,7 @@ function minSideRender() {
   const voz = c => c.tipo === 2 || c.tipo === 13;
   const filhos = id => todos.filter(c => c.tipo !== 4 && (c.pai || "") === id && [0, 5, 2, 13, 15, 16].includes(c.tipo)).sort((a, b) => (voz(a) - voz(b)) || a.pos - b.pos);
 const cod = c => voz(c) ? "🔊" : c.tipo === 15 || c.tipo === 16 ? ICO_FORUM : "#";
-  const item = c => { const txt = c.tipo === 0 || c.tipo === 5 || c.tipo === 15 || c.tipo === 16, mon = (minDc.ids || []).includes(c.id); return `<button type="button" class="dc-ch${c.id === minComp.canal ? " on" : ""}${txt ? "" : " mudo"}" data-id="${esc(c.id)}"${txt ? "" : " disabled"}><span class="dc-ch-ic">${cod(c)}</span><span class="dc-ch-n">${esc(c.nome)}</span>${!txt ? "" : !mon ? `<span class="dc-ch-sy" data-sync="${esc(c.id)}" role="switch" aria-checked="false" title="Sincronizar este canal (só na área do Discord, sem ir para a Galeria)"></span>` : (minDc.soDc || []).includes(c.id) ? `<span class="dc-ch-sy on" data-sync="${esc(c.id)}" role="switch" aria-checked="true" title="Sincronizado só na área do Discord. Toque para parar"></span>` : '<i class="dc-ch-img" title="O N34 importa as imagens deste canal para a Galeria e para o Discord"></i>'}</button>`; };
+  const item = c => { const txt = c.tipo === 0 || c.tipo === 5 || c.tipo === 15 || c.tipo === 16, mon = (minDc.ids || []).includes(c.id), nb = c.tipo === 15 || c.tipo === 16 ? dfNovos(c.id) : 0; return `<button type="button" class="dc-ch${c.id === minComp.canal ? " on" : ""}${txt ? "" : " mudo"}${nb ? " novos" : ""}" data-id="${esc(c.id)}"${txt ? "" : " disabled"}><span class="dc-ch-ic">${cod(c)}</span><span class="dc-ch-n">${esc(c.nome)}</span>${nb ? `<span class="dc-nb" title="${nb} ${nb === 1 ? "postagem com novidade" : "postagens com novidade"}">${nb > 99 ? "99+" : nb}</span>` : ""}${!txt ? "" : !mon ? `<span class="dc-ch-sy" data-sync="${esc(c.id)}" role="switch" aria-checked="false" title="Sincronizar este canal (só na área do Discord, sem ir para a Galeria)"></span>` : (minDc.soDc || []).includes(c.id) ? `<span class="dc-ch-sy on" data-sync="${esc(c.id)}" role="switch" aria-checked="true" title="Sincronizado só na área do Discord. Toque para parar"></span>` : '<i class="dc-ch-img" title="O N34 importa as imagens deste canal para a Galeria e para o Discord"></i>'}</button>`; };
   const catIds = new Set(cats.map(c => c.id)), soltos = todos.filter(c => c.tipo !== 4 && (!c.pai || !catIds.has(c.pai)) && [0, 5, 2, 13, 15, 16].includes(c.tipo)).sort((a, b) => a.pos - b.pos);
   box.innerHTML = soltos.map(item).join("") + cats.map(k => { const f = filhos(k.id); if (!f.length) return ""; const fe = minComp.fechadas.has(k.id); return `<div class="dc-cat-h${fe ? " fe" : ""}" data-cat="${esc(k.id)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>${esc(k.nome)}</span></div>` + (fe ? f.filter(c => c.id === minComp.canal) : f).map(item).join(""); }).join("");
   const u = $("dcUser"); u.hidden = !minBot;
@@ -7922,8 +8008,14 @@ async function minDcForum(f, prog) {                          // fórum: cada po
 /* lista de postagens (visual de fórum do Discord) */
 const dfEst = { q: "", ord: "ativ", tags: new Set(), canal: "" };
 const ICO_FORUM = '<svg class="ic-forum" viewBox="0 0 24 24" aria-hidden="true"><path opacity=".55" d="M15 2.5c3.6 0 6.5 2.4 6.5 5.5 0 1.5-.7 2.8-1.8 3.8l.4 3-2.9-1.5c-.7.2-1.4.3-2.2.3-3.6 0-6.5-2.4-6.5-5.5S11.4 2.5 15 2.5z"/><path d="M9 9.8c3.9 0 7 2.5 7 5.6s-3.1 5.6-7 5.6c-.8 0-1.6-.1-2.3-.3l-3.2 1.6.5-3.3C3.8 18.3 2 16.9 2 15.4c0-3.1 3.1-5.6 7-5.6z"/></svg>';   // ícone de fórum (global: usado na barra lateral e no cabeçalho da lista)
+function dfNovos(f) {                                        // quantas postagens do fórum têm mensagem que você ainda não viu
+  const fx = minDc.fx && minDc.fx[f], base = Number(LS.get("n34_df_b_" + f, "0")) || 0;
+  return fx && base ? (fx.t || []).filter(t => minSnowTs(t.lm || t.id) > Math.max(base, Number(LS.get("n34_df_v_" + t.id, "0")) || 0)).length : 0;
+}
 function dfAbrirPost(th) {                                   // fórum de doujinshi: leitor de páginas. Fórum normal: a postagem abre como conversa (imagens, vídeos e texto)
   const f = dfEst.canal, fx = minDc.fx && minDc.fx[f];
+  { const t = fx && (fx.t || []).find(x => x.id === th); try { LS.set("n34_df_v_" + th, String(t ? minSnowTs(t.lm || t.id) : Date.now())); } catch {} }   // abriu: não é mais novidade
+  try { minSideRender(); } catch {}                          // atualiza o contador do fórum na barra lateral
   if (fx && fx.dj) { djAbrir(th); return; }
   minComp.canal = th; minChatSig = ""; try { minCompAtualiza(); } catch {} minRender();
 }
@@ -7931,6 +8023,7 @@ const dfHa = ts => { const m = Math.max(0, (Date.now() - ts) / 60000); return "H
 const dfEm = t => t.ei ? `<img class="df-em" src="https://cdn.discordapp.com/emojis/${esc(t.ei)}.png?size=32" alt="">` : esc(t.e || "");
 function forumRender(f) {
   const fx = (minDc.fx && minDc.fx[f]) || { tags: [], t: [] }, nome = minCanalNome(f) || "fórum", mon = (minDc.ids || []).includes(f);
+  { const bt = $("dfLidas"); if (bt) bt.hidden = !dfNovos(f); }
   document.querySelectorAll("#dfTipo button").forEach(b => b.classList.toggle("on", (b.dataset.t === "dj") === !!fx.dj));
   if (dfEst.canal !== f) { dfEst.canal = f; dfEst.q = ""; dfEst.tags = new Set(); $("dfBusca").value = ""; }
   $("dcCanal").textContent = nome; $("dcSub").textContent = fx.t.length + (fx.t.length === 1 ? " postagem" : " postagens");
@@ -7944,11 +8037,15 @@ function forumRender(f) {
   const lmT = t => minSnowTs(t.lm || t.id);
   ps.sort(dfEst.ord === "com" ? (a, b) => b.c - a.c : dfEst.ord === "ant" ? (a, b) => a.ts - b.ts : dfEst.ord === "nov" ? (a, b) => b.ts - a.ts : (a, b) => lmT(b) - lmT(a));
   const L = $("dfLista");
+  if (!LS.get("n34_df_b_" + f, "")) LS.set("n34_df_b_" + f, String(Date.now()));          // a partir de agora, o que chegar de novo fica marcado
+  if (!ps.length && !fx.erro && minDcSync.has(f)) { L.innerHTML = '<div class="df-sk"></div>'.repeat(4); return; }   // carregando: cartões com brilho em vez de tela vazia
   if (!ps.length) { L.innerHTML = `<div class="df-vazio">${fx.erro && !fx.t.length ? `<b>Não consegui carregar as postagens.</b><br>${esc(fx.erro)}<br><button type="button" class="ghost df-sync" data-sync="${esc(f)}">Tentar de novo</button>` : fx.t.length ? "Nenhuma postagem encontrada." : sy ? "Importando as postagens do fórum…" : mon ? "Nenhuma postagem importada ainda. Se o fórum tem postagens, confira se o bot pode ver o canal e ler o histórico." : `Este fórum ainda não está sincronizado.<br><button type="button" class="ghost df-sync" data-sync="${esc(f)}">Sincronizar este fórum</button>`}</div>`; return; }
   L.innerHTML = ps.map(t => {
     const pg = (porT.get(t.id) || []).sort((a, b) => a.t - b.t || a.ai - b.ai), c = pg[0], dono = (c && c.au) || "";
     const tags = t.tg.map(id => fx.tags.find(x => x.id === id)).filter(Boolean).map(x => `<span class="df-tag">${dfEm(x)} ${esc(x.n)}</span>`).join("");
-    return `<div class="df-post" role="button" tabindex="0" data-id="${esc(t.id)}"><div class="df-txt">${tags ? `<div class="df-tg">${tags}</div>` : ""}<h3 class="df-tit">${esc(t.n)}</h3>${dono ? `<div class="df-au">${esc(dono)}</div>` : ""}<div class="df-meta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.3 1.2 4.4 3.2 5.8L4 21l4.6-2.2c1 .3 2.2.4 3.4.4 5.5 0 10-3.6 10-8s-4.5-8-10-8z"/></svg><span>${t.c}</span><span>·</span><span>${dfHa(lmT(t))}</span>${pg.length ? `<span>·</span><span>${pg.length} ${pg.length === 1 ? "página" : "páginas"}</span>` : ""}</div></div>${c ? `<img class="df-cap" loading="lazy" decoding="async" alt="" src="${c.th ? minChatPoster(c) : minChatUrl(c)}">` : ""}</div>`;
+    const vistoK = "n34_df_v_" + t.id, base = Number(LS.get("n34_df_b_" + f, "0")) || 0, novo = base > 0 && lmT(t) > Math.max(base, Number(LS.get(vistoK, "0")) || 0);   // novidade = mensagem depois de você ter visto a postagem (ou depois de ligar este recurso)
+    const lida = fx.dj ? parseInt(LS.get("n34_djp_" + t.id, "0"), 10) : 0, prog = lida > 0 ? `<div class="df-prog">Continuar da pág. ${lida + 1}</div>` : "";
+    return `<div class="df-post${novo ? " novo" : ""}" role="button" tabindex="0" data-id="${esc(t.id)}"><div class="df-txt">${tags ? `<div class="df-tg">${tags}</div>` : ""}<h3 class="df-tit">${novo ? '<i class="df-dot" title="Atividade nova"></i>' : ""}${esc(t.n)}</h3>${dono ? `<div class="df-au">${esc(dono)}</div>` : ""}${prog}<div class="df-meta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.3 1.2 4.4 3.2 5.8L4 21l4.6-2.2c1 .3 2.2.4 3.4.4 5.5 0 10-3.6 10-8s-4.5-8-10-8z"/></svg><span>${t.c}</span><span>·</span><span>${dfHa(lmT(t))}</span>${pg.length ? `<span>·</span><span>${pg.length} ${pg.length === 1 ? "página" : "páginas"}</span>` : ""}</div></div>${c ? `<img class="df-cap" loading="lazy" decoding="async" alt="" src="${c.th ? minChatPoster(c) : minChatUrl(c)}">` : ""}</div>`;
   }).join("");
 }
 { const _mcr = minChatRender; minChatRender = function () {
@@ -7960,6 +8057,15 @@ function forumRender(f) {
   return _mcr.apply(this, arguments);
 }; }
 $("dfVoltarBtn").addEventListener("click", () => { const f = $("dfVoltarBtn").dataset.f; if (!f) return; minComp.canal = f; minDc.compCanal = f; minChatSig = ""; try { minCompAtualiza(); } catch {} minRender(); });
+addEventListener("keydown", e => {                          // Esc dentro de uma postagem volta para a lista do fórum (se não houver nada aberto por cima)
+  if (e.key !== "Escape" || e.defaultPrevented || $("dfVoltarBtn").hidden) return;
+  if (/^(INPUT|TEXTAREA|SELECT)$/.test((e.target && e.target.tagName) || "") || (e.target && e.target.isContentEditable)) return;
+  if (!$("minView").hidden || !$("dj").hidden || document.querySelector(".modal:not([hidden]), dialog[open]")) return;
+  $("dfVoltarBtn").click();
+});
+$("dcLista").addEventListener("scroll", e => { const L = e.currentTarget; L.classList.toggle("longe", L.scrollHeight - L.scrollTop - L.clientHeight > 600); }, { passive: true });
+$("dcLista").addEventListener("click", e => { if (e.target.closest(".dc-fim")) { const L = $("dcLista"); L.scrollTo({ top: L.scrollHeight, behavior: "smooth" }); } });
+$("dfLidas").addEventListener("click", () => { const f = dfEst.canal, fx = minDc.fx && minDc.fx[f]; if (!fx) return; for (const t of fx.t || []) LS.set("n34_df_v_" + t.id, String(minSnowTs(t.lm || t.id))); forumRender(f); try { minSideRender(); } catch {} toast("Tudo marcado como lido"); });
 $("dfBusca").addEventListener("input", e => { dfEst.q = e.target.value; forumRender(dfEst.canal); });
 $("dfOrd").addEventListener("change", e => { dfEst.ord = e.target.value; forumRender(dfEst.canal); });
 menuSuspenso($("dfOrd"));                                    // lista no tema roxo do site, em vez da lista azul do navegador
