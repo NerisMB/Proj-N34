@@ -1529,6 +1529,43 @@
   #minVBody video { position:absolute; inset:0; margin:auto; width:auto; height:auto; max-width:100%; max-height:100%; border-radius:8px; background:#000; }
   #minView.dc #minVBody video { position:static; inset:auto; margin:auto; flex:none; max-width:100%; max-height:100%; width:auto; height:auto; border-radius:8px; }
   #minGrid .gth video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  /* apagar mensagem (visual do Discord) */
+  .dcm .dcm-acoes { gap:2px; padding:2px; }
+  .dcm .dcm-acoes button { display:grid; place-items:center; width:30px; height:28px; padding:0; border:0; border-radius:4px; background:transparent; color:#b5bac1; cursor:pointer; font-size:0; }
+  .dcm .dcm-acoes button:hover { background:rgba(255,255,255,.1); color:#fff; }
+  .dcm .dcm-acoes svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  .dcm .dcm-acoes .dcm-ap { display:none; color:#f23f42; }
+  .dcm .dcm-acoes .dcm-ap:hover { background:#da373c; color:#fff; }
+  body.shift-on .dcm .dcm-acoes .dcm-ap { display:grid; }
+  .dc-ctx { position:fixed; z-index:2700; min-width:210px; max-width:300px; padding:6px 8px; border-radius:6px; border:1px solid rgba(255,255,255,.07); background:#111214; box-shadow:0 8px 18px rgba(0,0,0,.6); color:#dbdee1; font:500 .86rem var(--fb,system-ui); }
+  .dc-ctx[hidden] { display:none; }
+  .dc-ctx button { display:flex; align-items:center; justify-content:space-between; gap:14px; width:100%; padding:7px 8px; border:0; border-radius:3px; background:none; color:inherit; font:inherit; text-align:left; cursor:pointer; }
+  .dc-ctx button svg { width:18px; height:18px; flex:none; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  .dc-ctx button:hover, .dc-ctx button:focus-visible { outline:0; background:var(--accent); color:#fff; }
+  .dc-ctx button.perigo { color:#f23f42; }
+  .dc-ctx button.perigo:hover, .dc-ctx button.perigo:focus-visible { background:#da373c; color:#fff; }
+  .dc-ctx hr { margin:4px 0; border:0; border-top:1px solid rgba(255,255,255,.09); }
+  .dc-del { position:fixed; inset:0; z-index:2750; display:grid; place-items:center; padding:16px; background:rgba(0,0,0,.72); }
+  .dc-del[hidden] { display:none; }
+  .dc-del-card { width:min(440px,100%); border-radius:6px; overflow:hidden; background:#1a1030; border:1px solid var(--line); box-shadow:0 12px 40px rgba(0,0,0,.7); color:#dbdee1; }
+  .dc-del-c { padding:16px; }
+  .dc-del-c h2 { margin:0 0 8px; font-size:1.25rem; font-weight:700; color:#fff; }
+  .dc-del-p { margin:0; font-size:.94rem; color:#b5bac1; }
+  .dc-del-prev { margin:16px 0; padding:8px 0; max-height:260px; overflow:hidden; border:1px solid rgba(255,255,255,.12); border-radius:4px; background:rgba(0,0,0,.28); pointer-events:none; }
+  .dc-del-prev .dcm { background:none !important; }
+  .dc-del-prev .dcm-imgs img { max-height:120px; width:auto; }
+  .dc-del-dica { margin:0; font-size:.75rem; line-height:1.4; color:#b5bac1; }
+  .dc-del-dica b { letter-spacing:.04em; color:#dbdee1; }
+  .dc-del-err { margin:12px 0 0; padding:8px 10px; border-radius:4px; background:rgba(218,55,60,.16); color:#ffb3b5; font-size:.84rem; }
+  .dc-del-err[hidden] { display:none; }
+  .dc-del-f { display:flex; justify-content:flex-end; align-items:center; gap:8px; padding:16px; background:rgba(0,0,0,.28); }
+  .dc-del-f button { height:38px; padding:2px 16px; border:0; border-radius:3px; font:600 .9rem var(--fb,system-ui); cursor:pointer; }
+  .dc-del-nao { background:none; color:#fff; }
+  .dc-del-nao:hover { text-decoration:underline; }
+  .dc-del-sim { min-width:96px; background:#da373c; color:#fff; }
+  .dc-del-sim:hover:not(:disabled) { background:#a12d2f; }
+  .dc-del-sim:disabled { opacity:.6; cursor:progress; }
+  .dc-del-f button:focus-visible { outline:2px solid #fff; outline-offset:2px; }
   /* fórum do Discord */
   #dcForum { position:absolute; inset:0; z-index:2; overflow:auto; padding:14px 16px 22px; background:var(--dcb); }
   #dcForum[hidden] { display:none; }
@@ -2594,6 +2631,8 @@
 
 <button id="btnBlk" class="fab" type="button" aria-label="Blacklist" title="Blacklist"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg></button>
 <div id="blkModal" hidden><div id="blkSheet"><div class="top"><b>Blacklist</b><button class="ghost" id="blkFechar" type="button">Fechar</button></div><div id="blkSlot"></div></div></div>
+<div id="dcCtx" class="dc-ctx" role="menu" hidden></div>
+<div id="dcDel" class="dc-del" hidden role="dialog" aria-modal="true" aria-labelledby="dcDelT"><div class="dc-del-card"><div class="dc-del-c"><h2 id="dcDelT">Apagar mensagem</h2><p class="dc-del-p">Tem certeza de que quer apagar essa mensagem?</p><div class="dc-del-prev" id="dcDelPrev"></div><p class="dc-del-dica"><b>DICA:</b> Você pode segurar shift ao clicar em apagar mensagem para ignorar essa confirmação.</p><p class="dc-del-err" id="dcDelErr" role="alert" hidden></p></div><div class="dc-del-f"><button type="button" class="dc-del-nao" id="dcDelNao">Cancelar</button><button type="button" class="dc-del-sim" id="dcDelSim">Apagar</button></div></div></div>
 <div id="dj" hidden role="dialog" aria-label="Leitor de doujinshi"><div class="dj-bar dj-top" id="djTop"></div><div class="dj-vista pag" id="djVista"></div><div class="dj-bar dj-bot" id="djBot"></div><div id="djMenu" hidden></div></div>
 <div id="viewer" hidden>
   <button class="ghost" id="vFechar" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -6726,7 +6765,8 @@ function minChatMsgHtml(m, compacto) {
   const lvH = lv.map(l => `<div class="dcm-img dcm-vid dcm-lv"><video data-lv="1" src="${esc(l.u)}#t=0.1" preload="metadata" controls controlsList="nodownload" playsinline referrerpolicy="no-referrer"></video><button type="button" class="dcm-lvd" data-u="${esc(l.u)}" title="Baixar o vídeo" aria-label="Baixar o vídeo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg></button><a class="dcm-lva" href="${esc(l.u)}" target="_blank" rel="noopener noreferrer">Não consegui carregar o vídeo.<br>Abrir o link ↗</a></div>`).join("");
   const imgsH = imgs || lvH ? `<div class="dcm-imgs">${imgs}${lvH}</div>` : "", tem = imgs || lvH ? " dcm-tem" : "";
   const txt = m.txt ? `<div class="dcm-txt">${minChatTexto(m.txt)}</div>` : "";
-  const resp = /^\d+$/.test(m.k) ? '<div class="dcm-acoes"><button class="dcm-resp" type="button" title="Responder" aria-label="Responder">↩ Responder</button></div>' : "";
+  const ic = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+  const resp = /^\d+$/.test(m.k) ? `<div class="dcm-acoes" role="toolbar" aria-label="Ações da mensagem"><button class="dcm-ap" type="button" title="Apagar" aria-label="Apagar mensagem">${ic("M5 7h14M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3")}</button><button class="dcm-resp" type="button" title="Responder" aria-label="Responder">${ic("M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3")}</button><button class="dcm-mais" type="button" title="Mais" aria-label="Mais"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.4"/></svg></button></div>` : "";
   if (compacto) return `<div class="dcm dcm-c${tem}" data-k="${esc(m.k)}">${resp}<time class="dcm-hc" title="${esc(minChatHora(m.t))}">${hm}</time>${txt}${imgsH}</div>`;
   const av = m.av ? `<img src="${esc(m.av)}" alt="" onerror="this.remove()">` : "";
   return `<div class="dcm${tem}" data-k="${esc(m.k)}">${resp}<div class="dcm-av"><span>${esc((nome.trim()[0] || "?").toUpperCase())}</span>${av}</div><div class="dcm-cab"><span class="dcm-nome">${esc(nome)}</span>${m.bot ? '<span class="dcm-app">APP</span>' : ""}<time class="dcm-hora">${esc(minChatHora(m.t))}</time></div>${txt}${imgsH}</div>`;
@@ -6856,7 +6896,7 @@ async function minDcEnvia(metodo, caminho, corpo) {         // pedidos que mudam
     if (r.status === 413) throw new Error("Arquivo grande demais. O Discord aceita até 10 MB por arquivo (e o proxy até 25 MB no total).");
     const tx = await r.text(); let j = null; try { j = JSON.parse(tx); } catch {}
     if ((r.status === 404 || r.status === 405) && !j) throw Object.assign(new Error("Seu proxy é de uma versão antiga e não aceita isso. Atualize o worker com o arquivo extras/discord-proxy.js (versão 6)."), { proxyAntigo: true });
-    if (!r.ok) throw new Error(minDcErroApi(r.status, j));
+    if (!r.ok) throw Object.assign(new Error(minDcErroApi(r.status, j)), { status: r.status, codigo: j && j.code });
     return j;
   }
   throw new Error("O Discord limitou os pedidos. Tente de novo em instantes.");
@@ -6996,7 +7036,8 @@ async function minCompEnviar() {
         arq.forEach((a, i) => envio.append("files[" + i + "]", a.file, a.nome));
         minCompSaida("Enviando " + arq.length + (arq.length === 1 ? " arquivo" : " arquivos") + "…", "");
       }
-      await minDcEnvia("POST", "/channels/" + canal + "/messages", envio);
+      const enviada = await minDcEnvia("POST", "/channels/" + canal + "/messages", envio);
+      minEcoMsg(enviada, canal);
       minCompSaida("✓ Enviada em #" + minCanalNome(canal) + (arq.length ? " (" + arq.length + (arq.length === 1 ? " arquivo" : " arquivos") + ")" : "") + (minComp.resp ? " (resposta a " + (minComp.resp.nome || "mensagem") + ")" : ""), "ok"); minCompResp(null);
       if (arq.length) minAnexosLimpar();
     }
@@ -8029,6 +8070,107 @@ djV().addEventListener("wheel", e => { if (e.ctrlKey) { e.preventDefault(); djZo
 { let x0 = 0, y0 = 0; djV().addEventListener("touchstart", e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
   djV().addEventListener("touchend", e => { if (dj.pref.modo !== "pag" || dj.z !== 1) return; const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) djIr(dj.i + ((dx < 0) !== (dj.pref.dir === "rtl") ? 1 : -1)); }, { passive: true }); }
 window.addEventListener("resize", () => { if (dj.aberto) djAjusta(); });
+
+/* ===== APAGAR MENSAGEM (igual ao Discord) + CLIQUE FORA FECHA O VISUALIZADOR + REYNA VÊ AS PRÓPRIAS MENSAGENS ===== */
+const MSG_OK = k => /^\d+$/.test(k || "");
+function minMsgDados(k) {                                      // junta as partes da mensagem (texto + imagens) para mostrar e apagar
+  const itens = minItens.filter(i => i.mid === k).sort((x, y) => (x.ai || 0) - (y.ai || 0)), tx = minMsgs.find(x => x.mid === k), a = itens[0] || tx;
+  if (!a) return null;
+  return { k, ch: a.ch || (minDc.ids || [])[0] || "", t: a.t, au: a.au || "", aid: a.aid || "", av: a.av || "", bot: !!a.bot, txt: (tx && tx.txt) || a.txt || "", itens };
+}
+async function minMsgLocalApagar(m) {                           // some da lista, do aparelho e das filas
+  try { if (m.itens.length) await minApagar(m.itens.map(i => i.id)); } catch {}
+  const tx = minMsgs.find(x => x.mid === m.k);
+  if (tx) { try { await minTxM("readwrite", st => st.delete(tx.id)); } catch {} minMsgs = minMsgs.filter(x => x.mid !== m.k); }
+  minMsgIds.delete(m.k); try { minMsgCache.delete(m.k); } catch {}
+  for (let k = minPend.length - 1; k >= 0; k--) if (minPend[k].mid === m.k) minPend.splice(k, 1);
+  minChatSig = ""; if (minVisivel()) minRender();
+}
+async function minMsgApagar(m) {                                // a Reyna apaga no Discord
+  if (!m || !MSG_OK(m.k) || !m.ch) throw new Error("Não consegui identificar essa mensagem.");
+  minLogPausaAte = Date.now() + 10000;                          // apagar de propósito não vai para o registro de mensagens apagadas
+  try { await minDcEnvia("DELETE", "/channels/" + m.ch + "/messages/" + m.k); }
+  catch (e) { if (!(e && e.status === 404 && e.codigo === 10008)) throw e; }    // já tinha sumido do Discord: só limpa aqui
+  await minMsgLocalApagar(m);
+}
+const dcDel = { m: null, busy: false };
+function dcDelAbrir(m) {                                        // janela de confirmação do Discord
+  dcDel.m = m; dcDel.busy = false; $("dcDelErr").hidden = true;
+  const P = $("dcDelPrev"); P.innerHTML = minChatMsgHtml(m, false); P.querySelectorAll(".dcm-acoes, video").forEach(x => x.remove());
+  const b = $("dcDelSim"); b.disabled = false; b.textContent = "Apagar"; $("dcDel").hidden = false; b.focus();
+}
+function dcDelFechar() { if (dcDel.busy) return; $("dcDel").hidden = true; dcDel.m = null; }
+async function dcDelConfirmar() {
+  if (dcDel.busy || !dcDel.m) return; dcDel.busy = true; const b = $("dcDelSim"); b.disabled = true; b.textContent = "Apagando…"; $("dcDelErr").hidden = true;
+  try { await minMsgApagar(dcDel.m); dcDel.busy = false; dcDelFechar(); }
+  catch (e) { dcDel.busy = false; b.disabled = false; b.textContent = "Apagar"; const er = $("dcDelErr"); er.textContent = (e && e.message) || "Não foi possível apagar a mensagem."; er.hidden = false; }
+}
+async function minMsgApagarUI(m, rapido) {                      // Shift: apaga direto, sem confirmação
+  if (!m) return;
+  if (!rapido) { dcDelAbrir(m); return; }
+  try { await minMsgApagar(m); } catch (e) { toast((e && e.message) || "Não foi possível apagar a mensagem."); }
+}
+$("dcDelNao").onclick = dcDelFechar; $("dcDelSim").onclick = dcDelConfirmar;
+$("dcDel").addEventListener("mousedown", e => { if (e.target === $("dcDel")) dcDelFechar(); });
+$("dcDel").addEventListener("keydown", e => {
+  if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); dcDelFechar(); }
+  else if (e.key === "Enter" && document.activeElement !== $("dcDelNao")) { e.preventDefault(); dcDelConfirmar(); }
+  else if (e.key === "Tab") { e.preventDefault(); (document.activeElement === $("dcDelSim") ? $("dcDelNao") : $("dcDelSim")).focus(); }
+}, true);
+
+/* menu da mensagem: botão "⋯" e clique com o botão direito */
+const ctx = { m: null, el: null };
+const ICO = { lixo: "M5 7h14M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3", resp: "M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3", copia: "M9 9h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2zM5 15V6a2 2 0 0 1 2-2h8", link: "M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1", id: "M4 9h16M4 15h16M10 3 8 21M16 3l-2 18" };
+const icoSvg = k => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICO[k]}"/></svg>`;
+function minCtxFechar() { $("dcCtx").hidden = true; ctx.m = null; ctx.el = null; }
+function minCtxAbrir(el, x, y) {
+  const m = minMsgDados(el.dataset.k); if (!m) return; ctx.m = m; ctx.el = el;
+  const L = [["resp", "Responder", "resp"], m.txt ? ["txt", "Copiar texto", "copia"] : null, ["link", "Copiar link da mensagem", "link"], ["id", "Copiar ID da mensagem", "id"], "-", ["del", "Apagar mensagem", "lixo", 1]].filter(Boolean);
+  const C = $("dcCtx"); C.innerHTML = L.map(i => i === "-" ? "<hr>" : `<button type="button" role="menuitem" data-ac="${i[0]}"${i[3] ? ' class="perigo"' : ""}><span>${i[1]}</span>${icoSvg(i[2])}</button>`).join("");
+  C.hidden = false; const w = C.offsetWidth, h = C.offsetHeight;
+  C.style.left = Math.max(8, Math.min(x, innerWidth - w - 8)) + "px"; C.style.top = Math.max(8, y + h > innerHeight - 8 ? y - h : y) + "px";
+  C.querySelector("button").focus();
+}
+const minCopiar = async (t, ok) => { try { await navigator.clipboard.writeText(t); } catch { const a = document.createElement("textarea"); a.value = t; document.body.appendChild(a); a.select(); try { document.execCommand("copy"); } catch {} a.remove(); } toast(ok); };
+$("dcCtx").addEventListener("click", e => {
+  const b = e.target.closest("[data-ac]"); if (!b || !ctx.m) return;
+  const m = ctx.m, el = ctx.el, a = b.dataset.ac; minCtxFechar();
+  if (a === "resp") { if (el && el.isConnected) minRespDe(el); }
+  else if (a === "txt") minCopiar(m.txt, "Texto copiado");
+  else if (a === "link") minCopiar("https://discord.com/channels/" + ((minServ && minServ.id) || "@me") + "/" + m.ch + "/" + m.k, "Link copiado");
+  else if (a === "id") minCopiar(m.k, "ID copiado");
+  else if (a === "del") minMsgApagarUI(m, e.shiftKey);
+});
+$("dcCtx").addEventListener("keydown", e => {
+  const bs = [...$("dcCtx").querySelectorAll("button")]; let i = bs.indexOf(document.activeElement);
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); bs[(i + (e.key === "ArrowDown" ? 1 : -1) + bs.length) % bs.length].focus(); }
+  else if (e.key === "Escape") { e.preventDefault(); minCtxFechar(); }
+});
+document.addEventListener("mousedown", e => { if (!$("dcCtx").hidden && !e.target.closest("#dcCtx")) minCtxFechar(); }, true);
+window.addEventListener("resize", minCtxFechar); window.addEventListener("blur", minCtxFechar); $("dcLista").addEventListener("scroll", minCtxFechar, { passive: true });
+$("dcLista").addEventListener("click", e => {                   // barra que aparece ao passar o mouse na mensagem
+  const ap = e.target.closest(".dcm-ap"); if (ap) { const el = ap.closest(".dcm"); minMsgApagarUI(minMsgDados(el.dataset.k), e.shiftKey); return; }
+  const mb = e.target.closest(".dcm-mais"); if (mb) { const r = mb.getBoundingClientRect(); minCtxAbrir(mb.closest(".dcm"), r.right - 200, r.bottom + 4); }
+});
+$("dcLista").addEventListener("contextmenu", e => {
+  const el = e.target.closest(".dcm"); if (!el || !MSG_OK(el.dataset.k) || e.target.closest("a, video, input, textarea")) return;
+  e.preventDefault(); minCtxAbrir(el, e.clientX, e.clientY);
+});
+{ const sh = e => document.body.classList.toggle("shift-on", !!e.shiftKey); document.addEventListener("keydown", sh); document.addEventListener("keyup", sh); window.addEventListener("blur", () => document.body.classList.remove("shift-on")); }
+
+/* clicar fora da imagem fecha o visualizador (zoom e arrastar não contam) */
+{ const fora = (mid, fechar, zoom) => mid.addEventListener("click", e => { if (e.target === mid && !(zoom && zoom())) fechar(); });
+  fora($("vMid"), fecharViewer, () => $("vMid").classList.contains("zoomando")); fora($("galMid"), galFechar); fora($("ivMid"), fecharItem); }
+
+/* a mensagem que a Reyna acabou de mandar aparece na hora (sem esperar o Discord avisar) e fica guardada, mesmo em canal que não é sincronizado */
+async function minEcoMsg(msg, canal) {
+  try {
+    if (!msg || !msg.id) return; if (!msg.channel_id) msg.channel_id = canal;
+    if (!(minDc.ids || []).includes(canal)) { minDc.soDc = minDc.soDc || []; if (!minDc.soDc.includes(canal)) { minDc.soDc.push(canal); minDcSalva(); } }   // canal fora da sincronização: só na área do Discord, nunca na Galeria
+    await minDcEnfileirar(() => minDcImportar([msg], canal));
+    minChatSig = ""; if (minVisivel()) minRender();
+  } catch {}
+}
 </script>
 </body>
 </html>
