@@ -1597,6 +1597,9 @@
   .df-tipo { margin-left:auto; flex:none; display:inline-flex; padding:2px; border:1px solid var(--line); border-radius:999px; background:rgba(255,255,255,.04); }
   .df-tipo button { min-height:26px; padding:0 12px; border:0; border-radius:999px; background:none; color:var(--muted); font:600 .75rem var(--fd); cursor:pointer; }
   .df-tipo button.on { background:rgba(168,85,247,.35); color:#fff; }
+  .dc-voltar { flex:none; min-height:28px; padding:0 12px; border:1px solid rgba(192,132,252,.4); border-radius:999px; background:rgba(168,85,247,.16); color:var(--fg); font:600 .8rem var(--fd); cursor:pointer; white-space:nowrap; }
+  .dc-voltar:hover { background:rgba(168,85,247,.32); }
+  .dc-voltar[hidden] { display:none; }
   .df-voltar { flex:none; display:flex; align-items:center; gap:10px; padding:8px 12px; border-bottom:1px solid var(--line); }
   .df-voltar[hidden] { display:none; }
   .df-voltar span { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-weight:700; font-size:.9rem; }
@@ -2431,14 +2434,13 @@
         <div class="dc-user" id="dcUser" hidden><span class="dc-user-av" id="dcUserAv"></span><span class="dc-user-tx"><b id="dcUserNome">Bot</b><small>Online</small></span></div>
       </aside>
       <div class="dc-main">
-        <div class="dc-topo"><button type="button" class="dc-menu" id="dcSideBtn" aria-label="Mostrar canais" title="Canais"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><span class="dc-hash">#</span><b id="dcCanal">canal</b><span class="dc-sep"></span><span id="dcSub" class="dc-sub"></span></div>
+        <div class="dc-topo"><button type="button" class="dc-menu" id="dcSideBtn" aria-label="Mostrar canais" title="Canais"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><button type="button" class="dc-voltar" id="dfVoltarBtn" hidden title="Voltar ao fórum" aria-label="Voltar ao fórum">← Fórum</button><span class="dc-hash">#</span><b id="dcCanal">canal</b><span class="dc-sep"></span><span id="dcSub" class="dc-sub"></span></div>
         <div class="dc-corpo">
           <div class="dc-forum" id="dcForum" hidden>
             <div class="df-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="dfBusca" type="text" placeholder="Buscar postagem…" autocomplete="off" aria-label="Buscar postagem"></div>
             <div class="df-filtros" id="dfFiltros"><select id="dfOrd" class="df-ord" aria-label="Ordenar postagens"><option value="ativ">Atividade recente</option><option value="nov">Mais novas</option><option value="ant">Mais antigas</option><option value="com">Mais comentários</option></select><i class="df-sep"></i><div class="df-tags" id="dfTags"></div><div class="df-tipo" id="dfTipo" role="group" aria-label="Como abrir as postagens" title="Doujinshi: abre no leitor de páginas. Normal: abre como conversa, com imagens e vídeos."><button type="button" data-t="n">Normal</button><button type="button" data-t="dj">Doujinshi</button></div></div>
             <div id="dfLista"></div>
           </div>
-          <div class="df-voltar" id="dfVoltar" hidden><button type="button" class="ghost" id="dfVoltarBtn">← Voltar ao fórum</button><span id="dfVoltarTit"></span></div>
           <div class="dc-lista" id="dcLista" tabindex="0" aria-label="Mensagens do canal"></div>
           <button class="dc-fim" id="dcFim" type="button" hidden aria-label="Ir para as mensagens mais recentes" title="Ir para as mensagens mais recentes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></button>
           <div class="dc-solte" id="dcSolte" hidden><div><b>Enviar para #<span id="dcSolteCanal">canal</span></b><small>Solte as imagens aqui</small></div></div>
@@ -6734,10 +6736,12 @@ function minMsgSoRepetida(m) {                             // mensagem que é s�
   return ls.every(l => { const o = d.get(l.k); return o && o.mid !== m.k; });
 }
 function minChatMsgs(lista, ordem, extras) {                       // junta as imagens da mesma mensagem e ordena como o filtro pede
-  const mapa = new Map();
-  for (const it of lista) {
-    const k = it.mid || ("i" + it.id); let m = mapa.get(k);
-    if (!m) { m = { k, t: it.t, au: it.au || "", aid: it.aid || "", av: it.av || "", bot: !!it.bot, txt: it.txt || "", ch: it.ch || "", itens: [] }; mapa.set(k, m); }
+  const mapa = new Map(), qtd = new Map();
+  for (const it of lista) if (it.mid) qtd.set(it.mid, (qtd.get(it.mid) || 0) + 1);
+  for (const it of lista) {                                   // cada imagem/vídeo é uma entrada própria no chat (com nome e hora); o texto fica só na primeira
+    const base = it.mid || ("i" + it.id), n = it.mid ? qtd.get(it.mid) : 1, seg = n > 1 && (it.ai || 0) > 0;
+    const k = seg ? base + "#" + it.ai : base; let m = mapa.get(k);
+    if (!m) { m = { k, t: it.t, au: it.au || "", aid: it.aid || "", av: it.av || "", bot: !!it.bot, txt: seg ? "" : (it.txt || ""), ch: it.ch || "", itens: [], sep: n > 1 }; mapa.set(k, m); }
     m.itens.push(it); if (it.t < m.t) m.t = it.t;
   }
   for (const x of extras || []) {                             // mensagens só de texto (sem imagem nem vídeo)
@@ -6798,7 +6802,7 @@ function minChatRender(modo) {
     for (const m of vis) {
       const dia = minChatDia(m.t), novoDia = datas && (!prev || minChatDia(prev.t) !== dia);
       if (novoDia) html += `<div class="dc-data"><span>${esc(dia)}</span></div>`;
-      const compacto = datas && !!prev && !novoDia && (prev.aid || prev.au) === (m.aid || m.au) && Math.abs(m.t - prev.t) < 7 * 60e3;
+      const compacto = datas && !m.sep && !!prev && !novoDia && (prev.aid || prev.au) === (m.aid || m.au) && Math.abs(m.t - prev.t) < 7 * 60e3;
       html += minChatMsgHtml(m, compacto); prev = m;
     }
     if (!cres) html += minChatTemMais ? `<button type="button" class="dc-maisbtn" data-mais>Mostrar mais mensagens (${total - vis.length})</button>` : '<div class="dc-mais">Fim das mensagens</div>';
@@ -7950,12 +7954,12 @@ function forumRender(f) {
 { const _mcr = minChatRender; minChatRender = function () {
   const ch = minComp.canal || (minDc.ids && minDc.ids[0]) || "", forum = !!ch && minEhForum(ch);
   $("minChat").classList.toggle("forum", forum); $("dcForum").hidden = !forum;
-  { const pai = !forum && minDc.tp && minDc.tp[ch]; $("dfVoltar").hidden = !pai; if (pai) { $("dfVoltar").dataset.f = pai; $("dfVoltarTit").textContent = minCanalNome(ch) || "Postagem"; } }
+  { const pai = !forum && minDc.tp && minDc.tp[ch]; $("dfVoltarBtn").hidden = !pai; if (pai) $("dfVoltarBtn").dataset.f = pai; }
   if (forum) { forumRender(ch); return; }
   const h = document.querySelector(".dc-topo .dc-hash"); if (h) h.textContent = "#";
   return _mcr.apply(this, arguments);
 }; }
-$("dfVoltarBtn").addEventListener("click", () => { const f = $("dfVoltar").dataset.f; if (!f) return; minComp.canal = f; minDc.compCanal = f; minChatSig = ""; try { minCompAtualiza(); } catch {} minRender(); });
+$("dfVoltarBtn").addEventListener("click", () => { const f = $("dfVoltarBtn").dataset.f; if (!f) return; minComp.canal = f; minDc.compCanal = f; minChatSig = ""; try { minCompAtualiza(); } catch {} minRender(); });
 $("dfBusca").addEventListener("input", e => { dfEst.q = e.target.value; forumRender(dfEst.canal); });
 $("dfOrd").addEventListener("change", e => { dfEst.ord = e.target.value; forumRender(dfEst.canal); });
 menuSuspenso($("dfOrd"));                                    // lista no tema roxo do site, em vez da lista azul do navegador
