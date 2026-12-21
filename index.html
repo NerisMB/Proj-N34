@@ -713,6 +713,8 @@
   .plimg.blur { filter:blur(10px); }
   .plspin { position:absolute; left:50%; top:50%; z-index:3; width:44px; height:44px; margin:-22px 0 0 -22px; border:3px solid rgba(255,255,255,.25); border-top-color:#c084fc; border-radius:50%; animation:plgira .8s linear infinite; opacity:0; pointer-events:none; transition:opacity .2s; }
   .plspin.on { opacity:1; }
+  .plinfo { position:absolute; left:50%; top:calc(50% + 40px); transform:translateX(-50%); z-index:3; padding:3px 11px; border-radius:99px; background:rgba(12,5,22,.78); color:#e9d5ff; font:600 .72rem var(--fd); white-space:nowrap; opacity:0; transition:opacity .2s; pointer-events:none; }
+  .plinfo.on { opacity:1; }
   @keyframes plgira { to { transform:rotate(360deg); } }
   .plc { position:absolute; left:8px; right:8px; bottom:8px; z-index:4; display:flex; align-items:center; gap:8px; padding:6px 10px; border-radius:14px; background:rgba(12,5,22,.72); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); color:#fff; font-size:.78rem; }
   .plb { min-width:34px; height:32px; padding:0 8px; border:0; border-radius:10px; background:rgba(255,255,255,.1); color:#fff; font:600 .8rem var(--fd); cursor:pointer; }
@@ -2543,6 +2545,8 @@
         <button id="temaPadrao" class="ghost" type="button">Voltar ao roxo padrão</button>
         <label class="cfgchk"><input type="checkbox" id="optEco"> Modo economia (sem partículas e sem desfoque; poupa bateria)</label>
         <label class="cfgchk"><input type="checkbox" id="optQual"> Imagens em qualidade original no visualizador (usa mais dados)</label>
+        <label class="cfgchk"><input type="checkbox" id="optVidPre"> Pré-carregar vídeos (os da tela e o que está sob o mouse; usa mais dados)</label>
+        <label class="cfgchk"><input type="checkbox" id="optVidPx"> Vídeos pelo CloudFlare Proxy (teste: pode carregar mais rápido; precisa do proxy versão 12)</label>
         <label class="cfgchk"><input type="checkbox" id="optCom"> Mostrar os comentários do Rule 34 no visualizador</label>
       </section>
       <section class="cfgsec">
@@ -3584,10 +3588,19 @@ $("vTags").addEventListener("click", e => {
 /* ---------- Visualizador grande ---------- */
 let vI = -1;
 let vAquecido = null;
-function aquecerProximo(p) {   // começa a abrir a conexão/cabeçalho do próximo vídeo enquanto você assiste este
-  if (vAquecido) { vAquecido.removeAttribute("src"); vAquecido.load(); vAquecido = null; }
-  if (!p || tipoDe(p) !== "video" || (navigator.connection && navigator.connection.saveData)) return;
-  const v = document.createElement("video"); v.preload = "metadata"; v.muted = true; v.setAttribute("referrerpolicy", "no-referrer"); v.src = p.file_url; vAquecido = v;
+let vProx = "";
+function aquecerProximo(p) {   // enquanto você assiste este, o próximo já vai sendo baixado (sem atrapalhar o atual)
+  if (vProx) { vPoolSoltar(vProx); vProx = ""; }
+  if (!p || tipoDe(p) !== "video" || vPoupa()) return;
+  vAquecer(p, false); vProx = p.file_url;
+  const v = vPool.get(vProx), cur = document.querySelector("#vMid .pl video");
+  if (v && cur) {
+    const sobe = () => {
+      if (!document.contains(cur) || !vPool.has(p.file_url)) { cur.removeEventListener("progress", sobe); return; }
+      try { const b = cur.buffered, fim = b.length ? b.end(b.length - 1) : 0; if (cur.duration && (fim >= cur.duration - 0.5 || fim - cur.currentTime >= 15)) { v.preload = "auto"; cur.removeEventListener("progress", sobe); } } catch {}
+    };
+    cur.addEventListener("progress", sobe); sobe();
+  }
 }
 function mostrarViewer(i) {
   const p = gridPosts[i]; if (!p) return;
@@ -4758,7 +4771,17 @@ try { renderHome(); } catch {}
 
 /* ---------- Player interno: imagem progressiva, vídeo com controles, passagem automática ---------- */
 var pTimer = null, pAuto = 0, pTok = 0;
-const pVol = () => { try { return JSON.parse(LS.get("n34_vol", '{"v":1,"m":false}')); } catch { return { v: 1, m: false }; } };
+const pVol = () => {                                          // volume salvo; valor estranho vira o padrão (antes travava o player: sem ícone de volume e sem tocar)
+  try { const o = JSON.parse(LS.get("n34_vol", '{"v":1,"m":false}')) || {}, v = Number(o.v); return { v: Number.isFinite(v) ? Math.min(1, Math.max(0, v)) : 1, m: o.m === true }; }
+  catch { return { v: 1, m: false }; }
+};
+const vidSrc = u => {                                         // vídeo do Rule 34: direto, ou pelo CloudFlare Proxy (opção nas configurações)
+  try {
+    if (LS.get("n34_vidpx", "0") !== "1" || !minDc || !minDc.px || (minPxV !== null && minPxV < 12)) return u;
+    if (!/(^|\.)rule34\.xxx$/.test(new URL(u).hostname)) return u;
+    return String(minDc.px).replace(/\/+$/, "") + "/img?u=" + encodeURIComponent(u);
+  } catch { return u; }
+};
 const pFmt = t => { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0"); };
 const pPre = new Set();
 let pOrig = null;
@@ -4818,15 +4841,33 @@ addEventListener("keydown", e => {   // teclado no post longo: ↑ ↓ PageUp Pa
   e.preventDefault(); mid.scrollBy({ top: d, behavior: "smooth" });
 });
 function playerVideo(box, m, ctx) {
-  const vol = pVol(), seguir = ctx.avancar && pAuto;
-  box.innerHTML = `<div class="pl"><video preload="auto" playsinline ${seguir ? "" : "loop"} poster="${esc(extImg(m.sample) ? m.sample : (m.thumb || ""))}" src="${esc(m.full)}"></video><div class="plspin on"></div><div class="plc">
+  const vol = pVol(), seguir = ctx.avancar && pAuto, pre = vPoolPega(m.full);   // pre: o vídeo que já estava baixando antes de você abrir
+  box.innerHTML = `<div class="pl"><video preload="auto" playsinline ${seguir ? "" : "loop"} poster="${esc(extImg(m.sample) ? m.sample : (m.thumb || ""))}"${pre ? "" : ` src="${esc(vidSrc(m.full))}"`}></video><div class="plspin on"></div><div class="plc">
     <button type="button" class="plb pp" aria-label="Pausar">❚❚</button><span class="t1">0:00</span>
     <div class="plseek"><div class="tr"><div class="bf"></div><div class="ps"></div></div><input type="range" min="0" max="1000" value="0" aria-label="Posição"></div>
     <span class="t2">0:00</span><button type="button" class="plb mu" aria-label="Som">♪</button><button type="button" class="plb sp">1x</button><button type="button" class="plb fs" aria-label="Tela cheia">⛶</button></div></div>`;
+  if (pre) { const novo = box.querySelector("video"); pre.className = novo.className; pre.setAttribute("poster", novo.getAttribute("poster") || ""); pre.setAttribute("playsinline", ""); pre.loop = !seguir; pre.preload = "auto"; novo.replaceWith(pre); }
   const v = box.querySelector("video"), q = s => box.querySelector(s), sp = q(".plspin"), inp = q("input");
   let seeking = false, auto = false;
+  if (!pre) v.dataset.px = vidSrc(m.full) !== m.full ? "1" : "";
   v.volume = vol.v; v.muted = vol.m;
+  sp.insertAdjacentHTML("afterend", '<div class="plinfo"></div>');   // "7 s · carregado 8 s de 30 s": mostra onde está a demora
+  const info = q(".plinfo"), t0 = performance.now(); let pronto = false;
+  const seg = () => (performance.now() - t0) / 1000, via = () => (v.dataset.px === "1" ? " · proxy" : "");
+  const tick = setInterval(() => {
+    if (!document.contains(v) || pronto) { clearInterval(tick); return; }
+    if (v.readyState >= 3) { pronto = true; clearInterval(tick); return; }
+    if (seg() < 1.5 || !sp.classList.contains("on")) { info.classList.remove("on"); return; }
+    let b = 0; try { const r = v.buffered; for (let k = 0; k < r.length; k++) if (r.end(k) > b) b = r.end(k); } catch {}
+    info.textContent = Math.floor(seg()) + " s · " + (b > 0.5 ? "carregado " + Math.floor(b) + " s" + (v.duration ? " de " + Math.floor(v.duration) + " s" : "") : "aguardando o servidor…") + via();
+    info.classList.add("on");
+  }, 500);
+  v.addEventListener("canplay", () => {
+    if (pronto) return; pronto = true; clearInterval(tick);
+    if (seg() >= 1.5) { info.textContent = "Pronto em " + seg().toFixed(1).replace(".", ",") + " s" + via(); info.classList.add("on"); setTimeout(() => info.classList.remove("on"), 2500); }
+  });
   const upd = () => {
+    if (!v.isConnected) return;                                  // vídeo já fechado: ignora eventos que chegam atrasados
     const d = v.duration || 0, p = d ? v.currentTime / d : 0;
     q(".t1").textContent = pFmt(v.currentTime); q(".t2").textContent = pFmt(d); q(".ps").style.width = p * 100 + "%";
     if (!seeking) inp.value = Math.round(p * 1000);
@@ -4839,7 +4880,10 @@ function playerVideo(box, m, ctx) {
   v.addEventListener("pause", () => { q(".pp").textContent = "▶"; });
   v.addEventListener("volumechange", () => { if (!auto) LS.set("n34_vol", JSON.stringify({ v: v.volume, m: v.muted })); q(".mu").style.opacity = v.muted || !v.volume ? 0.45 : 1; });
   v.addEventListener("ended", () => { if (ctx.avancar && pAuto) ctx.avancar(); });
-  v.addEventListener("error", () => { sp.classList.remove("on"); toast("Não consegui reproduzir esse vídeo"); });
+  v.addEventListener("error", () => {
+    if (v.dataset.px === "1" && !v.dataset.fb) { v.dataset.fb = "1"; v.dataset.px = ""; v.src = m.full; v.load(); v.play().catch(() => {}); return; }   // o proxy falhou: tenta direto
+    sp.classList.remove("on"); toast("Não consegui reproduzir esse vídeo");
+  });
   const alterna = () => (v.paused ? v.play() : v.pause());
   v.addEventListener("click", alterna); q(".pp").onclick = alterna;
   q(".mu").onclick = () => { v.muted = !v.muted; };
@@ -8299,6 +8343,49 @@ $("dcSide").addEventListener("contextmenu", e => {
   $("dcSide").addEventListener("pointermove", e => { if (t && Math.abs(e.clientX - x0) + Math.abs(e.clientY - y0) > 10) cancela(); });
   $("dcSide").addEventListener("pointerup", cancela); $("dcSide").addEventListener("pointercancel", cancela);
   $("dcSide").addEventListener("click", e => { const b = e.target.closest(".dc-ch[data-lp]"); if (b) { delete b.dataset.lp; e.stopPropagation(); e.preventDefault(); } }, true); }
+
+/* ===== VÍDEOS: PRÉ-CARREGAMENTO (mouse em cima, vídeos visíveis, próximo) ===== */
+const vPoupa = () => { const c = navigator.connection; return !!(c && (c.saveData || /^(slow-2g|2g|3g)$/.test(c.effectiveType || ""))); };   // economia de dados / rede fraca: não gasta
+const vPre = () => LS.get("n34_vidpre", "1") === "1" && !vPoupa();
+const vPool = new Map(), VPOOL_MAX = 3, vVideos = () => document.querySelectorAll("#grid .gitem.hasvid");   // arquivo -> <video> já baixando, do mais antigo ao mais recente
+function vPoolSoltar(u) { const v = vPool.get(u); if (!v) return; vPool.delete(u); try { v.removeAttribute("src"); v.load(); } catch {} }
+function vPoolPega(u) { const v = vPool.get(u); if (v) vPool.delete(u); return v || null; }       // o player assume o elemento (e tudo que ele já baixou)
+function vAquecer(p, forte) {                                    // começa a baixar o vídeo (arquivo original, sem perder qualidade)
+  if (!p || tipoDe(p) !== "video") return; const u = p.file_url, ja = vPool.get(u);
+  if (ja) { vPool.delete(u); vPool.set(u, ja); if (forte) ja.preload = "auto"; return; }                    // já está: só marca como o mais recente
+  while (vPool.size >= VPOOL_MAX) vPoolSoltar(vPool.keys().next().value);
+  const v = document.createElement("video"); v.preload = forte ? "auto" : "metadata"; v.muted = true; v.setAttribute("playsinline", ""); v.setAttribute("referrerpolicy", "no-referrer"); v.dataset.u = u;
+  const sv = vidSrc(u); v.dataset.px = sv !== u ? "1" : ""; v.src = sv; vPool.set(u, v); preconectar(u);
+}
+let vMouse = { x: innerWidth / 2, y: innerHeight / 2 }, vVisT = 0, vHoverT = 0;
+function vAquecerVisiveis() {                                    // os 2 vídeos da tela mais perto do mouse
+  clearTimeout(vVisT); vVisT = setTimeout(() => {
+    if (!vPre() || !$("viewer").hidden || document.hidden) return;
+    const c = [...vVideos()].map(a => { const r = a.getBoundingClientRect(); return { a, ok: r.width && r.bottom > 0 && r.top < innerHeight, d: Math.hypot(r.left + r.width / 2 - vMouse.x, r.top + r.height / 2 - vMouse.y) }; }).filter(x => x.ok).sort((x, y) => y.d - x.d).slice(-2);   // o mais perto fica por último (= mais recente)
+    c.forEach(x => vAquecer(gridPosts[+x.a.dataset.i], true));
+  }, 400);
+}
+$("grid").addEventListener("mouseover", e => {
+  const a = e.target.closest(".gitem.hasvid"); if (!a || !vPre() || !$("viewer").hidden) return;
+  const p = gridPosts[+a.dataset.i]; if (!p) return; preconectar(p.file_url);
+  clearTimeout(vHoverT); vHoverT = setTimeout(() => vAquecer(p, true), 80);                          // ficou um instante em cima: baixa já
+});
+$("grid").addEventListener("mouseout", () => clearTimeout(vHoverT));
+addEventListener("scroll", vAquecerVisiveis, { passive: true });
+addEventListener("pointermove", e => { vMouse.x = e.clientX; vMouse.y = e.clientY; }, { passive: true });
+new MutationObserver(vAquecerVisiveis).observe($("grid"), { childList: true });
+$("optVidPre").checked = LS.get("n34_vidpre", "1") === "1";
+$("optVidPre").onchange = e => { LS.set("n34_vidpre", e.target.checked ? "1" : "0"); if (!e.target.checked) [...vPool.keys()].forEach(vPoolSoltar); else vAquecerVisiveis(); };
+$("optVidPx").checked = LS.get("n34_vidpx", "0") === "1";
+$("optVidPx").onchange = async e => {
+  const el = e.target;
+  if (!el.checked) { LS.set("n34_vidpx", "0"); return; }
+  if (!minDc.px) { el.checked = false; toast("Configure o CloudFlare Proxy na aba Discord primeiro"); return; }
+  if (minPxV === null) await minPxVersao();
+  if (minPxV === null) { el.checked = false; toast("Não consegui falar com o proxy. Confira o endereço na aba Discord"); return; }
+  if (minPxV < 12) { el.checked = false; toast("Seu proxy é a versão " + minPxV + ". Cole o novo extras/discord-proxy.js (versão 12) no worker e clique em Deploy"); return; }
+  LS.set("n34_vidpx", "1"); toast("Vídeos agora passam pelo proxy");
+};
 </script>
 </body>
 </html>
