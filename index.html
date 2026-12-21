@@ -2070,6 +2070,26 @@
     .lb-reagir { display:inline-flex; align-items:center; gap:8px; padding:10px 16px; border:1px solid #3a3c42; border-radius:10px; background:#232428; color:#dbdee1; font:inherit; font-weight:600; cursor:pointer; }
     .lb-reagir svg { width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; }
   }
+  /* ---- player: controles abaixo da imagem + volume com ícone de som ---- */
+  #vMid.temvid video, #ivMid.temvid video { inset:0 0 54px 0; max-height:calc(100% - 54px); }
+  #vMid.temvid .plc, #ivMid.temvid .plc { bottom:4px; }
+  .plvol { display:flex; align-items:center; }
+  .plvol .mu { display:grid; place-items:center; width:34px; padding:0; }
+  .plvol .mu svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  .plvol .mu svg path:first-child { fill:currentColor; }
+  .plvs { --v:100%; -webkit-appearance:none; appearance:none; width:0; opacity:0; margin:0; height:22px; padding:0; border:0; background:transparent; cursor:pointer; transition:width .18s, opacity .18s, margin .18s; }
+  .plvol:hover .plvs, .plvol:focus-within .plvs { width:80px; opacity:1; margin:0 6px 0 4px; }
+  .plvs::-webkit-slider-runnable-track { height:4px; border-radius:99px; background:linear-gradient(90deg,#c084fc var(--v),rgba(255,255,255,.22) var(--v)); }
+  .plvs::-webkit-slider-thumb { -webkit-appearance:none; width:15px; height:15px; margin-top:-5.5px; border-radius:50%; background:#fff; }
+  .plvs::-moz-range-track { height:4px; border-radius:99px; background:rgba(255,255,255,.22); }
+  .plvs::-moz-range-progress { height:4px; border-radius:99px; background:#c084fc; }
+  .plvs::-moz-range-thumb { width:15px; height:15px; border:0; border-radius:50%; background:#fff; }
+  @media (hover:none) {                                      /* celular/tablet: toca no alto-falante e abre o controle de volume acima dele */
+    .plvol { position:relative; }
+    .plvs { position:absolute; right:-4px; bottom:calc(100% + 10px); width:160px; height:36px; padding:0 14px; box-sizing:border-box; margin:0; border:1px solid rgba(192,132,252,.45); border-radius:12px; background:rgba(16,8,30,.96); opacity:0; pointer-events:none; transition:opacity .15s; }
+    .plvol:hover .plvs, .plvol:focus-within .plvs { width:160px; margin:0; }
+    .plvol.open .plvs { opacity:1; pointer-events:auto; }
+  }
 </style>
 <script>
 /* Tema: troca a cor do site todo mexendo na matiz (hue) de tudo que é roxo/rosa/violeta; o resto (branco, cinza, vermelho de erro…) não muda */
@@ -4786,7 +4806,12 @@ const pFmt = t => { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 6
 const pPre = new Set();
 let pOrig = null;
 const qualAlta = () => LS.get("n34_qual", "1") !== "0" && !(navigator.connection && navigator.connection.saveData);
-function playerLimpar() { clearTimeout(pTimer); pTok++; if (pOrig) { pOrig.onload = pOrig.onerror = null; pOrig.src = ""; pOrig = null; } }
+function playerLimpar() {
+  clearTimeout(pTimer); pTok++;
+  document.querySelectorAll(".pl video").forEach(v => { try { v.pause(); v.removeAttribute("src"); v.load(); } catch {} });   // tirar o <video> da tela NÃO cancela o download: ele seguia baixando e disputava a conexão com o próximo
+  document.querySelectorAll("#vMid.temvid, #ivMid.temvid").forEach(e => e.classList.remove("temvid"));
+  if (pOrig) { pOrig.onload = pOrig.onerror = null; pOrig.src = ""; pOrig = null; }
+}
 /* a imagem aparece logo na versão reduzida (rápida) e troca sozinha pela ORIGINAL assim que ela termina de carregar */
 function subirOriginal(el, m, tok, forcar) {
   if ((!forcar && !qualAlta()) || m.tipo !== "imagem" || !m.full || !extImg(m.full) || m.full === (m.sample || m.full)) return;
@@ -4845,9 +4870,10 @@ function playerVideo(box, m, ctx) {
   box.innerHTML = `<div class="pl"><video preload="auto" playsinline ${seguir ? "" : "loop"} poster="${esc(extImg(m.sample) ? m.sample : (m.thumb || ""))}"${pre ? "" : ` src="${esc(vidSrc(m.full))}"`}></video><div class="plspin on"></div><div class="plc">
     <button type="button" class="plb pp" aria-label="Pausar">❚❚</button><span class="t1">0:00</span>
     <div class="plseek"><div class="tr"><div class="bf"></div><div class="ps"></div></div><input type="range" min="0" max="1000" value="0" aria-label="Posição"></div>
-    <span class="t2">0:00</span><button type="button" class="plb mu" aria-label="Som">♪</button><button type="button" class="plb sp">1x</button><button type="button" class="plb fs" aria-label="Tela cheia">⛶</button></div></div>`;
+    <span class="t2">0:00</span><div class="plvol"><button type="button" class="plb mu" aria-label="Silenciar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18.5 6a8 8 0 0 1 0 12"/></svg></button><input type="range" class="plvs" min="0" max="100" value="100" aria-label="Volume"></div><button type="button" class="plb sp">1x</button><button type="button" class="plb fs" aria-label="Tela cheia">⛶</button></div></div>`;
   if (pre) { const novo = box.querySelector("video"); pre.className = novo.className; pre.setAttribute("poster", novo.getAttribute("poster") || ""); pre.setAttribute("playsinline", ""); pre.loop = !seguir; pre.preload = "auto"; novo.replaceWith(pre); }
-  const v = box.querySelector("video"), q = s => box.querySelector(s), sp = q(".plspin"), inp = q("input");
+  box.classList.add("temvid");                                // controles ficam abaixo da imagem, sem cobrir o vídeo
+  const v = box.querySelector("video"), q = s => box.querySelector(s), sp = q(".plspin"), inp = q(".plseek input");
   let seeking = false, auto = false;
   if (!pre) v.dataset.px = vidSrc(m.full) !== m.full ? "1" : "";
   v.volume = vol.v; v.muted = vol.m;
@@ -4878,7 +4904,18 @@ function playerVideo(box, m, ctx) {
   v.addEventListener("canplay", () => sp.classList.remove("on"));
   v.addEventListener("playing", () => { sp.classList.remove("on"); q(".pp").textContent = "❚❚"; });
   v.addEventListener("pause", () => { q(".pp").textContent = "▶"; });
-  v.addEventListener("volumechange", () => { if (!auto) LS.set("n34_vol", JSON.stringify({ v: v.volume, m: v.muted })); q(".mu").style.opacity = v.muted || !v.volume ? 0.45 : 1; });
+  const mu = q(".mu"), vs = q(".plvs"), vbox = q(".plvol"), SP = '<path d="M11 5 6 9H3v6h3l5 4z"/>', toque = matchMedia("(hover:none)").matches;
+  const ICO = { mudo: SP + '<path d="M22 9l-6 6M16 9l6 6"/>', baixo: SP + '<path d="M15.5 9a4 4 0 0 1 0 6"/>', alto: SP + '<path d="M15.5 9a4 4 0 0 1 0 6M18.5 6a8 8 0 0 1 0 12"/>' };
+  let fechaT = 0; const fechaVol = () => vbox.classList.remove("open"), armaFecha = () => { clearTimeout(fechaT); fechaT = setTimeout(fechaVol, 3000); };
+  const pintaVol = () => {                                   // ícone de alto-falante conforme o volume + posição do controle
+    const n = v.muted || !v.volume ? 0 : v.volume;
+    mu.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + (n === 0 ? ICO.mudo : n < 0.5 ? ICO.baixo : ICO.alto) + "</svg>";
+    mu.setAttribute("aria-label", n === 0 ? "Ativar o som" : "Silenciar"); mu.title = n === 0 ? "Ativar o som (M)" : "Silenciar (M)";
+    vs.value = Math.round(n * 100); vs.style.setProperty("--v", vs.value + "%");
+  };
+  v.addEventListener("volumechange", () => { if (!auto) LS.set("n34_vol", JSON.stringify({ v: v.volume, m: v.muted })); pintaVol(); });
+  vs.addEventListener("input", () => { const n = vs.value / 100; v.volume = n; v.muted = n === 0; if (toque) armaFecha(); });
+  if (toque) addEventListener("pointerdown", e => { if (!vbox.contains(e.target)) fechaVol(); }, { passive: true });
   v.addEventListener("ended", () => { if (ctx.avancar && pAuto) ctx.avancar(); });
   v.addEventListener("error", () => {
     if (v.dataset.px === "1" && !v.dataset.fb) { v.dataset.fb = "1"; v.dataset.px = ""; v.src = m.full; v.load(); v.play().catch(() => {}); return; }   // o proxy falhou: tenta direto
@@ -4886,7 +4923,12 @@ function playerVideo(box, m, ctx) {
   });
   const alterna = () => (v.paused ? v.play() : v.pause());
   v.addEventListener("click", alterna); q(".pp").onclick = alterna;
-  q(".mu").onclick = () => { v.muted = !v.muted; };
+  mu.onclick = () => {
+    if (toque && !vbox.classList.contains("open")) { vbox.classList.add("open"); armaFecha(); return; }   // celular: 1º toque abre o volume, o seguinte silencia/ativa
+    if (v.muted || !v.volume) { v.muted = false; if (v.volume < 0.05) v.volume = 0.5; } else v.muted = true;
+    if (toque) armaFecha();
+  };
+  pintaVol();
   q(".sp").onclick = e => { const ls = [1, 1.25, 1.5, 2, 0.5], i = (ls.indexOf(v.playbackRate) + 1) % ls.length; v.playbackRate = ls[i]; e.target.textContent = ls[i] + "x"; };
   q(".fs").onclick = () => { if (document.fullscreenElement) document.exitFullscreen(); else if (v.requestFullscreen) v.requestFullscreen(); else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen(); };
   inp.addEventListener("input", () => { seeking = true; if (v.duration) v.currentTime = v.duration * inp.value / 1000; });
@@ -4901,6 +4943,7 @@ addEventListener("keydown", e => {   // atalhos do player: espaço, M, F, J/L
   const k = e.key.toLowerCase();
   if (k === " ") { e.preventDefault(); v.paused ? v.play() : v.pause(); }
   else if (k === "m") v.muted = !v.muted;
+  else if (k === "arrowup" || k === "arrowdown") { e.preventDefault(); v.muted = false; v.volume = Math.min(1, Math.max(0, Math.round((v.volume + (k === "arrowup" ? 0.1 : -0.1)) * 10) / 10)); }
   else if (k === "f") { document.fullscreenElement ? document.exitFullscreen() : v.requestFullscreen && v.requestFullscreen(); }
   else if (k === "j") v.currentTime = Math.max(0, v.currentTime - 5);
   else if (k === "l") v.currentTime += 5;
@@ -8371,6 +8414,10 @@ $("grid").addEventListener("mouseover", e => {
   clearTimeout(vHoverT); vHoverT = setTimeout(() => vAquecer(p, true), 80);                          // ficou um instante em cima: baixa já
 });
 $("grid").addEventListener("mouseout", () => clearTimeout(vHoverT));
+{ let tt = 0;                                                  // toque: o vídeo começa a baixar assim que o dedo encosta (~0,1 s antes do clique); se virar rolagem, cancela
+  const cancela = () => { clearTimeout(tt); tt = 0; };
+  $("grid").addEventListener("pointerdown", e => { const a = e.target.closest(".gitem.hasvid"); if (!a || !vPre() || !$("viewer").hidden) return; const p = gridPosts[+a.dataset.i]; if (!p) return; preconectar(p.file_url); cancela(); tt = setTimeout(() => { tt = 0; if ($("viewer").hidden) vAquecer(p, true); }, 70); }, { passive: true });
+  $("grid").addEventListener("pointercancel", cancela); addEventListener("scroll", cancela, { passive: true }); }
 addEventListener("scroll", vAquecerVisiveis, { passive: true });
 addEventListener("pointermove", e => { vMouse.x = e.clientX; vMouse.y = e.clientY; }, { passive: true });
 new MutationObserver(vAquecerVisiveis).observe($("grid"), { childList: true });
