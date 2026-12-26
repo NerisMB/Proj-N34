@@ -1593,6 +1593,22 @@
   .dc-conv-b { height:34px !important; min-width:78px; background:var(--accent) !important; }
   .dc-conv-b:hover:not(:disabled) { background:var(--accent2) !important; }
   .dc-conv-b.ok { background:#248046 !important; }
+  /* BunnyCDN: qualidade do vídeo */
+  .plb.pq { min-width:auto; padding:0 9px; font-size:.74rem; }
+  .plb.pq.ocup::after { content:""; display:inline-block; width:6px; height:6px; margin-left:6px; border-radius:50%; background:#c084fc; animation:bnpisca 1s ease-in-out infinite; }
+  @keyframes bnpisca { 50% { opacity:.2; } }
+  .pqm { position:absolute; right:8px; bottom:56px; z-index:6; min-width:160px; padding:6px; border:1px solid var(--line); border-radius:10px; background:rgba(14,6,26,.97); box-shadow:0 10px 30px rgba(0,0,0,.6); }
+  .pqm button { display:flex; justify-content:space-between; align-items:center; gap:10px; width:100%; padding:8px 10px; border:0; border-radius:6px; background:none; color:#e9d5ff; font:600 .82rem var(--fd); text-align:left; cursor:pointer; }
+  .pqm button:hover:not(:disabled) { background:rgba(168,85,247,.28); }
+  .pqm button.on { color:#fff; background:rgba(168,85,247,.4); }
+  .pqm button:disabled { opacity:.5; cursor:default; }
+  .pqm small { font-weight:400; font-size:.7rem; color:var(--muted); }
+  .cfgbn-c[hidden] { display:none; }
+  .cfgbn-c { margin:6px 0 0 26px; }
+  .cfgbn-c label { display:block; margin-top:10px; font-size:.78rem; color:var(--muted); }
+  .cfgbn-c input { display:block; width:100%; height:38px; margin-top:4px; padding:0 10px; border:1px solid var(--line); border-radius:10px; background:rgba(0,0,0,.3); color:var(--fg); font:inherit; }
+  .cfgbn-b { display:flex; align-items:center; gap:10px; margin-top:10px; font-size:.8rem; color:var(--muted); }
+  .cfgbn-c small { display:block; margin-top:8px; font-size:.74rem; line-height:1.4; color:var(--muted); }
   /* fórum do Discord */
   #dcForum { position:absolute; inset:0; z-index:2; overflow:auto; padding:14px 16px 22px; background:var(--dcb); }
   #dcForum[hidden] { display:none; }
@@ -2378,6 +2394,11 @@
                 <small id="optResyncTxt">Lê o histórico de novo, do começo, e traz o que faltar. O que já está guardado não é baixado outra vez.</small>
                 <button type="button" id="optResync" class="ghost">Ressincronizar</button>
               </div>
+              <div class="mdc-card-acao">
+                <b>Limpar apagadas</b>
+                <small id="optVrfTxt">Confere no Discord o que foi apagado e tira do catálogo. O N34 já faz isso sozinho a cada 12 h e na hora, com o app aberto. Use aqui para fazer agora, em todos os canais.</small>
+                <button type="button" id="optVrf" class="ghost">Verificar agora</button>
+              </div>
               <div class="mdc-card-acao mdc-perigo">
                 <b>Apagar e refazer</b>
                 <small id="optResetTxt">Apaga as imagens e vídeos guardados só deste canal e traz tudo de novo, ignorando as repetidas. Outros canais e a Galeria não mudam.</small>
@@ -2566,7 +2587,17 @@
         <label class="cfgchk"><input type="checkbox" id="optEco"> Modo economia (sem partículas e sem desfoque; poupa bateria)</label>
         <label class="cfgchk"><input type="checkbox" id="optQual"> Imagens em qualidade original no visualizador (usa mais dados)</label>
         <label class="cfgchk"><input type="checkbox" id="optVidPre"> Pré-carregar vídeos (os da tela e o que está sob o mouse; usa mais dados)</label>
+        <label class="cfgchk"><input type="checkbox" id="optVidFull"> Baixar o vídeo inteiro em segundo plano, com várias conexões (pular na hora; usa memória e dados)</label>
         <label class="cfgchk"><input type="checkbox" id="optVidPx"> Vídeos pelo CloudFlare Proxy (teste: pode carregar mais rápido; precisa do proxy versão 12)</label>
+        <div class="cfgbn"><label class="cfgchk"><input type="checkbox" id="optBunny"> BunnyCDN para vídeos (720p de padrão, 1080p opcional)</label>
+          <div class="cfgbn-c" id="bnCampos" hidden>
+            <label class="cfgchk"><input type="checkbox" id="optBunnyPre"> Preparar no Bunny os vídeos em que o mouse parar e o próximo da lista</label>
+            <label>ID da biblioteca (Library ID)<input id="bnLib" inputmode="numeric" autocomplete="off" spellcheck="false"></label>
+            <label>API Key da biblioteca<input id="bnKey" type="password" autocomplete="off" spellcheck="false"></label>
+            <label>Hostname do CDN (termina em .b-cdn.net)<input id="bnCdn" autocomplete="off" spellcheck="false"></label>
+            <div class="cfgbn-b"><button type="button" class="ghost" id="bnTeste">Testar</button><span id="bnMsg"></span></div>
+            <small>No Bunny: crie uma biblioteca em Stream, ative o <b>MP4 Fallback</b> e as resoluções 720p e 1080p. Precisa do CloudFlare Proxy na versão 13.</small>
+          </div></div>
         <label class="cfgchk"><input type="checkbox" id="optCom"> Mostrar os comentários do Rule 34 no visualizador</label>
       </section>
       <section class="cfgsec">
@@ -3617,7 +3648,7 @@ function aquecerProximo(p) {   // enquanto você assiste este, o próximo já va
   if (v && cur) {
     const sobe = () => {
       if (!document.contains(cur) || !vPool.has(p.file_url)) { cur.removeEventListener("progress", sobe); return; }
-      try { const b = cur.buffered, fim = b.length ? b.end(b.length - 1) : 0; if (cur.duration && (fim >= cur.duration - 0.5 || fim - cur.currentTime >= 15)) { v.preload = "auto"; cur.removeEventListener("progress", sobe); } } catch {}
+      try { const b = cur.buffered, fim = b.length ? b.end(b.length - 1) : 0; if (cur.duration && (fim >= cur.duration - 0.5 || fim - cur.currentTime >= 6)) { v.preload = "auto"; cur.removeEventListener("progress", sobe); } } catch {}
     };
     cur.addEventListener("progress", sobe); sobe();
   }
@@ -3633,6 +3664,7 @@ function mostrarViewer(i) {
   $("vGal").textContent = galTem(p.id) ? "♥ Na galeria" : "♡ Galeria";
   mostrarTags(p);
   aquecerProximo(gridPosts[i + 1]);
+  if (typeof vPre === "function" && vPre()) { vAquecer(gridPosts[i - 1], false); vAquecer(gridPosts[i + 2], false); }   // anterior e o seguinte do próximo: conexão aberta e cabeçalho lido, para abrirem na hora
 }
 function fecharViewer() { aquecerProximo(null); playerLimpar(); $("viewer").hidden = true; $("vTags").hidden = true; $("vMid").innerHTML = ""; document.body.style.overflow = ""; vI = -1; }
 async function irViewer(d) {
@@ -4795,7 +4827,7 @@ const pVol = () => {                                          // volume salvo; v
   try { const o = JSON.parse(LS.get("n34_vol", '{"v":1,"m":false}')) || {}, v = Number(o.v); return { v: Number.isFinite(v) ? Math.min(1, Math.max(0, v)) : 1, m: o.m === true }; }
   catch { return { v: 1, m: false }; }
 };
-const vidSrc = u => {                                         // vídeo do Rule 34: direto, ou pelo CloudFlare Proxy (opção nas configurações)
+const vidSrcBase = u => {                                         // vídeo do Rule 34: direto, ou pelo CloudFlare Proxy (opção nas configurações)
   try {
     if (LS.get("n34_vidpx", "0") !== "1" || !minDc || !minDc.px || (minPxV !== null && minPxV < 12)) return u;
     if (!/(^|\.)rule34\.xxx$/.test(new URL(u).hostname)) return u;
@@ -4879,7 +4911,7 @@ function playerVideo(box, m, ctx) {
   v.volume = vol.v; v.muted = vol.m;
   sp.insertAdjacentHTML("afterend", '<div class="plinfo"></div>');   // "7 s · carregado 8 s de 30 s": mostra onde está a demora
   const info = q(".plinfo"), t0 = performance.now(); let pronto = false;
-  const seg = () => (performance.now() - t0) / 1000, via = () => (v.dataset.px === "1" ? " · proxy" : "");
+  const seg = () => (performance.now() - t0) / 1000, via = () => (v.dataset.px === "1" ? (/play_\d+p\.mp4/.test(v.currentSrc) ? " · bunny" : " · proxy") : "");
   const tick = setInterval(() => {
     if (!document.contains(v) || pronto) { clearInterval(tick); return; }
     if (v.readyState >= 3) { pronto = true; clearInterval(tick); return; }
@@ -4934,6 +4966,8 @@ function playerVideo(box, m, ctx) {
   inp.addEventListener("input", () => { seeking = true; if (v.duration) v.currentTime = v.duration * inp.value / 1000; });
   inp.addEventListener("change", () => { seeking = false; });
   q(".plc").addEventListener("pointerdown", e => e.stopPropagation());
+  if (typeof bunnyPlayer === "function") bunnyPlayer(v, m, box, q);   // botão de qualidade (BunnyCDN)
+  if (typeof vFullHook === "function") vFullHook(v);                    // depois que começa a tocar, baixa o resto inteiro em segundo plano
   v.play().catch(() => { auto = true; v.muted = true; v.play().catch(() => { q(".pp").textContent = "▶"; sp.classList.remove("on"); }).finally(() => { auto = false; }); });
 }
 const grpMi = it => it ? { id: it.id, tipo: it.v ? "video" : (/\.gif(\?|$)/i.test(it.f || "") ? "gif" : "imagem"), thumb: it.p, sample: it.s, full: it.f } : null;
@@ -6155,6 +6189,15 @@ async function minCarregar() {
   if (minCarregado) return;
   minItens = (await minTx("readonly", s => s.getAll())) || [];
   minItens.sort(minCmpData);
+  {                                                            // o mesmo anexo do Discord nunca deve existir duas vezes: fica uma cópia (a favoritada, ou a mais antiga) e as outras saem
+    const vistos = new Map(), extras = [];
+    for (const it of minItens) { if (!it.did) continue; const o = vistos.get(it.did); if (!o) vistos.set(it.did, it); else if (!o.fav && it.fav) { extras.push(o); vistos.set(it.did, it); } else extras.push(it); }
+    if (extras.length) {
+      const ids = new Set(extras.map(x => x.id)); minItens = minItens.filter(x => !ids.has(x.id));
+      minTx("readwrite", s => extras.forEach(x => s.delete(x.id))).catch(() => {});
+      setTimeout(() => { try { toast(extras.length + (extras.length === 1 ? " imagem duplicada removida" : " imagens duplicadas removidas")); } catch {} }, 1500);
+    }
+  }
   try { minMsgs = (await minTxM("readonly", s => s.getAll())) || []; } catch { minMsgs = []; }
   minMsgIds = new Set(minMsgs.map(x => x.mid));
   minRefazDids();
@@ -6180,10 +6223,10 @@ const minDupSalva = () => { try { if (minDupDids.length > 30000) minDupDids = mi
 function minDcRepetida(did) { if (did) { minDupSet.add(did); if (!minDupDids.includes(did)) minDupDids.push(did); } minDcP.dup++; }
 async function minHashLegado() {                           // imagens guardadas antes desta função: calcula a impressão digital e tira as repetidas
   try {
-    const falta = minItens.filter(it => !it.hf && minTipo(it) !== "video");
+    const falta = minItens.filter(it => !it.hf && minTipo(it) !== "video" && minDupAtivo(minChDe(it)));   // só quem precisa: canais com "ignorar repetidas" ligado
     let i = 0, ok = true;
-    const trab = async () => { while (i < falta.length && ok) { const it = falta[i++]; const hf = await minHash(it.blob); if (!hf) { ok = false; return; } it.hf = hf; minHashes.set(hf, it.id); if (minDupAtivo(minChDe(it))) minDupMap.set(hf, it.id); try { await minTx("readwrite", s => s.put(it)); } catch {} } };
-    await Promise.all([trab(), trab(), trab(), trab()]);
+    const trab = async () => { while (i < falta.length && ok) { while (document.hidden) await new Promise(r => setTimeout(r, 3000)); await new Promise(r => setTimeout(r, 25)); const it = falta[i++]; const hf = await minHash(it.blob); if (!hf) { ok = false; return; } it.hf = hf; minHashes.set(hf, it.id); if (minDupAtivo(minChDe(it))) minDupMap.set(hf, it.id); try { await minTx("readwrite", s => s.put(it)); } catch {} } };
+    await Promise.all([trab(), trab()]);
     if (ok) await minDedupExistentes();
   } catch {}
 }
@@ -6206,6 +6249,7 @@ async function minDedupExistentes() {
   if (minVisivel()) minRender();
 }
 async function minAbrirAba() {
+  if (window.minDcArrT) { clearTimeout(window.minDcArrT); window.minDcArrT = 0; minDcArranque(); }   // abriu Minhas imagens antes dos 4 s: conecta já
   try { await minCarregar(); }
   catch { $("minMsg").textContent = "Este navegador não deixa guardar imagens aqui (modo privado?)."; return; }
   minRender();
@@ -7569,6 +7613,7 @@ async function minDcImportar(msgs, ch) {
         try {
           {
             const blob = await minDcBaixar(a);
+            if (minDids.has(a.id)) { minDcP.feitas++; continue; }                  // outro caminho (ao vivo x histórico) já guardou este anexo enquanto baixava
             const h = await minHash(blob);
             if (act && h && minDupMap.has(h)) minDcRepetida(a.id);                  // mesma imagem já guardada (ou sendo guardada agora)
             else {
@@ -7664,6 +7709,53 @@ async function minVidTrabalho() {                           // 2 vídeos por vez
     try { minDcStatus(); } catch {}
   }
 }
+async function minRemoverMsgs(ids) {                         // mensagens apagadas no Discord: somem do catálogo (imagens, vídeos e textos)
+  await minCarregar(); const S = new Set((ids || []).map(String));
+  const itens = minItens.filter(i => i.mid && S.has(String(i.mid))).map(i => i.id), msgs = minMsgs.filter(m => S.has(String(m.mid)));
+  const fila = minPend.length;
+  if (fila) { minPend = minPend.filter(x => !S.has(String(x.mid))); if (minPend.length !== fila) minPendSalva(); }
+  if (!itens.length && !msgs.length) return 0;
+  if (itens.length) await minApagar(itens);
+  if (msgs.length) { try { await minTxM("readwrite", st => msgs.forEach(m => st.delete(m.id))); } catch {} minMsgs = minMsgs.filter(m => !S.has(String(m.mid))); minMsgIds = new Set(minMsgs.map(x => x.mid)); }
+  minChatSig = ""; if (minVisivel()) minRender();
+  return itens.length + msgs.length;
+}
+let minVrfAndando = false;
+async function minVerificarApagadas(manual) {                // confere no Discord o que foi apagado com o app fechado (a cada 12 h por canal, ou na hora pelo botão)
+  if (!minDc.on || !minDc.tok || minVrfAndando) return -1; minVrfAndando = true;
+  let total = 0;
+  try {
+    await minCarregar();
+    const padrao = (minDc.ids || [])[0], porCanal = new Map(), reg = (ch, mid) => { ch = ch || padrao; if (!ch || !mid) return; if (!porCanal.has(ch)) porCanal.set(ch, []); porCanal.get(ch).push(String(mid)); };
+    for (const it of minItens) reg(it.ch, it.mid); for (const m of minMsgs) reg(m.ch, m.mid);
+    for (const [ch, mids] of porCanal) {
+      if (!manual && Date.now() - (Number(LS.get("n34_min_vrf_" + ch, "0")) || 0) < 12 * 3600e3) continue;
+      const menor = mids.reduce((a, b) => (minDcCmp(a, b) <= 0 ? a : b)), vivos = new Set(); let antes = "", ok = true, pag = 0;
+      try {
+        for (;;) {
+          const r = await minDcApi("/channels/" + ch + "/messages?limit=100" + (antes ? "&before=" + antes : ""));
+          if (!Array.isArray(r)) { ok = false; break; }
+          r.forEach(x => vivos.add(String(x.id)));
+          if (r.length < 100) break;
+          antes = String(r[r.length - 1].id);
+          if (minDcCmp(antes, menor) <= 0) break;                                // já leu até a mensagem guardada mais antiga deste canal
+          if (++pag > 600) { ok = false; break; }
+        }
+      } catch (e) {
+        ok = false;
+        if (e && !e.proxyVelho && !e.rede && /Canal não encontrado/.test(e.message || "") && minDc.tp && minDc.tp[ch]) {   // postagem de fórum apagada de vez: some junto
+          total += await minRemoverMsgs(mids); LS.set("n34_min_vrf_" + ch, String(Date.now())); continue;
+        }
+      }
+      if (!ok) continue;                                                         // qualquer dúvida (erro, limite): não apaga nada
+      total += await minRemoverMsgs(mids.filter(id => !vivos.has(id)));
+      LS.set("n34_min_vrf_" + ch, String(Date.now()));
+    }
+  } catch {}
+  minVrfAndando = false;
+  if (total > 0) { try { toast(total + (total === 1 ? " item apagado no Discord saiu do catálogo" : " itens apagados no Discord saíram do catálogo")); } catch {} }
+  return total;
+}
 async function minDcNovaMsg(d) {
   const n = await minDcImportar([d], d.channel_id);
   if (!minDcSync.has(d.channel_id) && minDcOk.has(d.channel_id) && minDc.cur[d.channel_id] && minDcCmp(d.id, minDc.cur[d.channel_id]) > 0) { minDc.cur[d.channel_id] = d.id; minDcSalva(); }   // só avança o marcador quando o canal já está em dia
@@ -7719,6 +7811,7 @@ async function minDcSincroniza(soCanal) {
     }
     if (primeiro) throw primeiro;
     minDcUltSync = Date.now(); minDcTentS = 0;
+    setTimeout(() => { minVerificarApagadas(false).catch(() => {}); }, 10000);          // depois de sincronizar, confere o que foi apagado (no máximo 1 vez a cada 12 h por canal)
     minDcInfo = total || minDcP.dup || minDcP.msgs ? "Pronto: " + total + (total === 1 ? " imagem ou vídeo importado" : " imagens e vídeos importados") + (minDcP.msgs ? " e " + minDcP.msgs + (minDcP.msgs === 1 ? " mensagem" : " mensagens") : "") + " do canal, em ordem de data" + (minDcP.dup ? " (" + minDcP.dup + (minDcP.dup === 1 ? " repetida ignorada" : " repetidas ignoradas") + ")" : "") + "." : "";
     if (total || minDcP.msgs) toast([total ? total + (total === 1 ? " item" : " itens") : "", minDcP.msgs ? minDcP.msgs + (minDcP.msgs === 1 ? " mensagem" : " mensagens") : ""].filter(Boolean).join(" e ") + " do Discord");
   } catch (e) {
@@ -7783,6 +7876,8 @@ function minGwAvalia() {
 }
 function minGwEvento(t, d) {
   if (t === "MESSAGE_CREATE" || t === "MESSAGE_UPDATE" || t === "MESSAGE_DELETE" || t === "MESSAGE_DELETE_BULK") { try { minLogEvento(t, d); } catch {} }
+  if (t === "MESSAGE_DELETE" && d.id) minRemoverMsgs([d.id]).catch(() => {});
+  if (t === "MESSAGE_DELETE_BULK" && d.ids) minRemoverMsgs(d.ids).catch(() => {});
   if (t === "READY") {
     minGw.sid = d.session_id; minGw.url = (d.resume_gateway_url || "wss://gateway.discord.gg") + "/?v=10&encoding=json";
     minGw.esperados = (d.guilds || []).length; minGw.tent = 0;
@@ -7985,7 +8080,16 @@ $("minDcPxBox").open = !minDc.px && !minDc.ocultaPx;                            
 $("minDcPxNao").onclick = () => { minDc.ocultaPx = true; minDcSalva(); minDcStatus(); toast("Dicas escondidas"); };
 if (minDc.tok) { $("minDcTok").value = minDc.tok; $("minDcCanal").value = minDc.ids.filter(x => !(minDc.soDc || []).includes(x)).join(" "); }
 minDcStatus();
-if (minDc.on && minDc.tok) { $("minDcBox").open = false; minDcArranque(); }
+$("optVrf").addEventListener("click", async () => {
+  if (!minDc.tok || !minDc.on) { toast("Conecte o Discord primeiro"); return; }
+  const b = $("optVrf"); b.disabled = true; b.textContent = "Verificando…";
+  try { const n = await minVerificarApagadas(true); toast(n > 0 ? n + " apagado(s) saíram do catálogo" : n === 0 ? "Nada apagado: o catálogo está igual ao Discord" : "Já está verificando…"); }
+  finally { b.disabled = false; b.textContent = "Verificar agora"; }
+});
+if (minDc.on && minDc.tok) {                                  // não conecta na hora de abrir o app: deixa a tela inicial carregar primeiro (a conexão lê o catálogo inteiro e os canais)
+  $("minDcBox").open = false;
+  window.minDcArrT = setTimeout(() => { window.minDcArrT = 0; minDcArranque(); }, document.body.dataset.aba === "minhas" ? 300 : 4000);
+}
 if (minVisivel()) minAbrirAba();
 
 /* ===== FÓRUM DO DISCORD + LEITOR DE DOUJINSHI ===== */
@@ -8390,7 +8494,7 @@ $("dcSide").addEventListener("contextmenu", e => {
 /* ===== VÍDEOS: PRÉ-CARREGAMENTO (mouse em cima, vídeos visíveis, próximo) ===== */
 const vPoupa = () => { const c = navigator.connection; return !!(c && (c.saveData || /^(slow-2g|2g|3g)$/.test(c.effectiveType || ""))); };   // economia de dados / rede fraca: não gasta
 const vPre = () => LS.get("n34_vidpre", "1") === "1" && !vPoupa();
-const vPool = new Map(), VPOOL_MAX = 3, vVideos = () => document.querySelectorAll("#grid .gitem.hasvid");   // arquivo -> <video> já baixando, do mais antigo ao mais recente
+const vPool = new Map(), VPOOL_MAX = 6, vVideos = () => document.querySelectorAll("#grid .gitem.hasvid");   // arquivo -> <video> já baixando, do mais antigo ao mais recente
 function vPoolSoltar(u) { const v = vPool.get(u); if (!v) return; vPool.delete(u); try { v.removeAttribute("src"); v.load(); } catch {} }
 function vPoolPega(u) { const v = vPool.get(u); if (v) vPool.delete(u); return v || null; }       // o player assume o elemento (e tudo que ele já baixou)
 function vAquecer(p, forte) {                                    // começa a baixar o vídeo (arquivo original, sem perder qualidade)
@@ -8404,14 +8508,14 @@ let vMouse = { x: innerWidth / 2, y: innerHeight / 2 }, vVisT = 0, vHoverT = 0;
 function vAquecerVisiveis() {                                    // os 2 vídeos da tela mais perto do mouse
   clearTimeout(vVisT); vVisT = setTimeout(() => {
     if (!vPre() || !$("viewer").hidden || document.hidden) return;
-    const c = [...vVideos()].map(a => { const r = a.getBoundingClientRect(); return { a, ok: r.width && r.bottom > 0 && r.top < innerHeight, d: Math.hypot(r.left + r.width / 2 - vMouse.x, r.top + r.height / 2 - vMouse.y) }; }).filter(x => x.ok).sort((x, y) => y.d - x.d).slice(-2);   // o mais perto fica por último (= mais recente)
-    c.forEach(x => vAquecer(gridPosts[+x.a.dataset.i], true));
+    const c = [...vVideos()].map(a => { const r = a.getBoundingClientRect(); return { a, ok: r.width && r.bottom > 0 && r.top < innerHeight, d: Math.hypot(r.left + r.width / 2 - vMouse.x, r.top + r.height / 2 - vMouse.y) }; }).filter(x => x.ok).sort((x, y) => y.d - x.d).slice(-5);   // o mais perto fica por último (= mais recente)
+    c.forEach((x, k) => vAquecer(gridPosts[+x.a.dataset.i], k >= c.length - 2));   // os 2 mais perto baixam de verdade; os outros só abrem a conexão e leem o cabeçalho
   }, 400);
 }
 $("grid").addEventListener("mouseover", e => {
   const a = e.target.closest(".gitem.hasvid"); if (!a || !vPre() || !$("viewer").hidden) return;
   const p = gridPosts[+a.dataset.i]; if (!p) return; preconectar(p.file_url);
-  clearTimeout(vHoverT); vHoverT = setTimeout(() => vAquecer(p, true), 80);                          // ficou um instante em cima: baixa já
+  clearTimeout(vHoverT); vHoverT = setTimeout(() => vAquecer(p, true), 40);                          // ficou um instante em cima: baixa já
 });
 $("grid").addEventListener("mouseout", () => clearTimeout(vHoverT));
 { let tt = 0;                                                  // toque: o vídeo começa a baixar assim que o dedo encosta (~0,1 s antes do clique); se virar rolagem, cancela
@@ -8433,6 +8537,164 @@ $("optVidPx").onchange = async e => {
   if (minPxV < 12) { el.checked = false; toast("Seu proxy é a versão " + minPxV + ". Cole o novo extras/discord-proxy.js (versão 12) no worker e clique em Deploy"); return; }
   LS.set("n34_vidpx", "1"); toast("Vídeos agora passam pelo proxy");
 };
+
+/* ===== BUNNYCDN (Bunny Stream): vídeo em 720p por padrão, com troca para 1080p ou original ===== */
+var BN_POLL = 4000;                                              // de quanto em quanto tempo pergunta ao Bunny se a conversão terminou (ms)
+const BN_PADRAO = { on: false, lib: "", key: "", cdn: "" };
+const bnLe = k => { try { const o = JSON.parse(LS.get(k, "{}")); return o && typeof o === "object" ? o : {}; } catch { return {}; } };
+const bnCfg = () => Object.assign({}, BN_PADRAO, bnLe("n34_bunny"));
+const bnOk = () => { const c = bnCfg(); return !!(c.on && c.lib && c.key && c.cdn && minDc && minDc.px && (minPxV === null || minPxV >= 13)); };
+function bnHostOk(u) { try { return /(^|\.)rule34\.xxx$/.test(new URL(u).hostname); } catch { return false; } }
+const bnPref = () => LS.get("n34_bq", "720");                    // "720" (padrão) | "1080" | "orig"
+const bnBase = () => { const c = bnCfg().cdn.trim().replace(/\/+$/, ""); return /^https?:\/\//.test(c) ? c : "https://" + c; };
+const bnUrl = (g, r) => bnBase() + "/" + g + "/play_" + r + ".mp4";
+const bnProntos = g => bnLe("n34_bunny_ok")[g] || [];
+const bnMarca = (g, l) => { const o = bnLe("n34_bunny_ok"); o[g] = l; LS.set("n34_bunny_ok", JSON.stringify(o)); };
+async function bnApi(met, sub, corpo) {                          // fala com o Bunny pelo seu CloudFlare Proxy (a chave segue no cabeçalho)
+  const c = bnCfg(), r = await fetch(String(minDc.px).replace(/\/+$/, "") + "/bunny/library/" + encodeURIComponent(c.lib) + sub, { method: met, headers: { "X-Bunny-Key": c.key, "Content-Type": "application/json" }, body: corpo ? JSON.stringify(corpo) : undefined });
+  let j = null; try { j = await r.json(); } catch {}
+  if (!r.ok) throw Object.assign(new Error((j && (j.message || j.Message)) || (r.status === 401 ? "Chave do Bunny inválida." : r.status === 404 ? "Seu proxy ainda não tem a rota do Bunny. Cole a versão 13 do extras/discord-proxy.js no worker e clique em Deploy." : "O Bunny respondeu " + r.status + ".")), { status: r.status });
+  return j;
+}
+const bnTitulo = u => { let h = 5381; for (let i = 0; i < u.length; i++) h = ((h << 5) + h + u.charCodeAt(i)) >>> 0; return "n34-" + h.toString(36); };
+async function bnAcha(t) { const l = await bnApi("GET", "/videos?search=" + encodeURIComponent(t) + "&itemsPerPage=5"), it = ((l && l.items) || []).find(x => x.title === t); return it ? it.guid : null; }
+async function bnGuid(u) {                                       // pede ao Bunny para buscar o vídeo (só na primeira vez) e lembra o id
+  const mp = bnLe("n34_bunny_map"); if (mp[u]) return mp[u];
+  const t = bnTitulo(u); let g = await bnAcha(t).catch(() => null);
+  if (!g) { const r = await bnApi("POST", "/videos/fetch", { url: u, title: t }); g = r && (r.id || r.guid); for (let k = 0; !g && k < 4; k++) { await new Promise(z => setTimeout(z, 1500)); g = await bnAcha(t).catch(() => null); } }
+  if (!g) throw new Error("O Bunny não devolveu o id do vídeo.");
+  mp[u] = g; const ks = Object.keys(mp); if (ks.length > 400) delete mp[ks[0]]; LS.set("n34_bunny_map", JSON.stringify(mp));
+  return g;
+}
+async function bnEstado(g) {
+  const r = await bnApi("GET", "/videos/" + g), res = String(r.availableResolutions || "").split(",").map(x => x.trim()).filter(x => /^\d+p$/.test(x));
+  if (r.status === 4 || res.length) bnMarca(g, res);
+  return { status: r.status, res, prog: r.encodeProgress || 0 };
+}
+const vidSrc = u => {                                            // já convertido no Bunny? usa a versão 720p (ou a escolhida); senão, o caminho de antes
+  try {
+    if (bnOk() && bnPref() !== "orig") {
+      const g = bnLe("n34_bunny_map")[u];
+      if (g) { const rd = bnProntos(g), q = bnPref() + "p"; if (rd.includes(q)) return bnUrl(g, q); if (q === "1080p" && rd.includes("720p")) return bnUrl(g, "720p"); }
+    }
+  } catch {}
+  return vidSrcBase(u);
+};
+const bnFila = new Set();
+async function bnPreparar(u) {                                   // começa a converter antes de você abrir (só o vídeo em que o mouse parou e o próximo da lista)
+  if (!bnOk() || !bnHostOk(u) || LS.get("n34_bunny_pre", "1") !== "1" || bnFila.has(u) || bnFila.size >= 2) return;
+  bnFila.add(u);
+  try { const g = await bnGuid(u); for (let k = 0; k < 80; k++) { const e = await bnEstado(g); if (e.status === 4 || e.status === 5) break; await new Promise(z => setTimeout(z, k < 10 ? Math.min(BN_POLL, 2000) : BN_POLL)); } } catch {}
+  bnFila.delete(u);
+}
+{ let t = 0;
+  $("grid").addEventListener("mouseover", e => { const a = e.target.closest(".gitem.hasvid"); if (!a) return; const p = gridPosts[+a.dataset.i]; clearTimeout(t); if (p) t = setTimeout(() => bnPreparar(p.file_url), 700); });
+  $("grid").addEventListener("mouseout", () => clearTimeout(t));
+  const _ap = aquecerProximo; aquecerProximo = function (p) { _ap.apply(this, arguments); if (p && tipoDe(p) === "video") bnPreparar(p.file_url); }; }
+function bunnyPlayer(v, m, box, q) {                             // botão de qualidade no player + conversão em segundo plano
+  if (!bnOk() || !bnHostOk(m.full)) return;
+  const sp = q(".sp"); if (!sp) return;
+  const btn = document.createElement("button"); btn.type = "button"; btn.className = "plb pq"; btn.setAttribute("aria-haspopup", "true"); sp.before(btn);
+  const st = { g: "", res: [], prog: 0, busy: false, manual: false, erro: "" };
+  const res = () => { const x = /play_(\d+p)\.mp4/.exec(v.currentSrc || ""); return x ? x[1] : "orig"; };
+  const rot = () => { const r = res(); btn.textContent = r === "orig" ? "Original" : r; btn.classList.toggle("ocup", st.busy && r === "orig"); btn.title = st.erro ? "Bunny: " + st.erro : st.busy ? "Preparando no Bunny" + (st.prog ? " (" + st.prog + "%)" : "…") : "Qualidade do vídeo"; };
+  const troca = r => {                                           // troca a fonte sem perder o ponto do vídeo nem o "tocando"
+    if (res() === r) return;
+    const alvo = r === "orig" ? vidSrcBase(m.full) : bnUrl(st.g, r), t = v.currentTime, tocando = !v.paused;
+    v.dataset.px = alvo !== m.full ? "1" : ""; delete v.dataset.fb; q(".plspin").classList.add("on");
+    v.addEventListener("loadedmetadata", () => { try { v.currentTime = t; } catch {} if (tocando) v.play().catch(() => {}); rot(); }, { once: true });
+    v.src = alvo; v.load(); rot();
+  };
+  btn.onclick = e => {
+    e.stopPropagation(); let M = box.querySelector(".pqm"); if (M) { M.remove(); return; }
+    M = document.createElement("div"); M.className = "pqm"; M.setAttribute("role", "menu");
+    const hh = x => parseInt(x, 10), todas = [...new Set([...st.res, "720p", "1080p"])].sort((a, c) => hh(c) - hh(a));
+    M.innerHTML = [...todas.map(r => [r, r]), ["orig", "Original"]].map(([r, t]) => { const ok = r === "orig" || st.res.includes(r); return `<button type="button" role="menuitem" data-r="${r}" class="${res() === r ? "on" : ""}"${ok ? "" : " disabled"}><span>${t}</span>${ok ? "" : "<small>" + (st.busy ? "processando…" : "indisponível") + "</small>"}</button>`; }).join("");
+    box.querySelector(".pl").appendChild(M);
+    const fecha = ev => { if (ev && ev.target.closest && ev.target.closest(".pqm, .pq")) return; M.remove(); document.removeEventListener("click", fecha, true); };
+    setTimeout(() => document.addEventListener("click", fecha, true), 0);
+    M.addEventListener("click", ev => { const b = ev.target.closest("[data-r]"); if (!b || b.disabled) return; st.manual = true; LS.set("n34_bq", b.dataset.r === "orig" ? "orig" : b.dataset.r.replace("p", "")); troca(b.dataset.r); M.remove(); document.removeEventListener("click", fecha, true); });
+  };
+  (async () => {
+    try {
+      st.busy = true; rot(); st.g = await bnGuid(m.full);
+      for (let k = 0; k < 160 && v.isConnected; k++) {           // até uns 10 minutos
+        const e = await bnEstado(st.g); st.res = e.res; st.prog = e.prog; st.busy = e.status !== 4 && e.status !== 5;
+        const p = bnPref(), pr = p === "orig" ? null : p + "p", hh = x => parseInt(x, 10);
+        let alvo = pr && e.res.includes(pr) ? pr : (p === "1080" && e.status === 4 && e.res.includes("720p") ? "720p" : null);
+        if (!alvo && pr && res() === "orig" && v.readyState < 3 && e.res.length) { const ate = e.res.filter(x => hh(x) <= hh(pr)); alvo = (ate.length ? ate : e.res).sort((a, c) => hh(c) - hh(a))[0]; }   // o original ainda não toca: usa a melhor versão já convertida
+        if (!alvo && pr && !st.manual && res() !== "orig" && hh(res()) < hh(pr) && e.res.includes(pr)) alvo = pr;                                                                       // saiu a versão que você prefere: sobe sozinho
+        if (alvo && !st.manual && res() !== alvo && (res() === "orig" || hh(alvo) > hh(res()))) troca(alvo);
+        if (e.status === 5) st.erro = "não consegui converter este vídeo";
+        rot(); if (e.status === 4 || e.status === 5) break;
+        await new Promise(z => setTimeout(z, k < 12 ? Math.min(BN_POLL, 1500) : BN_POLL));
+      }
+    } catch (e) { st.erro = (e && e.message) || "erro"; if (!window.__bnAvisou) { window.__bnAvisou = 1; toast("Bunny: " + st.erro); } }
+    st.busy = false; rot();
+  })();
+}
+{ const c = bnCfg();                                             // configurações
+  $("optBunny").checked = c.on; $("bnLib").value = c.lib; $("bnKey").value = c.key; $("bnCdn").value = c.cdn; $("bnCampos").hidden = !c.on;
+  const salva = () => { const n = bnCfg(); n.on = $("optBunny").checked; n.lib = $("bnLib").value.trim(); n.key = $("bnKey").value.trim(); n.cdn = $("bnCdn").value.trim(); LS.set("n34_bunny", JSON.stringify(n)); $("bnCampos").hidden = !n.on; };
+  $("optBunnyPre").checked = LS.get("n34_bunny_pre", "1") === "1"; $("optBunnyPre").onchange = e => LS.set("n34_bunny_pre", e.target.checked ? "1" : "0");
+  ["optBunny", "bnLib", "bnKey", "bnCdn"].forEach(id => $(id).addEventListener("input", salva)); $("optBunny").addEventListener("change", salva);
+  $("bnTeste").onclick = async () => {
+    salva(); const msg = $("bnMsg"); msg.textContent = "Testando…";
+    if (!minDc.px) { msg.textContent = "Configure o CloudFlare Proxy na aba Discord primeiro."; return; }
+    try {
+      if (minPxV === null) await minPxVersao();
+      if (minPxV !== null && minPxV < 13) throw new Error("Seu proxy é a versão " + minPxV + ". Cole a versão 13 do extras/discord-proxy.js no worker e clique em Deploy.");
+      const l = await bnApi("GET", "/videos?itemsPerPage=1"); msg.textContent = "Conectado ✓" + (l && l.totalItems != null ? " (" + l.totalItems + " vídeos na biblioteca)" : "");
+    } catch (e) { msg.textContent = (e && e.message) || "Não consegui conectar."; }
+  };
+}
+
+/* ===== VÍDEO INTEIRO EM SEGUNDO PLANO (várias conexões ao mesmo tempo) ===== */
+var VF_PARTE = 2 * 1024 * 1024, VF_MAX = 220 * 1024 * 1024, VF_CONEX = 4;
+const vfOn = () => LS.get("n34_vidfull", "1") === "1" && !vPoupa() && (navigator.deviceMemory === undefined || navigator.deviceMemory >= 2);
+function vfUrl(s) {                                              // de onde dá para baixar por partes (precisa de CORS): Bunny, proxy, ou o original pelo seu proxy
+  if (!s || s.startsWith("blob:")) return "";
+  if (/^https?:\/\/[^/]*rule34\.xxx\//.test(s)) return minDc && minDc.px && (minPxV === null || minPxV >= 12) ? String(minDc.px).replace(/\/+$/, "") + "/img?u=" + encodeURIComponent(s) : "";
+  return s;
+}
+async function vBaixarTudo(v) {
+  if (!vfOn() || !v.isConnected) return;
+  const src = v.currentSrc, url = vfUrl(src); if (!url || v._vf === src) return;
+  v._vf = src; if (v._vfAb) v._vfAb.abort(); const ab = v._vfAb = new AbortController();
+  const info = v.closest(".pl") && v.closest(".pl").querySelector(".plinfo");
+  const mostra = (t, ms) => { if (!info) return; info.textContent = t; info.classList.add("on"); if (ms) setTimeout(() => info.classList.remove("on"), ms); };
+  const cobre = () => { try { const b = v.buffered; return !!(v.duration && b.length && b.end(b.length - 1) >= v.duration - 0.5); } catch { return false; } };
+  try {
+    let total = 0, tipo = "";
+    try { const h = await fetch(url, { method: "HEAD", signal: ab.signal }); if (h.ok) { total = +h.headers.get("Content-Length") || 0; tipo = h.headers.get("Content-Type") || ""; } } catch {}
+    if (!total) { const r = await fetch(url, { headers: { Range: "bytes=0-0" }, signal: ab.signal }), cr = r.headers.get("Content-Range"); total = cr ? +cr.split("/")[1] : 0; tipo = r.headers.get("Content-Type") || ""; }
+    if (!total || total > VF_MAX || total < 128 * 1024 || cobre()) return;
+    const n = Math.ceil(total / VF_PARTE), partes = new Array(n); let prox = 0, bytes = 0;
+    const trab = async () => {
+      while (prox < n && v.isConnected && !ab.signal.aborted) {
+        const i = prox++, a = i * VF_PARTE, z = Math.min(total - 1, a + VF_PARTE - 1);
+        for (let t = 0; ; t++) {
+          try { const r = await fetch(url, { headers: { Range: "bytes=" + a + "-" + z }, signal: ab.signal }); if (r.status !== 206 && !(r.status === 200 && n === 1)) throw new Error("sem Range"); partes[i] = await r.arrayBuffer(); break; }
+          catch (e) { if (ab.signal.aborted || t >= 2) throw e; await new Promise(s => setTimeout(s, 400 * (t + 1))); }
+        }
+        bytes += partes[i].byteLength; mostra("Baixando o vídeo inteiro: " + Math.round(bytes / total * 100) + "%");
+      }
+    };
+    await Promise.all(Array.from({ length: Math.min(VF_CONEX, n) }, trab));
+    if (!v.isConnected || ab.signal.aborted || v.currentSrc !== src) return;
+    if (cobre()) { mostra("Vídeo inteiro carregado", 2000); return; }                       // o navegador já tinha baixado tudo sozinho: não precisa trocar
+    const blob = new Blob(partes, { type: tipo.split(";")[0] || (/\.webm/.test(src) ? "video/webm" : "video/mp4") }), u2 = URL.createObjectURL(blob), t = v.currentTime, tocando = !v.paused;
+    if (v._blob) URL.revokeObjectURL(v._blob); v._blob = u2; v._vf = u2;
+    v.addEventListener("loadedmetadata", () => { try { v.currentTime = t; } catch {} if (tocando) v.play().catch(() => {}); }, { once: true });
+    v.src = u2; v.load(); mostra("Vídeo inteiro carregado", 2000);                         // agora ele está todo na memória: pular é instantâneo
+  } catch { if (info && !ab.signal.aborted) info.classList.remove("on"); }                   // sem CORS / sem Range / cancelado: segue o carregamento normal
+}
+function vFullHook(v) {
+  v.addEventListener("canplay", () => { clearTimeout(v._vft); v._vft = setTimeout(() => vBaixarTudo(v), 250); });
+  const lim = setInterval(() => { if (v.isConnected) return; clearInterval(lim); if (v._vfAb) v._vfAb.abort(); if (v._blob) { URL.revokeObjectURL(v._blob); v._blob = null; } }, 2000);   // fechou o vídeo: cancela e libera a memória
+}
+$("optVidFull").checked = LS.get("n34_vidfull", "1") === "1";
+$("optVidFull").onchange = e => LS.set("n34_vidfull", e.target.checked ? "1" : "0");
 </script>
 </body>
 </html>
